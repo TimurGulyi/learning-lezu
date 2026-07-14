@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { Image, Pressable, SafeAreaView, StyleSheet, Text, View } from 'react-native';
 import Animated, {
   Easing,
@@ -151,7 +152,7 @@ function FlipDemo() {
       >
         <Text style={[styles.flipHy, { color: t.text }]}>Բարև</Text>
         <Text style={[styles.flipTranslit, { color: t.textSecondary }]}>Barev</Text>
-        <Text style={styles.flipSpeaker}>🔊</Text>
+        <Ionicons name="volume-high" size={18} color={t.accent} style={styles.flipSpeaker} />
       </Animated.View>
       <Animated.View
         style={[
@@ -256,12 +257,12 @@ function StreakDemo() {
   return (
     <View style={styles.streakWrap}>
       <View style={[styles.streakCircle, { backgroundColor: t.orange + '22' }]}>
-        <Text style={styles.streakEmoji}>🔥</Text>
+        <Ionicons name="flame" size={40} color={t.orange} />
       </View>
       <Text style={[styles.streakText, { color: t.text }]}>{tr('home.streak', { n: 7 })}</Text>
       <View style={styles.bellRow}>
         <View style={[styles.bellCircle, { backgroundColor: t.surface }]}>
-          <Text style={styles.bellEmoji}>🔔</Text>
+          <Ionicons name="notifications" size={16} color={t.accent} />
         </View>
         <Text style={[styles.bellText, { color: t.textSecondary }]}>
           {tr('settings.dailyReminder')}
@@ -295,7 +296,7 @@ function FinishHero() {
     <View style={styles.finishWrap}>
       <Animated.View style={[styles.pulseRing, { backgroundColor: t.accent }, ringStyle]} />
       <View style={[styles.speakerCircle, { backgroundColor: t.surface }, cardShadow, { shadowColor: t.shadow }]}>
-        <Text style={styles.speakerEmoji}>🔊</Text>
+        <Ionicons name="volume-high" size={40} color={t.accent} />
       </View>
     </View>
   );
@@ -365,6 +366,7 @@ export function TutorialOverlay({ onDone }: Props) {
             {last && (
               <View style={[styles.finishBadge, { backgroundColor: t.green + '1F' }]}>
                 <Text style={[styles.finishBadgeText, { color: t.green }]}>
+                  <Ionicons name="sparkles" size={14} color={t.green} />{' '}
                   {tr('tutorial.finishBadge')}
                 </Text>
               </View>
@@ -533,7 +535,7 @@ const styles = StyleSheet.create({
   demoFace: { position: 'absolute', backfaceVisibility: 'hidden' },
   flipHy: { fontSize: 26, fontWeight: '700' },
   flipTranslit: { fontSize: 14, marginTop: 4 },
-  flipSpeaker: { fontSize: 18, marginTop: 8 },
+  flipSpeaker: { marginTop: 8 },
   flipGloss: { fontSize: 20, fontWeight: '600' },
   swipeBadge: {
     position: 'absolute',
@@ -558,7 +560,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  streakEmoji: { fontSize: 40 },
   streakText: { fontSize: 17, fontWeight: '700', marginTop: 10 },
   bellRow: { flexDirection: 'row', alignItems: 'center', marginTop: 16, gap: 10 },
   bellCircle: {
@@ -568,7 +569,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  bellEmoji: { fontSize: 16 },
   bellText: { fontSize: 14, fontWeight: '600' },
 
   // Finish hero
@@ -581,5 +581,4 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  speakerEmoji: { fontSize: 40 },
 });

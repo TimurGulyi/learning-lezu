@@ -56,8 +56,8 @@ export const en = {
   'picker.subtitle': 'Learn Armenian in your language',
 
   // Home
-  'home.greeting': 'Barev! 👋',
-  'home.streak': '🔥 {n} day streak',
+  'home.greeting': 'Barev!',
+  'home.streak': '{n} day streak',
   'home.todayLabel': 'TODAY',
   'home.todaySummary': '{n} {newWord} · {m} {reviewWord}',
   'home.newWordOne': 'new word',
@@ -93,7 +93,7 @@ export const en = {
   'tutorial.skip': 'Skip',
   'tutorial.finish': 'Got it!',
   'tutorial.startLearning': 'Start learning',
-  'tutorial.finishBadge': "You're all set 🎉",
+  'tutorial.finishBadge': "You're all set",
   'tutorial.step1Title': 'Բարև! Welcome to Learning Lezu',
   'tutorial.step1Body':
     'A few focused minutes a day build real vocabulary. Expect about 10 new words daily, plus quick reviews to keep them fresh.',
@@ -108,10 +108,10 @@ export const en = {
     'Swipe right (or tap Know) if you remembered it, left (or Repeat) if you did not. Words you find hard come back sooner — that is spaced repetition working for you.',
   'tutorial.step5Title': 'Build your streak',
   'tutorial.step5Body':
-    'Studying daily keeps your 🔥 streak alive. Turn on a daily reminder in Settings so Learning Lezu nudges you at the right time.',
+    'Studying daily keeps your streak alive. Turn on a daily reminder in Settings so Learning Lezu nudges you at the right time.',
   'tutorial.step6Title': 'Hear it, say it',
   'tutorial.step6Body':
-    'Tap 🔊 on any card for native Armenian pronunciation. You are all set — let’s learn some words!',
+    'Tap the speaker button on any card for native Armenian pronunciation. You are all set — let’s learn some words!',
   'tutorial.mockGloss': 'Hello',
 
   // Settings

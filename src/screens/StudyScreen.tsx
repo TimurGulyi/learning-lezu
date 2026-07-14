@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import {
   Pressable,
   SafeAreaView,
@@ -64,6 +65,7 @@ const FLICK_VELOCITY = 800;
 
 function SpeakButton({ word }: { word: Word }) {
   const tr = useT();
+  const t = useTheme();
   return (
     <Pressable
       onPress={() => playWord(word)}
@@ -71,7 +73,7 @@ function SpeakButton({ word }: { word: Word }) {
       style={({ pressed }) => [styles.speak, pressed && styles.speakPressed]}
       accessibilityLabel={tr('study.playPronunciation')}
     >
-      <Text style={styles.speakIcon}>🔊</Text>
+      <Ionicons name="volume-high" size={24} color={t.accent} />
     </Pressable>
   );
 }
@@ -177,7 +179,7 @@ export function StudyScreen({
   // a no-op until the queue update from the previous rating has committed.
   const ratingRef = useRef(false);
   // True once the current card has auto-played on reveal; stops the automatic
-  // play from repeating when the user flips back and forth. Manual 🔊 taps
+  // play from repeating when the user flips back and forth. Manual speaker taps
   // are unaffected. Reset per card (keyed effect) and on rate().
   const autoPlayedRef = useRef(false);
 
@@ -354,7 +356,7 @@ export function StudyScreen({
     return (
       <SafeAreaView style={[styles.safe, { backgroundColor: theme.bg }]}>
         <View style={styles.completeWrap}>
-          <Text style={styles.completeEmoji}>🎉</Text>
+          <Ionicons name="sparkles" size={56} color={theme.accent} />
           <Text style={[styles.completeTitle, { color: theme.text }]}>
             {tr('study.sessionComplete')}
           </Text>
@@ -636,7 +638,6 @@ const styles = StyleSheet.create({
   ratingBtnDisabled: { opacity: 0.35 },
   speak: { marginTop: 14, padding: 4 },
   speakPressed: { opacity: 0.55, transform: [{ scale: 0.86 }] },
-  speakIcon: { fontSize: 24 },
   pressed: { opacity: 0.7 },
   completeWrap: {
     flex: 1,
@@ -644,7 +645,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     padding: 24,
   },
-  completeEmoji: { fontSize: 56 },
   completeTitle: {
     fontSize: 26,
     fontWeight: '700',

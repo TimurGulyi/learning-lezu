@@ -57,8 +57,8 @@ export const ru: Record<StringKey, string> = {
   'picker.subtitle': 'Изучайте армянский на своём языке',
 
   // Home
-  'home.greeting': 'Barev! 👋',
-  'home.streak': '🔥 Серия: {n} дн.',
+  'home.greeting': 'Barev!',
+  'home.streak': 'Серия: {n} дн.',
   'home.todayLabel': 'СЕГОДНЯ',
   'home.todaySummary': '{n} {newWord} · {m} {reviewWord}',
   'home.newWordOne': 'новое слово',
@@ -94,7 +94,7 @@ export const ru: Record<StringKey, string> = {
   'tutorial.skip': 'Пропустить',
   'tutorial.finish': 'Понятно!',
   'tutorial.startLearning': 'Начать обучение',
-  'tutorial.finishBadge': 'Всё готово 🎉',
+  'tutorial.finishBadge': 'Всё готово',
   'tutorial.step1Title': 'Բարև! Добро пожаловать в Learning Lezu',
   'tutorial.step1Body':
     'Несколько сфокусированных минут в день — и словарный запас растёт. Ожидайте около 10 новых слов в день и быстрые повторения, чтобы они не забывались.',
@@ -109,10 +109,10 @@ export const ru: Record<StringKey, string> = {
     'Смахните вправо (или нажмите «Знаю»), если вспомнили слово, влево (или «Повторить») — если нет. Сложные слова возвращаются быстрее — так интервальное повторение работает на вас.',
   'tutorial.step5Title': 'Формируйте свою серию',
   'tutorial.step5Body':
-    'Ежедневные занятия поддерживают вашу серию 🔥. Включите ежедневное напоминание в Настройках, чтобы Learning Lezu подсказывал вам вовремя.',
+    'Ежедневные занятия поддерживают вашу серию. Включите ежедневное напоминание в Настройках, чтобы Learning Lezu подсказывал вам вовремя.',
   'tutorial.step6Title': 'Слушайте и повторяйте',
   'tutorial.step6Body':
-    'Нажимайте 🔊 на любой карточке, чтобы услышать армянское произношение. Всё готово — начнём изучать слова!',
+    'Нажимайте кнопку с динамиком на любой карточке, чтобы услышать армянское произношение. Всё готово — начнём изучать слова!',
   'tutorial.mockGloss': 'Привет',
 
   // Settings

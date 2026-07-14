@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import {
   Pressable,
   SafeAreaView,
@@ -10,6 +11,24 @@ import {
 import { CATEGORIES } from '../data';
 import { categoryName, plural, useLanguage, useT } from '../i18n';
 import { androidTop, cardShadow, useTheme } from '../theme';
+
+// UI-layer mapping from category id to its Ionicons glyph; the data files
+// keep their emoji field untouched (and harness-covered).
+const CATEGORY_ICONS: Record<string, keyof typeof Ionicons.glyphMap> = {
+  animals: 'paw',
+  body: 'body',
+  clothes: 'shirt',
+  colors: 'color-palette',
+  essentials: 'chatbubbles',
+  family: 'people',
+  food: 'restaurant',
+  home: 'home',
+  nature: 'leaf',
+  numbers: 'keypad',
+  time: 'time',
+  travel: 'airplane',
+  verbs: 'walk',
+};
 
 interface Props {
   title: string;
@@ -62,7 +81,11 @@ export function CategoriesScreen({ title, initial, buttonLabel, onDone }: Props)
                   <View
                     style={[styles.emojiChip, { backgroundColor: t.accentSoft }]}
                   >
-                    <Text style={styles.emoji}>{cat.emoji}</Text>
+                    <Ionicons
+                      name={CATEGORY_ICONS[cat.id] ?? 'grid'}
+                      size={22}
+                      color={t.accent}
+                    />
                   </View>
                   <View style={styles.rowText}>
                     <Text style={[styles.name, { color: t.text }]}>
@@ -151,7 +174,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginRight: 12,
   },
-  emoji: { fontSize: 22 },
   rowText: { flex: 1 },
   name: { fontSize: 17, fontWeight: '600' },
   count: { fontSize: 13, marginTop: 2 },

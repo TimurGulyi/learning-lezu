@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import {
   ActivityIndicator,
   Alert,
@@ -33,10 +34,10 @@ const FALLBACK_PRICES: Record<string, string> = {
   [YEARLY_ID]: '$20.99',
 };
 
-const BENEFITS: { emoji: string; textKey: StringKey }[] = [
-  { emoji: '🗣️', textKey: 'paywall.benefitWords' },
-  { emoji: '🧠', textKey: 'paywall.benefitSrs' },
-  { emoji: '🔥', textKey: 'paywall.benefitStreaks' },
+const BENEFITS: { icon: keyof typeof Ionicons.glyphMap; textKey: StringKey }[] = [
+  { icon: 'chatbubbles', textKey: 'paywall.benefitWords' },
+  { icon: 'bulb', textKey: 'paywall.benefitSrs' },
+  { icon: 'flame', textKey: 'paywall.benefitStreaks' },
 ];
 
 interface Props {
@@ -147,13 +148,13 @@ export function PaywallScreen({ onEntitled }: Props) {
 
         <View style={styles.benefits}>
           {BENEFITS.map((b) => (
-            <View key={b.emoji} style={styles.benefitRow}>
+            <View key={b.icon} style={styles.benefitRow}>
               <View
                 style={[styles.emojiChip, { backgroundColor: t.accentSoft }]}
                 accessibilityElementsHidden
                 importantForAccessibility="no-hide-descendants"
               >
-                <Text style={styles.emoji}>{b.emoji}</Text>
+                <Ionicons name={b.icon} size={22} color={t.accent} />
               </View>
               <Text style={[styles.benefitText, { color: t.text }]}>
                 {tr(b.textKey)}
@@ -292,7 +293,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginRight: 12,
   },
-  emoji: { fontSize: 22 },
   benefitText: { flex: 1, fontSize: 15, fontWeight: '500' },
   plansLoading: { paddingVertical: 40, alignItems: 'center' },
   planCard: {

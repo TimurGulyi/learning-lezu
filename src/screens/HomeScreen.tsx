@@ -5,6 +5,7 @@ import {
   Text,
   View,
 } from 'react-native';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { Session } from '../session';
 import { plural, useLanguage, useT } from '../i18n';
 import { androidTop, cardShadow, useTheme } from '../theme';
@@ -36,6 +37,7 @@ export function HomeScreen({
           {tr('home.greeting')}
         </Text>
         <Text style={[styles.streak, { color: t.textSecondary }]}>
+          <Ionicons name="flame" size={16} color={t.orange} />{' '}
           {tr('home.streak', { n: streak })}
         </Text>
 

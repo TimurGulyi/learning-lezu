@@ -50,4 +50,4 @@ g8-*.yaml
 
 # QA run evidence (bulky, regenerable); keep marketing/listing screenshots tracked
 /screenshots/qa/
-/screenshots/qa-b20/
+/screenshots/qa-b*/
