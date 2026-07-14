@@ -1,0 +1,176 @@
+import { useState } from 'react';
+import {
+  Pressable,
+  SafeAreaView,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
+import { CATEGORIES } from '../data';
+import { categoryName, plural, useLanguage, useT } from '../i18n';
+import { androidTop, cardShadow, useTheme } from '../theme';
+
+interface Props {
+  title: string;
+  initial: string[];
+  buttonLabel: string;
+  onDone: (ids: string[]) => void;
+}
+
+export function CategoriesScreen({ title, initial, buttonLabel, onDone }: Props) {
+  const t = useTheme();
+  const tr = useT();
+  const lang = useLanguage();
+  const [selected, setSelected] = useState<string[]>(initial);
+
+  const toggle = (id: string) =>
+    setSelected((s) =>
+      s.includes(id) ? s.filter((x) => x !== id) : [...s, id]
+    );
+
+  return (
+    <SafeAreaView style={[styles.safe, { backgroundColor: t.bg }]}>
+      <ScrollView contentContainerStyle={styles.content}>
+        <Text style={[styles.title, { color: t.text }]}>{title}</Text>
+        <Text style={[styles.subtitle, { color: t.textSecondary }]}>
+          {tr('categories.subtitle')}
+        </Text>
+        <View
+          style={[
+            styles.card,
+            cardShadow,
+            { backgroundColor: t.surface, shadowColor: t.shadow },
+          ]}
+        >
+          <View style={styles.cardInner}>
+            {CATEGORIES.map((cat, i) => {
+              const on = selected.includes(cat.id);
+              return (
+                <Pressable
+                  key={cat.id}
+                  onPress={() => toggle(cat.id)}
+                  style={({ pressed }) => [
+                    styles.row,
+                    i < CATEGORIES.length - 1 && [
+                      styles.rowBorder,
+                      { borderBottomColor: t.hairline },
+                    ],
+                    pressed && { backgroundColor: t.surfaceAlt },
+                  ]}
+                >
+                  <View
+                    style={[styles.emojiChip, { backgroundColor: t.accentSoft }]}
+                  >
+                    <Text style={styles.emoji}>{cat.emoji}</Text>
+                  </View>
+                  <View style={styles.rowText}>
+                    <Text style={[styles.name, { color: t.text }]}>
+                      {categoryName(cat, lang)}
+                    </Text>
+                    <Text style={[styles.count, { color: t.textSecondary }]}>
+                      {tr('categories.wordCount', {
+                        n: cat.words.length,
+                        word: plural(lang, cat.words.length, {
+                          one: tr('categories.wordOne'),
+                          few: tr('categories.wordFew'),
+                          many: tr('categories.wordMany'),
+                        }),
+                      })}
+                    </Text>
+                  </View>
+                  <View
+                    style={[
+                      styles.checkbox,
+                      on
+                        ? { backgroundColor: t.accent, borderColor: t.accent }
+                        : { borderColor: t.hairline },
+                    ]}
+                  >
+                    {on && (
+                      <Text style={[styles.check, { color: t.onAccent }]}>✓</Text>
+                    )}
+                  </View>
+                </Pressable>
+              );
+            })}
+          </View>
+        </View>
+      </ScrollView>
+      <View style={[styles.footer, { backgroundColor: t.bg }]}>
+        <Pressable
+          disabled={selected.length === 0}
+          onPress={() => onDone(selected)}
+          style={({ pressed }) => [
+            styles.button,
+            { backgroundColor: t.accent },
+            selected.length === 0 && styles.buttonDisabled,
+            pressed && styles.buttonPressed,
+          ]}
+        >
+          <Text style={[styles.buttonText, { color: t.onAccent }]}>
+            {buttonLabel}
+          </Text>
+        </Pressable>
+      </View>
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  safe: { flex: 1, paddingTop: androidTop },
+  content: { padding: 20, paddingTop: 40, paddingBottom: 12 },
+  title: { fontSize: 30, fontWeight: '700' },
+  subtitle: {
+    fontSize: 15,
+    marginTop: 8,
+    marginBottom: 24,
+  },
+  card: {
+    borderRadius: 16,
+  },
+  cardInner: {
+    borderRadius: 16,
+    overflow: 'hidden',
+  },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    minHeight: 64,
+    paddingVertical: 10,
+    paddingHorizontal: 16,
+  },
+  rowBorder: {
+    borderBottomWidth: StyleSheet.hairlineWidth,
+  },
+  emojiChip: {
+    width: 40,
+    height: 40,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 12,
+  },
+  emoji: { fontSize: 22 },
+  rowText: { flex: 1 },
+  name: { fontSize: 17, fontWeight: '600' },
+  count: { fontSize: 13, marginTop: 2 },
+  checkbox: {
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    borderWidth: 1.5,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  check: { fontSize: 14, fontWeight: '700' },
+  footer: { padding: 20, paddingTop: 12 },
+  button: {
+    borderRadius: 16,
+    paddingVertical: 16,
+    alignItems: 'center',
+  },
+  buttonDisabled: { opacity: 0.4 },
+  buttonPressed: { opacity: 0.8 },
+  buttonText: { fontSize: 17, fontWeight: '700' },
+});

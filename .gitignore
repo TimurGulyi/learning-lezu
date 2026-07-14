@@ -35,7 +35,19 @@ yarn-error.*
 
 # typescript
 *.tsbuildinfo
+.qa-harness.js
 
 # generated native folders
 /ios
 /android
+
+# iOS build artifacts (xcarchives, dSYMs, exportOptions) — large, regenerable
+/build/
+
+# loose Maestro QA snippets/screenshots at repo root
+g8-*.png
+g8-*.yaml
+
+# QA run evidence (bulky, regenerable); keep marketing/listing screenshots tracked
+/screenshots/qa/
+/screenshots/qa-b20/
