@@ -11,7 +11,7 @@ import {
 import { Settings } from '../types';
 import { LANGUAGES, StringKey, useLanguage, useT } from '../i18n';
 import { syncReminder } from '../notifications';
-import { androidTop, cardShadow, useTheme } from '../theme';
+import { androidTop, cardShadow, contentColumn, useTheme } from '../theme';
 
 interface Props {
   settings: Settings;
@@ -91,7 +91,7 @@ export function SettingsScreen({
 
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: t.bg }]}>
-      <ScrollView contentContainerStyle={styles.content}>
+      <ScrollView contentContainerStyle={[styles.content, contentColumn]}>
         <Pressable onPress={onClose} hitSlop={12} style={styles.back}>
           <Text style={[styles.backText, { color: t.accent }]}>
             {tr('settings.back')}

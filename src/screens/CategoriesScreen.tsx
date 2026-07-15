@@ -10,7 +10,7 @@ import {
 } from 'react-native';
 import { CATEGORIES } from '../data';
 import { categoryName, plural, useLanguage, useT } from '../i18n';
-import { androidTop, cardShadow, useTheme } from '../theme';
+import { androidTop, cardShadow, contentColumn, useTheme } from '../theme';
 
 // UI-layer mapping from category id to its Ionicons glyph; the data files
 // keep their emoji field untouched (and harness-covered).
@@ -50,7 +50,7 @@ export function CategoriesScreen({ title, initial, buttonLabel, onDone }: Props)
 
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: t.bg }]}>
-      <ScrollView contentContainerStyle={styles.content}>
+      <ScrollView contentContainerStyle={[styles.content, contentColumn]}>
         <Text style={[styles.title, { color: t.text }]}>{title}</Text>
         <Text style={[styles.subtitle, { color: t.textSecondary }]}>
           {tr('categories.subtitle')}
@@ -120,7 +120,7 @@ export function CategoriesScreen({ title, initial, buttonLabel, onDone }: Props)
           </View>
         </View>
       </ScrollView>
-      <View style={[styles.footer, { backgroundColor: t.bg }]}>
+      <View style={[styles.footer, contentColumn, { backgroundColor: t.bg }]}>
         <Pressable
           disabled={selected.length === 0}
           onPress={() => onDone(selected)}

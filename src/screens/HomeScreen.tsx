@@ -8,7 +8,7 @@ import {
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Session } from '../session';
 import { plural, useLanguage, useT } from '../i18n';
-import { androidTop, cardShadow, useTheme } from '../theme';
+import { androidTop, cardShadow, contentColumn, useTheme } from '../theme';
 
 interface Props {
   streak: number;
@@ -32,7 +32,7 @@ export function HomeScreen({
 
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: t.bg }]}>
-      <View style={styles.content}>
+      <View style={[styles.content, contentColumn]}>
         <Text style={[styles.greeting, { color: t.text }]}>
           {tr('home.greeting')}
         </Text>

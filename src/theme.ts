@@ -69,6 +69,16 @@ export function useTheme(): Theme {
 
 export const androidTop = Platform.OS === 'android' ? StatusBar.currentHeight ?? 24 : 0;
 
+// Centered content column: a no-op on phones (screen width < 640pt), caps and
+// centers content on iPad/wide screens so lists and buttons don't stretch
+// edge-to-edge. Apply to a screen's main content container (or ScrollView
+// contentContainerStyle) alongside its existing padding style.
+export const contentColumn = {
+  width: '100%',
+  maxWidth: 640,
+  alignSelf: 'center',
+} as const;
+
 // Soft card shadow; pair with { shadowColor: theme.shadow } at the call site.
 export const cardShadow = {
   shadowOffset: { width: 0, height: 4 },

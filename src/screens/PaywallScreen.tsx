@@ -21,7 +21,7 @@ import {
   YEARLY_ID,
 } from '../iap';
 import { StringKey, useT } from '../i18n';
-import { androidTop, cardShadow, useTheme } from '../theme';
+import { androidTop, cardShadow, contentColumn, useTheme } from '../theme';
 
 const TERMS_URL =
   'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
@@ -138,7 +138,7 @@ export function PaywallScreen({ onEntitled }: Props) {
 
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: t.bg }]}>
-      <ScrollView contentContainerStyle={styles.content}>
+      <ScrollView contentContainerStyle={[styles.content, contentColumn]}>
         <Text style={[styles.title, { color: t.text }]}>
           {tr('paywall.title')}
         </Text>
@@ -221,7 +221,7 @@ export function PaywallScreen({ onEntitled }: Props) {
         )}
       </ScrollView>
 
-      <View style={styles.footer}>
+      <View style={[styles.footer, contentColumn]}>
         <Pressable
           disabled={busy !== null || prices === null}
           onPress={handlePurchase}

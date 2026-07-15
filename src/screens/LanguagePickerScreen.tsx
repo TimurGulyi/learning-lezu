@@ -8,7 +8,7 @@ import {
 } from 'react-native';
 import { LANGUAGES, useT } from '../i18n';
 import { Language } from '../types';
-import { androidTop, cardShadow, useTheme } from '../theme';
+import { androidTop, cardShadow, contentColumn, useTheme } from '../theme';
 
 interface Props {
   // Called with the chosen UI language; not skippable (it's one tap).
@@ -22,7 +22,7 @@ export function LanguagePickerScreen({ onSelect }: Props) {
 
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: t.bg }]}>
-      <ScrollView contentContainerStyle={styles.content}>
+      <ScrollView contentContainerStyle={[styles.content, contentColumn]}>
         <Text style={[styles.title, { color: t.text }]}>
           {tr('picker.title')}
         </Text>
