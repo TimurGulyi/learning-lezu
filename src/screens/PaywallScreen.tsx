@@ -213,7 +213,7 @@ export function PaywallScreen({ onEntitled }: Props) {
                       : { borderColor: t.hairline },
                   ]}
                 >
-                  {on && <Text style={[styles.radioCheck, { color: t.onAccent }]}>✓</Text>}
+                  {on && <Ionicons name="checkmark" size={14} color={t.onAccent} />}
                 </View>
               </Pressable>
             );
@@ -323,7 +323,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginLeft: 12,
   },
-  radioCheck: { fontSize: 14, fontWeight: '700' },
   footer: { padding: 20, paddingTop: 8 },
   cta: {
     borderRadius: 16,
