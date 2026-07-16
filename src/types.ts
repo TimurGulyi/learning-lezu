@@ -50,7 +50,9 @@ export interface AppState {
   selectedCategories: string[]; // category ids
   progress: Record<string, WordProgress>; // by wordId
   introducedByDate: Record<string, string[]>; // YYYY-MM-DD -> wordIds first shown that day
-  streak: { count: number; lastStudyDate: string | null };
+  // graceUsedOn: date the weekly grace day was last consumed (a single missed
+  // day is forgiven at most once every 7 days), null if never used.
+  streak: { count: number; lastStudyDate: string | null; graceUsedOn: string | null };
   entitlement: Entitlement;
   // Legacy: gated the old "install the Armenian voice" notice, removed when
   // pronunciation moved to bundled clips. Kept so persisted state stays valid.

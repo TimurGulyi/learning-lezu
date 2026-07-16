@@ -9,7 +9,7 @@ import { loadState, saveState } from './src/storage';
 import { checkEntitlement, entitlementNow } from './src/iap';
 import { syncReminder } from './src/notifications';
 import { schedule, todayStr } from './src/srs';
-import { buildSession, recordStudySession, Session } from './src/session';
+import { buildPracticeWords, buildSession, recordStudySession, Session } from './src/session';
 import { LangOption, LanguageScreen } from './src/screens/LanguageScreen';
 import { CategoriesScreen } from './src/screens/CategoriesScreen';
 import { HomeScreen } from './src/screens/HomeScreen';
@@ -25,6 +25,7 @@ type Screen =
   | 'categories'
   | 'home'
   | 'study'
+  | 'practice'
   | 'settings';
 
 export default function App() {
@@ -213,8 +214,11 @@ export default function App() {
           <>
             <HomeScreen
               streak={state.streak.count}
+              graceUsedToday={state.streak.graceUsedOn === day}
               session={session}
+              practiceCount={Object.keys(state.progress).length}
               onStart={() => setScreen('study')}
+              onPractice={() => setScreen('practice')}
               onCategories={() => setScreen('categories')}
               onSettings={() => setScreen('settings')}
             />
@@ -237,6 +241,17 @@ export default function App() {
           }}
         />
       )}
+      {/* Practice mode: drills learned words without touching the SRS
+          schedule or streak — ratings only drive the in-session queue. */}
+      {screen === 'practice' && (
+        <StudyScreen
+          session={{ newWords: [], reviews: buildPracticeWords(state) }}
+          autoPlay={state.settings.autoPlay}
+          onRate={() => {}}
+          onComplete={() => {}}
+          onClose={() => setScreen('home')}
+        />
+      )}
       {screen === 'settings' && (
         <SettingsScreen
           settings={state.settings}
@@ -256,7 +271,7 @@ export default function App() {
               ...s,
               progress: {},
               introducedByDate: {},
-              streak: { count: 0, lastStudyDate: null },
+              streak: { count: 0, lastStudyDate: null, graceUsedOn: null },
             }))
           }
           onClose={() => setScreen('home')}

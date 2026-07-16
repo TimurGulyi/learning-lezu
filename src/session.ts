@@ -81,8 +81,35 @@ export function shouldRateFromSwipe(
 }
 
 export function recordStudySession(state: AppState, today: string): AppState {
-  const { lastStudyDate, count } = state.streak;
+  const { lastStudyDate, count, graceUsedOn } = state.streak;
   if (lastStudyDate === today) return state;
-  const newCount = lastStudyDate === addDays(today, -1) ? count + 1 : 1;
-  return { ...state, streak: { count: newCount, lastStudyDate: today } };
+  if (lastStudyDate === addDays(today, -1)) {
+    return {
+      ...state,
+      streak: { ...state.streak, count: count + 1, lastStudyDate: today },
+    };
+  }
+  // Exactly one missed day: forgive it by consuming the grace day, available
+  // at most once every 7 days. graceUsedOn === today marks "grace just used"
+  // so Home can explain why the streak survived.
+  const graceAvailable = !graceUsedOn || addDays(graceUsedOn, 7) <= today;
+  if (lastStudyDate === addDays(today, -2) && graceAvailable) {
+    return {
+      ...state,
+      streak: { count: count + 1, lastStudyDate: today, graceUsedOn: today },
+    };
+  }
+  return {
+    ...state,
+    streak: { ...state.streak, count: 1, lastStudyDate: today },
+  };
+}
+
+// Every word the user has started learning (has an SRS record). Practice mode
+// drills these without touching the schedule — the caller must not persist
+// ratings from a practice session.
+export function buildPracticeWords(state: AppState): Word[] {
+  return Object.keys(state.progress)
+    .map(wordById)
+    .filter((w): w is Word => w !== undefined);
 }

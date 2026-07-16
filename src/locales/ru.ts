@@ -71,6 +71,9 @@ export const ru: Record<StringKey, string> = {
   'home.allDone': 'На сегодня всё готово ✓',
   'home.categories': 'Категории',
   'home.settings': 'Настройки',
+  'home.practice': 'Практика',
+  'home.practiceEmpty': 'Выучите первые слова, чтобы открыть',
+  'home.streakSaved': 'Серия спасена — пропущенный день прощён',
 
   // Study
   'study.counter': '{i} / {total}',

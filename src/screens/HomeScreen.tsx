@@ -12,16 +12,24 @@ import { androidTop, cardShadow, contentColumn, useTheme } from '../theme';
 
 interface Props {
   streak: number;
+  // True when the streak grace day was consumed today; shows the explainer.
+  graceUsedToday: boolean;
   session: Session;
+  // Count of learned words available to Practice; 0 disables the row.
+  practiceCount: number;
   onStart: () => void;
+  onPractice: () => void;
   onCategories: () => void;
   onSettings: () => void;
 }
 
 export function HomeScreen({
   streak,
+  graceUsedToday,
   session,
+  practiceCount,
   onStart,
+  onPractice,
   onCategories,
   onSettings,
 }: Props) {
@@ -40,6 +48,11 @@ export function HomeScreen({
           <Ionicons name="flame" size={16} color={t.orange} />{' '}
           {tr('home.streak', { n: streak })}
         </Text>
+        {graceUsedToday && (
+          <Text style={[styles.graceHint, { color: t.green }]}>
+            {tr('home.streakSaved')}
+          </Text>
+        )}
 
         <View
           style={[
@@ -71,6 +84,7 @@ export function HomeScreen({
               </Text>
               <Pressable
                 onPress={onStart}
+                accessibilityRole="button"
                 style={({ pressed }) => [
                   styles.button,
                   { backgroundColor: t.accent },
@@ -92,9 +106,39 @@ export function HomeScreen({
         </View>
 
         <Pressable
-          onPress={onCategories}
+          onPress={onPractice}
+          disabled={practiceCount === 0}
+          accessibilityRole="button"
+          accessibilityState={{ disabled: practiceCount === 0 }}
           style={({ pressed }) => [
             styles.catCard,
+            cardShadow,
+            {
+              backgroundColor: pressed ? t.surfaceAlt : t.surface,
+              shadowColor: t.shadow,
+            },
+            practiceCount === 0 && styles.rowDisabled,
+          ]}
+        >
+          <View>
+            <Text style={[styles.catText, { color: t.text }]}>
+              {tr('home.practice')}
+            </Text>
+            {practiceCount === 0 && (
+              <Text style={[styles.rowSubtitle, { color: t.textSecondary }]}>
+                {tr('home.practiceEmpty')}
+              </Text>
+            )}
+          </View>
+          <Text style={[styles.chevron, { color: t.textSecondary }]}>›</Text>
+        </Pressable>
+
+        <Pressable
+          onPress={onCategories}
+          accessibilityRole="button"
+          style={({ pressed }) => [
+            styles.catCard,
+            styles.settingsCard,
             cardShadow,
             {
               backgroundColor: pressed ? t.surfaceAlt : t.surface,
@@ -110,6 +154,7 @@ export function HomeScreen({
 
         <Pressable
           onPress={onSettings}
+          accessibilityRole="button"
           style={({ pressed }) => [
             styles.catCard,
             styles.settingsCard,
@@ -173,4 +218,7 @@ const styles = StyleSheet.create({
   settingsCard: { marginTop: 12 },
   catText: { fontSize: 17, fontWeight: '600' },
   chevron: { fontSize: 24, lineHeight: 26 },
+  graceHint: { fontSize: 14, fontWeight: '600', marginTop: 6 },
+  rowDisabled: { opacity: 0.55 },
+  rowSubtitle: { fontSize: 13, marginTop: 2 },
 });

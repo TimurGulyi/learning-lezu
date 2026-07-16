@@ -5,7 +5,7 @@ import { en } from '../locales/en';
 import { ru } from '../locales/ru';
 import { categoryName, plural, StringKey, translate } from '../i18n';
 import { schedule } from '../srs';
-import { buildSession, recordStudySession, shouldRateFromSwipe } from '../session';
+import { buildPracticeWords, buildSession, recordStudySession, shouldRateFromSwipe } from '../session';
 import { CATEGORIES } from '../data';
 import { AppState } from '../types';
 
@@ -263,7 +263,7 @@ function eq(name: string, actual: unknown, expected: unknown) {
     selectedCategories: [],
     progress: {},
     introducedByDate: {},
-    streak: { count: 0, lastStudyDate: null },
+    streak: { count: 0, lastStudyDate: null, graceUsedOn: null },
     entitlement: { active: true, checkedAt: null },
     ttsNoticeShown: false,
     tutorialSeen: false,
@@ -271,6 +271,7 @@ function eq(name: string, actual: unknown, expected: unknown) {
 
   state = recordStudySession(state, day1);
   eq('first day studied -> streak 1', state.streak.count, 1);
+  eq('first day -> grace untouched', state.streak.graceUsedOn, null);
 
   state = recordStudySession(state, day1);
   eq('same day again -> streak still 1 (no double-count)', state.streak.count, 1);
@@ -280,10 +281,94 @@ function eq(name: string, actual: unknown, expected: unknown) {
 
   state = recordStudySession(state, day3);
   eq('third consecutive day -> streak 3', state.streak.count, 3);
+  eq('consecutive days never consume grace', state.streak.graceUsedOn, null);
 
+  // One missed day (day4): the weekly grace day forgives it.
   state = recordStudySession(state, day5);
-  eq('missed a day (day4) -> streak resets to 1', state.streak.count, 1);
+  eq('one missed day + grace available -> streak continues to 4', state.streak.count, 4);
+  eq('grace consumption is stamped with the study day', state.streak.graceUsedOn, day5);
   eq('lastStudyDate advances to the new study day', state.streak.lastStudyDate, day5);
+
+  state = recordStudySession(state, '2026-08-06');
+  eq('consecutive day after grace -> streak 5', state.streak.count, 5);
+  eq('consecutive day preserves graceUsedOn', state.streak.graceUsedOn, day5);
+
+  // Second one-day gap while grace is still cooling down (< 7 days) resets.
+  state = recordStudySession(state, '2026-08-08'); // day7 missed, grace used day5
+  eq('one missed day but grace on cooldown -> streak resets to 1', state.streak.count, 1);
+  eq('failed grace attempt does not re-stamp graceUsedOn', state.streak.graceUsedOn, day5);
+
+  // Grace re-arms once 7 days have passed since it was last consumed.
+  let rearmed: AppState = {
+    ...state,
+    streak: { count: 10, lastStudyDate: '2026-08-19', graceUsedOn: '2026-08-12' },
+  };
+  rearmed = recordStudySession(rearmed, '2026-08-21'); // day 20 missed; 12+7=19 <= 21
+  eq('grace re-armed after 7 days -> streak continues to 11', rearmed.streak.count, 11);
+  eq('re-armed grace is stamped anew', rearmed.streak.graceUsedOn, '2026-08-21');
+
+  let cooling: AppState = {
+    ...state,
+    streak: { count: 10, lastStudyDate: '2026-08-19', graceUsedOn: '2026-08-15' },
+  };
+  cooling = recordStudySession(cooling, '2026-08-21'); // 15+7=22 > 21: unavailable
+  eq('grace still cooling (6 days) -> streak resets to 1', cooling.streak.count, 1);
+
+  // Two or more missed days are never forgiven, even with grace available.
+  let twoGap: AppState = {
+    ...state,
+    streak: { count: 7, lastStudyDate: day1, graceUsedOn: null },
+  };
+  twoGap = recordStudySession(twoGap, '2026-08-04'); // day2+day3 missed
+  eq('two missed days -> streak resets even with grace available', twoGap.streak.count, 1);
+  eq('two-day gap does not consume grace', twoGap.streak.graceUsedOn, null);
+}
+
+// ---------------------------------------------------------------------------
+// Practice mode: buildPracticeWords returns exactly the learned words (those
+// with an SRS record), resolves ids to real Word objects, and mutates nothing.
+// ---------------------------------------------------------------------------
+{
+  const base: AppState = {
+    onboarded: true,
+    nativeLang: 'en',
+    settings: {
+      theme: 'system',
+      language: 'en',
+      autoPlay: false,
+      reminder: { enabled: false, hour: 8, minute: 0 },
+    },
+    selectedCategories: ['food'],
+    progress: {},
+    introducedByDate: {},
+    streak: { count: 0, lastStudyDate: null, graceUsedOn: null },
+    entitlement: { active: true, checkedAt: null },
+    ttsNoticeShown: false,
+    tutorialSeen: false,
+  };
+
+  eq('no progress -> practice set is empty', buildPracticeWords(base).length, 0);
+
+  const prog = (wordId: string) => ({ wordId, reps: 1, ease: 2.5, interval: 1, due: '2026-08-02' });
+  const learned: AppState = {
+    ...base,
+    progress: {
+      'food-1': prog('food-1'),
+      'animals-3': prog('animals-3'),
+      'bogus-99': prog('bogus-99'), // unknown id must be dropped, not crash
+    },
+  };
+  const words = buildPracticeWords(learned);
+  eq('practice set has one entry per real learned word', words.length, 2);
+  check(
+    'practice set contains exactly the learned ids',
+    words.map((w) => w.id).sort().join(',') === 'animals-3,food-1'
+  );
+  check(
+    'practice words span categories (not limited to selectedCategories)',
+    words.some((w) => w.id === 'animals-3')
+  );
+  eq('buildPracticeWords does not mutate progress', Object.keys(learned.progress).length, 3);
 }
 
 // ---------------------------------------------------------------------------
@@ -309,7 +394,7 @@ function eq(name: string, actual: unknown, expected: unknown) {
       'food-1': schedule(undefined, 'food-1', 'good', today), // due tomorrow (interval 1)
     },
     introducedByDate: { [today]: ['food-1'] },
-    streak: { count: 0, lastStudyDate: null },
+    streak: { count: 0, lastStudyDate: null, graceUsedOn: null },
     entitlement: { active: true, checkedAt: null },
     ttsNoticeShown: false,
     tutorialSeen: false,
@@ -353,7 +438,7 @@ function eq(name: string, actual: unknown, expected: unknown) {
     selectedCategories: [],
     progress: {},
     introducedByDate: {},
-    streak: { count: 0, lastStudyDate: null },
+    streak: { count: 0, lastStudyDate: null, graceUsedOn: null },
     entitlement: { active: true, checkedAt: null },
     ttsNoticeShown: false,
     tutorialSeen: false,
@@ -412,7 +497,7 @@ function eq(name: string, actual: unknown, expected: unknown) {
     selectedCategories: CATEGORIES.map((c) => c.id),
     progress: {},
     introducedByDate: {},
-    streak: { count: 0, lastStudyDate: null },
+    streak: { count: 0, lastStudyDate: null, graceUsedOn: null },
     entitlement: { active: true, checkedAt: null },
     ttsNoticeShown: false,
     tutorialSeen: false,

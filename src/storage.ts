@@ -14,7 +14,7 @@ export const DEFAULT_STATE: AppState = {
   selectedCategories: [],
   progress: {},
   introducedByDate: {},
-  streak: { count: 0, lastStudyDate: null },
+  streak: { count: 0, lastStudyDate: null, graceUsedOn: null },
   entitlement: { active: false, checkedAt: null },
   ttsNoticeShown: false,
   tutorialSeen: false,

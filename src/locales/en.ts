@@ -70,6 +70,9 @@ export const en = {
   'home.allDone': 'All done for today ✓',
   'home.categories': 'Categories',
   'home.settings': 'Settings',
+  'home.practice': 'Practice',
+  'home.practiceEmpty': 'Learn your first words to unlock',
+  'home.streakSaved': 'Streak saved — a missed day was forgiven',
 
   // Study
   'study.counter': '{i} / {total}',
