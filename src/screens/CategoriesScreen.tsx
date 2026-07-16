@@ -69,6 +69,9 @@ export function CategoriesScreen({ title, initial, buttonLabel, onDone }: Props)
                 <Pressable
                   key={cat.id}
                   onPress={() => toggle(cat.id)}
+                  accessibilityRole="checkbox"
+                  accessibilityState={{ checked: on }}
+                  accessibilityLabel={categoryName(cat, lang)}
                   style={({ pressed }) => [
                     styles.row,
                     i < CATEGORIES.length - 1 && [
@@ -80,6 +83,8 @@ export function CategoriesScreen({ title, initial, buttonLabel, onDone }: Props)
                 >
                   <View
                     style={[styles.emojiChip, { backgroundColor: t.accentSoft }]}
+                    accessibilityElementsHidden
+                    importantForAccessibility="no-hide-descendants"
                   >
                     <Ionicons
                       name={CATEGORY_ICONS[cat.id] ?? 'grid'}
@@ -111,7 +116,7 @@ export function CategoriesScreen({ title, initial, buttonLabel, onDone }: Props)
                     ]}
                   >
                     {on && (
-                      <Text style={[styles.check, { color: t.onAccent }]}>✓</Text>
+                      <Ionicons name="checkmark" size={15} color={t.onAccent} />
                     )}
                   </View>
                 </Pressable>
@@ -124,6 +129,8 @@ export function CategoriesScreen({ title, initial, buttonLabel, onDone }: Props)
         <Pressable
           disabled={selected.length === 0}
           onPress={() => onDone(selected)}
+          accessibilityRole="button"
+          accessibilityState={{ disabled: selected.length === 0 }}
           style={({ pressed }) => [
             styles.button,
             { backgroundColor: t.accent },
@@ -185,7 +192,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  check: { fontSize: 14, fontWeight: '700' },
   footer: { padding: 20, paddingTop: 12 },
   button: {
     borderRadius: 16,

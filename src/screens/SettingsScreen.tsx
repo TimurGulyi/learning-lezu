@@ -8,6 +8,7 @@ import {
   Text,
   View,
 } from 'react-native';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { Settings } from '../types';
 import { LANGUAGES, StringKey, useLanguage, useT } from '../i18n';
 import { syncReminder } from '../notifications';
@@ -92,7 +93,12 @@ export function SettingsScreen({
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: t.bg }]}>
       <ScrollView contentContainerStyle={[styles.content, contentColumn]}>
-        <Pressable onPress={onClose} hitSlop={12} style={styles.back}>
+        <Pressable
+          onPress={onClose}
+          hitSlop={12}
+          style={styles.back}
+          accessibilityRole="button"
+        >
           <Text style={[styles.backText, { color: t.accent }]}>
             {tr('settings.back')}
           </Text>
@@ -116,6 +122,8 @@ export function SettingsScreen({
               <Pressable
                 key={l.code}
                 onPress={() => onChange({ language: l.code })}
+                accessibilityRole="button"
+                accessibilityState={{ selected: settings.language === l.code }}
                 style={({ pressed }) => [
                   styles.row,
                   i < LANGUAGES.length - 1 && [
@@ -130,7 +138,7 @@ export function SettingsScreen({
                   {l.nativeName}
                 </Text>
                 {settings.language === l.code && (
-                  <Text style={[styles.checkmark, { color: t.accent }]}>✓</Text>
+                  <Ionicons name="checkmark" size={18} color={t.accent} />
                 )}
               </Pressable>
             ))}
@@ -152,6 +160,8 @@ export function SettingsScreen({
               <Pressable
                 key={opt.value}
                 onPress={() => onChange({ theme: opt.value })}
+                accessibilityRole="button"
+                accessibilityState={{ selected: settings.theme === opt.value }}
                 style={({ pressed }) => [
                   styles.row,
                   i < THEME_OPTIONS.length - 1 && [
@@ -165,7 +175,7 @@ export function SettingsScreen({
                   {tr(opt.labelKey)}
                 </Text>
                 {settings.theme === opt.value && (
-                  <Text style={[styles.checkmark, { color: t.accent }]}>✓</Text>
+                  <Ionicons name="checkmark" size={18} color={t.accent} />
                 )}
               </Pressable>
             ))}
@@ -218,6 +228,7 @@ export function SettingsScreen({
             {settings.reminder.enabled && (
               <Pressable
                 onPress={cycleReminderTime}
+                accessibilityRole="button"
                 style={({ pressed }) => [
                   styles.row,
                   styles.rowTopBorder,
@@ -253,6 +264,7 @@ export function SettingsScreen({
                 onReplayTutorial();
                 onClose();
               }}
+              accessibilityRole="button"
               style={({ pressed }) => [
                 styles.row,
                 pressed && { backgroundColor: t.surfaceAlt },
@@ -279,6 +291,7 @@ export function SettingsScreen({
           <View style={styles.cardInner}>
             <Pressable
               onPress={confirmReset}
+              accessibilityRole="button"
               style={({ pressed }) => [
                 styles.row,
                 pressed && { backgroundColor: t.surfaceAlt },
@@ -334,6 +347,5 @@ const styles = StyleSheet.create({
   rowText: { fontSize: 17, fontWeight: '600' },
   langName: { flex: 1 },
   flag: { fontSize: 22, marginRight: 12 },
-  checkmark: { fontSize: 18, fontWeight: '700' },
   chevron: { fontSize: 24, lineHeight: 26 },
 });

@@ -175,6 +175,8 @@ export function PaywallScreen({ onEntitled }: Props) {
                 key={plan.id}
                 onPress={() => setSelected(plan.id)}
                 disabled={busy !== null}
+                accessibilityRole="button"
+                accessibilityState={{ selected: on, disabled: busy !== null }}
                 style={[
                   styles.planCard,
                   cardShadow,
@@ -225,6 +227,8 @@ export function PaywallScreen({ onEntitled }: Props) {
         <Pressable
           disabled={busy !== null || prices === null}
           onPress={handlePurchase}
+          accessibilityRole="button"
+          accessibilityState={{ disabled: busy !== null || prices === null }}
           style={({ pressed }) => [
             styles.cta,
             { backgroundColor: t.accent },
@@ -248,6 +252,8 @@ export function PaywallScreen({ onEntitled }: Props) {
         <Pressable
           disabled={busy !== null}
           onPress={handleRestore}
+          accessibilityRole="button"
+          accessibilityState={{ disabled: busy !== null }}
           style={styles.restore}
         >
           <Text style={[styles.restoreText, { color: t.accent }]}>
@@ -257,6 +263,7 @@ export function PaywallScreen({ onEntitled }: Props) {
         <View style={styles.links}>
           <Text
             style={[styles.link, { color: t.textSecondary }]}
+            accessibilityRole="link"
             onPress={() => Linking.openURL(TERMS_URL)}
           >
             {tr('paywall.terms')}
@@ -264,6 +271,7 @@ export function PaywallScreen({ onEntitled }: Props) {
           <Text style={[styles.linkDot, { color: t.textSecondary }]}>·</Text>
           <Text
             style={[styles.link, { color: t.textSecondary }]}
+            accessibilityRole="link"
             onPress={() => Linking.openURL(PRIVACY_URL)}
           >
             {tr('paywall.privacy')}

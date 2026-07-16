@@ -41,6 +41,8 @@ export function LanguagePickerScreen({ onSelect }: Props) {
               <Pressable
                 key={l.code}
                 onPress={() => onSelect(l.code)}
+                accessibilityRole="button"
+                accessibilityLabel={l.nativeName}
                 style={({ pressed }) => [
                   styles.row,
                   i < LANGUAGES.length - 1 && [

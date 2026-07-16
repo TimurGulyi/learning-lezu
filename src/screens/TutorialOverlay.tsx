@@ -3,6 +3,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Image, Pressable, SafeAreaView, StyleSheet, Text, View } from 'react-native';
 import Animated, {
   Easing,
+  ReduceMotion,
   Extrapolation,
   interpolate,
   useAnimatedStyle,
@@ -43,7 +44,10 @@ function WelcomeHero() {
         withTiming(1, { duration: 1400, easing: Easing.inOut(Easing.sin) }),
         withTiming(0, { duration: 1400, easing: Easing.inOut(Easing.sin) })
       ),
-      -1
+      -1,
+      false,
+      undefined,
+      ReduceMotion.System
     );
   }, [float]);
 
@@ -128,7 +132,10 @@ function FlipDemo() {
         withDelay(1100, withTiming(180, { duration: 600, easing: Easing.inOut(Easing.quad) })),
         withDelay(1300, withTiming(0, { duration: 600, easing: Easing.inOut(Easing.quad) }))
       ),
-      -1
+      -1,
+      false,
+      undefined,
+      ReduceMotion.System
     );
   }, [flip]);
 
@@ -184,7 +191,10 @@ function SwipeDemo() {
         withDelay(300, withTiming(-64, { duration: 500, easing: Easing.out(Easing.quad) })),
         withDelay(500, withTiming(0, { duration: 400 }))
       ),
-      -1
+      -1,
+      false,
+      undefined,
+      ReduceMotion.System
     );
   }, [tx]);
 
@@ -283,7 +293,10 @@ function FinishHero() {
         withTiming(1, { duration: 1000, easing: Easing.out(Easing.quad) }),
         withTiming(0, { duration: 0 })
       ),
-      -1
+      -1,
+      false,
+      undefined,
+      ReduceMotion.System
     );
   }, [pulse]);
 
@@ -333,7 +346,11 @@ export function TutorialOverlay({ onDone }: Props) {
   const anim = useSharedValue(0);
   useEffect(() => {
     anim.value = 0;
-    anim.value = withTiming(1, { duration: 320, easing: Easing.out(Easing.cubic) });
+    anim.value = withTiming(1, {
+      duration: 320,
+      easing: Easing.out(Easing.cubic),
+      reduceMotion: ReduceMotion.System,
+    });
   }, [step, anim]);
 
   const contentStyle = useAnimatedStyle(() => ({
@@ -346,7 +363,12 @@ export function TutorialOverlay({ onDone }: Props) {
       <SafeAreaView style={styles.safe}>
         <View style={styles.topRow}>
           {!last ? (
-            <Pressable onPress={onDone} hitSlop={10} style={styles.skipBtn}>
+            <Pressable
+              onPress={onDone}
+              hitSlop={10}
+              style={styles.skipBtn}
+              accessibilityRole="button"
+            >
               <Text style={[styles.skipText, { color: t.textSecondary }]}>
                 {tr('tutorial.skip')}
               </Text>
@@ -396,6 +418,7 @@ export function TutorialOverlay({ onDone }: Props) {
                 onPress={() => setStep((x) => x - 1)}
                 hitSlop={8}
                 style={styles.backBtn}
+                accessibilityRole="button"
               >
                 <Text style={[styles.backBtnText, { color: t.textSecondary }]}>
                   {tr('tutorial.back')}
@@ -406,6 +429,7 @@ export function TutorialOverlay({ onDone }: Props) {
             )}
             <Pressable
               onPress={() => (last ? onDone() : setStep((x) => x + 1))}
+              accessibilityRole="button"
               style={({ pressed }) => [
                 styles.nextBtn,
                 { backgroundColor: t.accent },
