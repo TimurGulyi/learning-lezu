@@ -12,6 +12,7 @@ import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import Animated, {
   Extrapolation,
   interpolate,
+  ReduceMotion,
   runOnJS,
   useAnimatedStyle,
   useSharedValue,
@@ -121,7 +122,11 @@ function CardFront({
   return (
     <>
       <DirectionPill item={item} theme={theme} />
-      <Pressable onPress={onFlip}>
+      <Pressable
+        onPress={onFlip}
+        accessibilityRole="button"
+        accessibilityLabel={tr('study.tapToFlip')}
+      >
         {isHyFirst ? (
           <>
             <Text style={[styles.promptHy, { color: theme.text }]}>
@@ -138,8 +143,14 @@ function CardFront({
         )}
       </Pressable>
       {isHyFirst && <SpeakButton word={item.word} />}
+      {/* Duplicate flip control; hidden from VoiceOver so the card reads as one button. */}
       {hint && (
-        <Pressable onPress={onFlip} style={styles.hintWrap}>
+        <Pressable
+          onPress={onFlip}
+          style={styles.hintWrap}
+          accessibilityElementsHidden
+          importantForAccessibility="no-hide-descendants"
+        >
           <Text style={[styles.hint, { color: theme.textSecondary }]}>
             {tr('study.tapToFlip')}
           </Text>
@@ -200,11 +211,18 @@ export function StudyScreen({
     flip.value = 0;
   };
 
-  // Reset per-card animation state when the top card changes.
+  // Reset per-card animation state when the top card changes. Armenian-front
+  // ('hy-en') cards auto-play here, the moment the Armenian appears; together
+  // with the reveal-time play for 'en-hy' cards below, the rule is simply
+  // "you hear a word whenever its Armenian side first becomes visible".
   useEffect(() => {
     resetCardValues();
     setRevealed(false);
     autoPlayedRef.current = false;
+    if (autoPlay && item && item.dir === 'hy-en') {
+      autoPlayedRef.current = true;
+      playWord(item.word);
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cardKey]);
 
@@ -252,11 +270,13 @@ export function StudyScreen({
   };
 
   const toggleFlip = () => {
-    flip.value = withTiming(revealed ? 0 : 1, { duration: FLIP_MS });
+    flip.value = withTiming(revealed ? 0 : 1, {
+      duration: FLIP_MS,
+      reduceMotion: ReduceMotion.System,
+    });
     // Auto-play on reveal (front → back only), once per card. Only for
-    // 'en-hy' cards: the Armenian is what gets revealed. 'hy-en' cards show
-    // Armenian on the front — front-side auto-play is a separate product
-    // question, intentionally not handled here.
+    // 'en-hy' cards: the Armenian is what gets revealed. 'hy-en' cards
+    // already played when they appeared (see the keyed effect above).
     if (
       !revealed &&
       autoPlay &&
@@ -281,10 +301,11 @@ export function StudyScreen({
         const dir = flick ? (e.velocityX > 0 ? 1 : -1) : tx.value > 0 ? 1 : -1;
         ty.value = withTiming(ty.value + e.velocityY * 0.08, {
           duration: EXIT_MS,
+          reduceMotion: ReduceMotion.System,
         });
         tx.value = withTiming(
           dir * screenW * 1.25,
-          { duration: EXIT_MS },
+          { duration: EXIT_MS, reduceMotion: ReduceMotion.System },
           (completed) => {
             if (completed) runOnJS(rate)(dir === 1 ? 'good' : 'again');
           }
@@ -386,6 +407,7 @@ export function StudyScreen({
           onPress={onClose}
           hitSlop={12}
           style={styles.close}
+          accessibilityRole="button"
           accessibilityLabel={tr('study.close')}
         >
           <Text style={[styles.closeText, { color: theme.textSecondary }]}>
@@ -452,7 +474,12 @@ export function StudyScreen({
                 ]}
               >
                 <View style={styles.faceInner}>
-                  <Pressable onPress={toggleFlip} style={styles.faceInnerTop}>
+                  <Pressable
+                    onPress={toggleFlip}
+                    style={styles.faceInnerTop}
+                    accessibilityRole="button"
+                    accessibilityLabel={tr('study.tapToFlip')}
+                  >
                     <Text style={[styles.backHy, { color: theme.text }]}>
                       {item.word.hy}
                     </Text>
@@ -467,7 +494,12 @@ export function StudyScreen({
                       into their single accessibility element, losing its own
                       "Play pronunciation" action. */}
                   <SpeakButton word={item.word} />
-                  <Pressable onPress={toggleFlip} style={styles.faceInnerBottom}>
+                  <Pressable
+                    onPress={toggleFlip}
+                    style={styles.faceInnerBottom}
+                    accessibilityElementsHidden
+                    importantForAccessibility="no-hide-descendants"
+                  >
                     <View
                       style={[styles.divider, { backgroundColor: theme.hairline }]}
                     />
@@ -516,6 +548,8 @@ export function StudyScreen({
                 key={r.rating}
                 disabled={!revealed}
                 onPress={() => rate(r.rating)}
+                accessibilityRole="button"
+                accessibilityState={{ disabled: !revealed }}
                 style={({ pressed }) => [
                   styles.ratingBtn,
                   { backgroundColor: color + '1A' },
@@ -558,8 +592,10 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   progressFill: { height: 3, borderRadius: 2 },
-  body: { flex: 1, padding: 24 },
-  stack: { flex: 1, maxWidth: 480, width: '100%', alignSelf: 'center' },
+  body: { flex: 1, padding: 24, justifyContent: 'center' },
+  // maxHeight only engages on tall canvases (iPad): the stack otherwise fills
+  // the body as before on phones, where its natural height stays under the cap.
+  stack: { flex: 1, maxWidth: 480, maxHeight: 700, width: '100%', alignSelf: 'center' },
   card: {
     position: 'absolute',
     top: 0,
