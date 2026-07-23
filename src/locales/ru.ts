@@ -51,6 +51,12 @@ export const ru: Record<StringKey, string> = {
   'paywall.nothingToRestoreTitle': 'Нечего восстанавливать',
   'paywall.nothingToRestoreBody':
     'Активная подписка для этого Apple ID не найдена.',
+  'paywall.pendingTitle': 'Ожидание подтверждения',
+  'paywall.pendingBody':
+    'Покупка требует подтверждения. Доступ откроется автоматически после одобрения.',
+  'paywall.unavailableTitle': 'Магазин недоступен',
+  'paywall.unavailableBody':
+    'Не удалось загрузить подписки из App Store. Проверьте подключение и попробуйте ещё раз.',
 
   // Post-purchase language picker
   'picker.title': 'На каком языке вы говорите?',

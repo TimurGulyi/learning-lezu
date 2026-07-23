@@ -4,11 +4,16 @@ import {
   finishTransaction,
   hasActiveSubscriptions,
   initConnection,
+  purchaseErrorListener,
   purchaseUpdatedListener,
   requestPurchase,
   restorePurchases,
 } from 'expo-iap';
-import type { ProductSubscription, Purchase } from 'expo-iap';
+import type {
+  ExpoPurchaseError,
+  ProductSubscription,
+  Purchase,
+} from 'expo-iap';
 import { Entitlement } from './types';
 
 export const MONTHLY_ID = 'com.timurgulyi.learninglezu.monthly';
@@ -21,6 +26,19 @@ const BYPASS = false;
 
 let connecting: Promise<void> | null = null;
 let finishListener: { remove: () => void } | null = null;
+let errorListener: { remove: () => void } | null = null;
+
+// Optional observer for purchase errors StoreKit delivers as events (real
+// failures and deferred "Ask to Buy" approvals) rather than as a rejection
+// from requestPurchase(). The paywall registers one so it can tell a pending
+// approval apart from an outright failure.
+let purchaseErrorHandler: ((error: ExpoPurchaseError) => void) | null = null;
+
+export function setPurchaseErrorHandler(
+  handler: ((error: ExpoPurchaseError) => void) | null
+): void {
+  purchaseErrorHandler = handler;
+}
 
 // Idempotent connect. Also installs a listener that finishes every
 // transaction StoreKit delivers (purchases, renewals, restores) — with no
@@ -34,6 +52,11 @@ function ensureConnection(): Promise<void> {
         await initConnection();
         finishListener ??= purchaseUpdatedListener((purchase: Purchase) => {
           finishTransaction({ purchase }).catch(() => {});
+        });
+        // Surface purchase failures / deferrals explicitly instead of letting
+        // them fall through to the generic "Almost there" path.
+        errorListener ??= purchaseErrorListener((error: ExpoPurchaseError) => {
+          purchaseErrorHandler?.(error);
         });
       } catch (e) {
         connecting = null; // allow a retry on the next call
@@ -77,6 +100,24 @@ export async function checkEntitlement(): Promise<boolean> {
   return hasActiveSubscriptions(PRODUCT_IDS);
 }
 
+// After requestPurchase() resolves, the StoreKit 2 current-entitlement
+// snapshot can lag the transaction by a moment — so a single immediate
+// checkEntitlement() may still report inactive for a purchase that just
+// succeeded. Poll a few times with a short delay and resolve true as soon as
+// the entitlement shows up; resolve false only once every attempt has failed.
+export async function pollEntitlement(
+  attempts = 6,
+  intervalMs = 700
+): Promise<boolean> {
+  for (let i = 0; i < attempts; i++) {
+    if (await checkEntitlement()) return true;
+    if (i < attempts - 1) {
+      await new Promise((resolve) => setTimeout(resolve, intervalMs));
+    }
+  }
+  return false;
+}
+
 export function entitlementNow(active: boolean): Entitlement {
   return { active, checkedAt: new Date().toISOString() };
 }
@@ -87,4 +128,16 @@ export function isUserCancelled(e: unknown): boolean {
     typeof e === 'object' &&
     (e as { code?: string }).code === ErrorCode.UserCancelled
   );
+}
+
+// A deferred purchase (Family Sharing "Ask to Buy", or a pending payment) is
+// not a failure — it is awaiting approval, and entitlement will arrive later.
+// Distinguished so the paywall can show a waiting-for-approval message rather
+// than a purchase-failed error.
+export function isPurchaseDeferred(e: unknown): boolean {
+  const code =
+    !!e && typeof e === 'object'
+      ? (e as { code?: string }).code
+      : undefined;
+  return code === ErrorCode.DeferredPayment || code === ErrorCode.Pending;
 }

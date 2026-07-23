@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import {
   ActivityIndicator,
@@ -12,14 +12,17 @@ import {
   View,
 } from 'react-native';
 import {
-  checkEntitlement,
   getProducts,
+  isPurchaseDeferred,
   isUserCancelled,
   MONTHLY_ID,
+  pollEntitlement,
   purchase,
   restore,
+  setPurchaseErrorHandler,
   YEARLY_ID,
 } from '../iap';
+import type { ExpoPurchaseError } from 'expo-iap';
 import { StringKey, useT } from '../i18n';
 import { androidTop, cardShadow, contentColumn, useTheme } from '../theme';
 
@@ -49,31 +52,51 @@ export function PaywallScreen({ onEntitled }: Props) {
   const t = useTheme();
   const tr = useT();
   const [prices, setPrices] = useState<Record<string, string> | null>(null);
+  // Tracks whether at least one *live* StoreKit product actually loaded. This
+  // is separate from `prices` (which always resolves, falling back to
+  // FALLBACK_PRICES for display) so we never fire requestPurchase for a SKU
+  // StoreKit never loaded — the reviewer's failed-purchase path.
+  const [productsLoaded, setProductsLoaded] = useState(false);
   const [selected, setSelected] = useState<string>(YEARLY_ID);
   const [busy, setBusy] = useState<'purchase' | 'restore' | null>(null);
+  // Latest purchase error delivered via the StoreKit event listener, used to
+  // tell a deferred "Ask to Buy" approval apart from a plain lag once the
+  // entitlement poll comes back empty.
+  const lastPurchaseError = useRef<ExpoPurchaseError | null>(null);
 
-  useEffect(() => {
-    let alive = true;
-    // A slow/unreachable network can leave the native StoreKit call hanging
-    // indefinitely (it may never resolve OR reject) — race it against a
-    // timeout so the paywall always falls back to usable pricing instead of
-    // spinning forever.
+  // Fetches live StoreKit products, updating display prices and the
+  // products-loaded gate. A slow/unreachable network can leave the native
+  // call hanging indefinitely (it may never resolve OR reject) — race it
+  // against a timeout so the paywall always falls back to usable pricing
+  // instead of spinning forever. Returns true if a live product loaded.
+  const loadProducts = async (): Promise<boolean> => {
     const timeout = new Promise<never>((_, reject) =>
       setTimeout(() => reject(new Error('getProducts timed out')), 6000)
     );
-    Promise.race([getProducts(), timeout])
-      .then((products) => {
-        if (!alive) return;
-        const byId: Record<string, string> = { ...FALLBACK_PRICES };
-        for (const p of products) byId[p.id] = p.displayPrice;
-        setPrices(byId);
-      })
-      .catch(() => {
-        if (alive) setPrices(FALLBACK_PRICES);
-      });
-    return () => {
-      alive = false;
-    };
+    try {
+      const products = await Promise.race([getProducts(), timeout]);
+      const byId: Record<string, string> = { ...FALLBACK_PRICES };
+      for (const p of products) byId[p.id] = p.displayPrice;
+      setPrices(byId);
+      setProductsLoaded(products.length > 0);
+      return products.length > 0;
+    } catch {
+      setPrices(FALLBACK_PRICES);
+      setProductsLoaded(false);
+      return false;
+    }
+  };
+
+  useEffect(() => {
+    loadProducts();
+    // Observe purchase errors StoreKit delivers as events (failures and
+    // deferred approvals) so handlePurchase can react to them.
+    setPurchaseErrorHandler((error) => {
+      lastPurchaseError.current = error;
+    });
+    return () => setPurchaseErrorHandler(null);
+    // loadProducts is stable for our purposes (no external deps); run once.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const price = (id: string) => (prices ?? FALLBACK_PRICES)[id];
@@ -81,18 +104,38 @@ export function PaywallScreen({ onEntitled }: Props) {
   const handlePurchase = async () => {
     setBusy('purchase');
     try {
+      // Gate: never initiate a purchase for a SKU StoreKit didn't load. If the
+      // live products aren't in yet, re-fetch and bail if they still fail.
+      if (!productsLoaded && !(await loadProducts())) {
+        Alert.alert(
+          tr('paywall.unavailableTitle'),
+          tr('paywall.unavailableBody')
+        );
+        return;
+      }
+      lastPurchaseError.current = null;
       await purchase(selected);
-      if (await checkEntitlement()) {
+      // Entitlement can lag the transaction — poll before deciding anything.
+      if (await pollEntitlement()) {
         onEntitled();
         return;
       }
-      Alert.alert(tr('paywall.almostThereTitle'), tr('paywall.almostThereBody'));
-    } catch (e) {
-      if (!isUserCancelled(e)) {
+      // Poll came back empty: a deferred "Ask to Buy" purchase is waiting for
+      // approval, not stuck — show that instead of the generic message.
+      if (isPurchaseDeferred(lastPurchaseError.current)) {
+        Alert.alert(tr('paywall.pendingTitle'), tr('paywall.pendingBody'));
+      } else {
         Alert.alert(
-          tr('paywall.purchaseFailedTitle'),
-          e instanceof Error ? e.message : tr('paywall.tryAgain')
+          tr('paywall.almostThereTitle'),
+          tr('paywall.almostThereBody')
         );
+      }
+    } catch (e) {
+      if (isPurchaseDeferred(e)) {
+        Alert.alert(tr('paywall.pendingTitle'), tr('paywall.pendingBody'));
+      } else if (!isUserCancelled(e)) {
+        // Prefer a friendly message over the raw native error text.
+        Alert.alert(tr('paywall.purchaseFailedTitle'), tr('paywall.tryAgain'));
       }
     } finally {
       setBusy(null);

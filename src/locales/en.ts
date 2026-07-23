@@ -50,6 +50,12 @@ export const en = {
   'paywall.nothingToRestoreTitle': 'Nothing to restore',
   'paywall.nothingToRestoreBody':
     'No active subscription was found for this Apple ID.',
+  'paywall.pendingTitle': 'Waiting for approval',
+  'paywall.pendingBody':
+    'Your purchase needs approval before it can start. It will unlock automatically once approved.',
+  'paywall.unavailableTitle': 'Store unavailable',
+  'paywall.unavailableBody':
+    'Subscriptions could not be loaded from the App Store. Please check your connection and try again.',
 
   // Post-purchase language picker
   'picker.title': 'What language do you speak?',
