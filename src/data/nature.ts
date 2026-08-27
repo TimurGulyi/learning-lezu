@@ -47,5 +47,7 @@ export const nature: Category = {
     { id: 'nature-38', en: 'root', ru: 'корень', hy: 'արմատ', translit: 'armat' },
     { id: 'nature-39', en: 'seed', ru: 'семя', hy: 'սերմ', translit: 'serm' },
     { id: 'nature-40', en: 'plant', ru: 'растение', hy: 'բույս', translit: 'buys' },
+    { id: 'nature-41', en: 'world', ru: 'мир', hy: 'աշխարհ', translit: 'ashkharh' },
+    { id: 'nature-42', en: 'air', ru: 'воздух', hy: 'օդ', translit: 'od' },
   ],
 };

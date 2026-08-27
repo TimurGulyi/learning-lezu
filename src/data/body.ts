@@ -51,5 +51,7 @@ export const body: Category = {
     { id: 'body-42', en: 'palm (of hand)', ru: 'ладонь', hy: 'ափ', translit: 'ap' },
     { id: 'body-43', en: 'heel', ru: 'пятка', hy: 'կրունկ', translit: 'krunk' },
     { id: 'body-44', en: 'thigh', ru: 'бедро', hy: 'ազդր', translit: 'azdr' },
+    { id: 'body-45', en: 'beard', ru: 'борода', hy: 'մորուք', translit: 'moruk' },
+    { id: 'body-46', en: 'waist', ru: 'талия', hy: 'գոտկատեղ', translit: 'gotkategh' },
   ],
 };

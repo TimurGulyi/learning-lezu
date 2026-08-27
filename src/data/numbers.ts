@@ -37,5 +37,8 @@ export const numbers: Category = {
     { id: 'numbers-28', en: 'ninety', ru: 'девяносто', hy: 'իննսուն', translit: 'innsun' },
     { id: 'numbers-29', en: 'one hundred', ru: 'сто', hy: 'հարյուր', translit: 'haryur' },
     { id: 'numbers-30', en: 'one thousand', ru: 'тысяча', hy: 'հազար', translit: 'hazar' },
+    { id: 'numbers-31', en: 'million', ru: 'миллион', hy: 'միլիոն', translit: 'milion' },
+    { id: 'numbers-32', en: 'number', ru: 'число', hy: 'թիվ', translit: 'tiv' },
+    { id: 'numbers-33', en: 'half', ru: 'половина', hy: 'կես', translit: 'kes' },
   ],
 };

@@ -49,5 +49,6 @@ export const colors: Category = {
     { id: 'colors-40', en: 'colorless', ru: 'бесцветный', hy: 'անգույն', translit: 'anguyn' },
     { id: 'colors-41', en: 'khaki', ru: 'хаки', hy: 'խակի', translit: 'khaki' },
     { id: 'colors-42', en: 'faded', ru: 'выцветший', hy: 'խունացած', translit: 'khunatsats' },
+    { id: 'colors-43', en: 'dark yellow', ru: 'тёмно-жёлтый', hy: 'մուգ դեղին', translit: 'mug deghin' },
   ],
 };
