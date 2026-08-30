@@ -40,5 +40,7 @@ export const numbers: Category = {
     { id: 'numbers-31', en: 'million', ru: 'миллион', hy: 'միլիոն', translit: 'milion' },
     { id: 'numbers-32', en: 'number', ru: 'число', hy: 'թիվ', translit: 'tiv' },
     { id: 'numbers-33', en: 'half', ru: 'половина', hy: 'կես', translit: 'kes' },
+    { id: 'numbers-34', en: 'first', ru: 'первый', hy: 'առաջին', translit: 'arajin' },
+    { id: 'numbers-35', en: 'second (ordinal)', ru: 'второй', hy: 'երկրորդ', translit: 'yerkrord' },
   ],
 };

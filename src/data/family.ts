@@ -53,5 +53,6 @@ export const family: Category = {
     { id: 'family-44', en: "father-in-law (wife's father)", ru: 'тесть', hy: 'աներ', translit: 'aner' },
     { id: 'family-45', en: 'surname', ru: 'фамилия', hy: 'ազգանուն', translit: 'azganun' },
     { id: 'family-46', en: 'wedding', ru: 'свадьба', hy: 'հարսանիք', translit: 'harsanik' },
+    { id: 'family-47', en: 'fiancé', ru: 'жених (обручённый)', hy: 'փեսացու', translit: 'pesatsu' },
   ],
 };
