@@ -1,3 +1,11 @@
+// Currently unreachable: nothing in App.tsx renders this screen anymore (the
+// voluntary 'paywall' screen state + its Settings entry point were removed).
+// The only render path left is App.tsx's hard-entitlement-gate branch, which
+// is itself dead while FREE_MODE is on (src/iap.ts). To bring this screen
+// back: flip FREE_MODE to false in src/iap.ts, restore the 'paywall' screen
+// state + render branch in App.tsx, and re-add an entry point that navigates
+// to it (e.g. the "Support the developer" row in SettingsScreen.tsx). Kept
+// intact and compiling otherwise — see src/iap.ts for the underlying gate.
 import { useEffect, useRef, useState } from 'react';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import {

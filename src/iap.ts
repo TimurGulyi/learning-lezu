@@ -1,3 +1,11 @@
+// Currently inert: FREE_MODE (below) short-circuits checkEntitlement() and
+// entitlementNow() to always report an active entitlement, so this module's
+// StoreKit purchase/restore flow never actually runs, and the UI has no
+// remaining entry point into PaywallScreen (see its top-of-file comment). To
+// bring monetization back: flip FREE_MODE to false here, and restore the
+// 'paywall' screen state + render branch in App.tsx plus an entry point that
+// navigates to it (e.g. re-add the "Support the developer" row in
+// SettingsScreen.tsx).
 import {
   ErrorCode,
   fetchProducts,
@@ -25,10 +33,11 @@ export const PRODUCT_IDS = [MONTHLY_ID, YEARLY_ID];
 const BYPASS = false;
 
 // Learning Lezu is currently free: every user is treated as entitled and the
-// paywall is never forced. The purchase flow still exists and is reachable
-// from Settings, so the approved subscription products stay legitimate and
-// monetisation can be switched back on by flipping this to false (plus a new
-// build — this is compiled in, there is no remote switch).
+// paywall is never forced. The purchase flow itself (this file) still exists
+// but has no UI entry point anymore (see top-of-file comment), so
+// monetisation can be switched back on by flipping this to false plus
+// restoring an entry point (plus a new build — this is compiled in, there is
+// no remote switch).
 export const FREE_MODE = true;
 
 let connecting: Promise<void> | null = null;

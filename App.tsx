@@ -26,8 +26,7 @@ type Screen =
   | 'home'
   | 'study'
   | 'practice'
-  | 'settings'
-  | 'paywall';
+  | 'settings';
 
 export default function App() {
   const [state, setState] = useState<AppState | null>(null);
@@ -277,19 +276,7 @@ export default function App() {
               streak: { count: 0, lastStudyDate: null, graceUsedOn: null },
             }))
           }
-          onOpenPaywall={() => setScreen('paywall')}
           onClose={() => setScreen('home')}
-        />
-      )}
-      {/* Reached only voluntarily from Settings — content is free either way
-          (see FREE_MODE in src/iap.ts), so this always offers a way back. */}
-      {screen === 'paywall' && (
-        <PaywallScreen
-          onEntitled={() => {
-            update((s) => ({ ...s, entitlement: entitlementNow(true) }));
-            setScreen('settings');
-          }}
-          onClose={() => setScreen('settings')}
         />
       )}
     </GestureHandlerRootView>

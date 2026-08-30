@@ -23,7 +23,9 @@ export const en = {
   'categories.wordMany': 'words',
   'categories.save': 'Save',
 
-  // Paywall
+  // Paywall — currently unused (FREE_MODE): PaywallScreen has no render path
+  // in App.tsx while src/iap.ts's FREE_MODE is on. Keys kept for parity and
+  // for when monetization is switched back on.
   'paywall.title': 'Learning Lezu Pro',
   'paywall.subtitle':
     'Every word is already free. Going Pro is optional — it just helps support future development.',
@@ -142,6 +144,9 @@ export const en = {
     'To get daily reminders, allow notifications for Learning Lezu in Settings > Notifications.',
   'settings.helpSection': 'HELP',
   'settings.replayTutorial': 'Replay tutorial',
+  // currently unused (FREE_MODE): the "Support the developer" row that used
+  // these keys was removed from SettingsScreen.tsx. Kept for parity and for
+  // when monetization is switched back on.
   'settings.supportSection': 'LEARNING LEZU PRO',
   'settings.supportDeveloper': 'Support the developer',
   'settings.dangerSection': 'DANGER ZONE',

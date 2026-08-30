@@ -23,7 +23,9 @@ export const ru: Record<StringKey, string> = {
   'categories.wordMany': 'слов',
   'categories.save': 'Сохранить',
 
-  // Paywall
+  // Paywall — currently unused (FREE_MODE): PaywallScreen has no render path
+  // in App.tsx while src/iap.ts's FREE_MODE is on. Keys kept for parity and
+  // for when monetization is switched back on.
   'paywall.title': 'Learning Lezu Pro',
   'paywall.subtitle':
     'Все слова уже бесплатны. Подписка Pro не обязательна — она просто помогает поддержать развитие приложения.',
@@ -143,6 +145,9 @@ export const ru: Record<StringKey, string> = {
     'Чтобы получать ежедневные напоминания, разрешите уведомления для Learning Lezu в Настройки > Уведомления.',
   'settings.helpSection': 'ПОМОЩЬ',
   'settings.replayTutorial': 'Повторить обучение',
+  // currently unused (FREE_MODE): the "Support the developer" row that used
+  // these keys was removed from SettingsScreen.tsx. Kept for parity and for
+  // when monetization is switched back on.
   'settings.supportSection': 'LEARNING LEZU PRO',
   'settings.supportDeveloper': 'Поддержать разработчика',
   'settings.dangerSection': 'ОПАСНАЯ ЗОНА',
