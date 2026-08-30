@@ -46,9 +46,13 @@ const BENEFITS: { icon: keyof typeof Ionicons.glyphMap; textKey: StringKey }[] =
 interface Props {
   // Called once a subscription (or trial) is confirmed active.
   onEntitled: () => void;
+  // Present only when the paywall was reached voluntarily (e.g. from
+  // Settings, in FREE_MODE) rather than as a hard gate — shows a back
+  // button so the screen can be dismissed without purchasing.
+  onClose?: () => void;
 }
 
-export function PaywallScreen({ onEntitled }: Props) {
+export function PaywallScreen({ onEntitled, onClose }: Props) {
   const t = useTheme();
   const tr = useT();
   const [prices, setPrices] = useState<Record<string, string> | null>(null);
@@ -182,6 +186,18 @@ export function PaywallScreen({ onEntitled }: Props) {
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: t.bg }]}>
       <ScrollView contentContainerStyle={[styles.content, contentColumn]}>
+        {onClose && (
+          <Pressable
+            onPress={onClose}
+            hitSlop={12}
+            style={styles.back}
+            accessibilityRole="button"
+          >
+            <Text style={[styles.backText, { color: t.accent }]}>
+              {tr('settings.back')}
+            </Text>
+          </Pressable>
+        )}
         <Text style={[styles.title, { color: t.text }]}>
           {tr('paywall.title')}
         </Text>
@@ -328,6 +344,8 @@ export function PaywallScreen({ onEntitled }: Props) {
 const styles = StyleSheet.create({
   safe: { flex: 1, paddingTop: androidTop },
   content: { padding: 20, paddingTop: 40, paddingBottom: 12 },
+  back: { alignSelf: 'flex-start', marginBottom: 12 },
+  backText: { fontSize: 17, fontWeight: '600' },
   title: { fontSize: 32, fontWeight: '700' },
   subtitle: { fontSize: 17, marginTop: 8 },
   benefits: { marginTop: 24, marginBottom: 8 },

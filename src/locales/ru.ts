@@ -24,8 +24,9 @@ export const ru: Record<StringKey, string> = {
   'categories.save': 'Сохранить',
 
   // Paywall
-  'paywall.title': 'Откройте доступ к Learning Lezu',
-  'paywall.subtitle': 'Изучайте армянский по несколько минут в день.',
+  'paywall.title': 'Learning Lezu Pro',
+  'paywall.subtitle':
+    'Все слова уже бесплатны. Подписка Pro не обязательна — она просто помогает поддержать развитие приложения.',
   'paywall.benefitWords': 'Сотни восточноармянских слов с произношением',
   'paywall.benefitSrs': 'Умное интервальное повторение, подстроенное под вашу память',
   'paywall.benefitStreaks': 'Серии дней подряд и ежедневные напоминания, чтобы не сбиться с пути',
@@ -35,9 +36,9 @@ export const ru: Record<StringKey, string> = {
   'paywall.periodMonth': 'месяц',
   'paywall.pricePerPeriod': '{price} / {period}',
   'paywall.badgeSave': 'ЭКОНОМИЯ 40%',
-  'paywall.cta': 'Начать бесплатный пробный период на 7 дней',
+  'paywall.cta': 'Начать бесплатный пробный период',
   'paywall.smallPrint':
-    '7 дней бесплатно, далее {price} в {period}. Отмена в любой момент.',
+    '1 месяц бесплатно, далее {price} в {period}. Отмена в любой момент.',
   'paywall.restore': 'Восстановить покупки',
   'paywall.restoring': 'Восстановление…',
   'paywall.terms': 'Условия использования',
@@ -142,6 +143,8 @@ export const ru: Record<StringKey, string> = {
     'Чтобы получать ежедневные напоминания, разрешите уведомления для Learning Lezu в Настройки > Уведомления.',
   'settings.helpSection': 'ПОМОЩЬ',
   'settings.replayTutorial': 'Повторить обучение',
+  'settings.supportSection': 'LEARNING LEZU PRO',
+  'settings.supportDeveloper': 'Поддержать разработчика',
   'settings.dangerSection': 'ОПАСНАЯ ЗОНА',
   'settings.resetProgress': 'Сбросить прогресс',
   'settings.resetConfirmTitle': 'Сбросить прогресс?',

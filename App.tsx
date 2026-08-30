@@ -26,7 +26,8 @@ type Screen =
   | 'home'
   | 'study'
   | 'practice'
-  | 'settings';
+  | 'settings'
+  | 'paywall';
 
 export default function App() {
   const [state, setState] = useState<AppState | null>(null);
@@ -183,9 +184,11 @@ export default function App() {
           }}
         />
       )}
-      {/* Hard gate: anywhere the app would land on 'home' without an active
-          subscription shows the paywall instead. The 7-day trial is the
-          StoreKit introductory offer, so the CTA unlocks new users too. */}
+      {/* Hard gate, effectively disabled while FREE_MODE is on (src/iap.ts):
+          checkEntitlement()/entitlementNow() always report active there, so
+          state.entitlement.active is true and this never renders. Left in
+          place — a one-line flip of FREE_MODE (plus a new build) restores
+          the real gate without touching this file. */}
       {screen === 'home' && !state.entitlement.active && (
         <PaywallScreen
           onEntitled={() =>
@@ -274,7 +277,19 @@ export default function App() {
               streak: { count: 0, lastStudyDate: null, graceUsedOn: null },
             }))
           }
+          onOpenPaywall={() => setScreen('paywall')}
           onClose={() => setScreen('home')}
+        />
+      )}
+      {/* Reached only voluntarily from Settings — content is free either way
+          (see FREE_MODE in src/iap.ts), so this always offers a way back. */}
+      {screen === 'paywall' && (
+        <PaywallScreen
+          onEntitled={() => {
+            update((s) => ({ ...s, entitlement: entitlementNow(true) }));
+            setScreen('settings');
+          }}
+          onClose={() => setScreen('settings')}
         />
       )}
     </GestureHandlerRootView>

@@ -24,6 +24,13 @@ export const PRODUCT_IDS = [MONTHLY_ID, YEARLY_ID];
 // to StoreKit. Flip by hand while developing only — never ship true.
 const BYPASS = false;
 
+// Learning Lezu is currently free: every user is treated as entitled and the
+// paywall is never forced. The purchase flow still exists and is reachable
+// from Settings, so the approved subscription products stay legitimate and
+// monetisation can be switched back on by flipping this to false (plus a new
+// build — this is compiled in, there is no remote switch).
+export const FREE_MODE = true;
+
 let connecting: Promise<void> | null = null;
 let finishListener: { remove: () => void } | null = null;
 let errorListener: { remove: () => void } | null = null;
@@ -95,6 +102,7 @@ export async function restore(): Promise<boolean> {
 // True if any subscription in the group is currently active. On iOS this is
 // backed by StoreKit 2 current entitlements, so trials count as active.
 export async function checkEntitlement(): Promise<boolean> {
+  if (FREE_MODE) return true;
   if (BYPASS) return true;
   await ensureConnection();
   return hasActiveSubscriptions(PRODUCT_IDS);
@@ -119,7 +127,7 @@ export async function pollEntitlement(
 }
 
 export function entitlementNow(active: boolean): Entitlement {
-  return { active, checkedAt: new Date().toISOString() };
+  return { active: FREE_MODE ? true : active, checkedAt: new Date().toISOString() };
 }
 
 export function isUserCancelled(e: unknown): boolean {

@@ -24,8 +24,9 @@ export const en = {
   'categories.save': 'Save',
 
   // Paywall
-  'paywall.title': 'Unlock Learning Lezu',
-  'paywall.subtitle': 'Learn Armenian a few minutes a day.',
+  'paywall.title': 'Learning Lezu Pro',
+  'paywall.subtitle':
+    'Every word is already free. Going Pro is optional — it just helps support future development.',
   'paywall.benefitWords': 'Hundreds of Eastern Armenian words with pronunciation',
   'paywall.benefitSrs': 'Smart spaced repetition tuned to your memory',
   'paywall.benefitStreaks': 'Streaks & daily reminders to keep you going',
@@ -35,8 +36,8 @@ export const en = {
   'paywall.periodMonth': 'month',
   'paywall.pricePerPeriod': '{price} / {period}',
   'paywall.badgeSave': 'SAVE 40%',
-  'paywall.cta': 'Start 7-day free trial',
-  'paywall.smallPrint': '7 days free, then {price} per {period}. Cancels anytime.',
+  'paywall.cta': 'Start free trial',
+  'paywall.smallPrint': '1 month free, then {price} per {period}. Cancels anytime.',
   'paywall.restore': 'Restore Purchases',
   'paywall.restoring': 'Restoring…',
   'paywall.terms': 'Terms of Use',
@@ -141,6 +142,8 @@ export const en = {
     'To get daily reminders, allow notifications for Learning Lezu in Settings > Notifications.',
   'settings.helpSection': 'HELP',
   'settings.replayTutorial': 'Replay tutorial',
+  'settings.supportSection': 'LEARNING LEZU PRO',
+  'settings.supportDeveloper': 'Support the developer',
   'settings.dangerSection': 'DANGER ZONE',
   'settings.resetProgress': 'Reset progress',
   'settings.resetConfirmTitle': 'Reset progress?',

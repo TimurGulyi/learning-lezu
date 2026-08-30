@@ -20,6 +20,9 @@ interface Props {
   onResetProgress: () => void;
   // Clears the tutorialSeen flag; the overlay shows again on Home.
   onReplayTutorial: () => void;
+  // Opens the (optional, voluntary) purchase flow. Content is free for
+  // everyone — this is reachable only from here, never forced.
+  onOpenPaywall: () => void;
   onClose: () => void;
 }
 
@@ -43,6 +46,7 @@ export function SettingsScreen({
   onChange,
   onResetProgress,
   onReplayTutorial,
+  onOpenPaywall,
   onClose,
 }: Props) {
   const t = useTheme();
@@ -272,6 +276,33 @@ export function SettingsScreen({
             >
               <Text style={[styles.rowText, { color: t.text }]}>
                 {tr('settings.replayTutorial')}
+              </Text>
+              <Text style={[styles.chevron, { color: t.textSecondary }]}>›</Text>
+            </Pressable>
+          </View>
+        </View>
+
+        <Text style={[styles.sectionLabel, { color: t.textSecondary }]}>
+          {tr('settings.supportSection')}
+        </Text>
+        <View
+          style={[
+            styles.card,
+            cardShadow,
+            { backgroundColor: t.surface, shadowColor: t.shadow },
+          ]}
+        >
+          <View style={styles.cardInner}>
+            <Pressable
+              onPress={onOpenPaywall}
+              accessibilityRole="button"
+              style={({ pressed }) => [
+                styles.row,
+                pressed && { backgroundColor: t.surfaceAlt },
+              ]}
+            >
+              <Text style={[styles.rowText, { color: t.text }]}>
+                {tr('settings.supportDeveloper')}
               </Text>
               <Text style={[styles.chevron, { color: t.textSecondary }]}>›</Text>
             </Pressable>
