@@ -53,5 +53,7 @@ export const time: Category = {
     { id: 'time-44', en: 'past', ru: 'прошлое', hy: 'անցյալ', translit: 'antsyal' },
     { id: 'time-45', en: 'future', ru: 'будущее', hy: 'ապագա', translit: 'apaga' },
     { id: 'time-46', en: 'sometimes', ru: 'иногда', hy: 'երբեմն', translit: 'yerbemn' },
+    { id: 'time-47', en: 'vacation', ru: 'отпуск', hy: 'արձակուրդ', translit: 'ardzakurd' },
+    { id: 'time-48', en: 'birthday / anniversary', ru: 'день рождения / годовщина', hy: 'տարեդարձ', translit: 'taredardz' },
   ],
 };

@@ -54,5 +54,7 @@ export const animals: Category = {
     { id: 'animals-45', en: 'dolphin', ru: 'дельфин', hy: 'դելֆին', translit: 'delfin' },
     { id: 'animals-46', en: 'insect', ru: 'насекомое', hy: 'միջատ', translit: 'mijat' },
     { id: 'animals-47', en: 'shark', ru: 'акула', hy: 'շնաձուկ', translit: 'shnadzuk' },
+    { id: 'animals-48', en: 'worm', ru: 'червь', hy: 'որդ', translit: 'vord' },
+    { id: 'animals-49', en: 'whale', ru: 'кит', hy: 'կետ', translit: 'ket' },
   ],
 };

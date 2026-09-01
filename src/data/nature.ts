@@ -51,5 +51,7 @@ export const nature: Category = {
     { id: 'nature-42', en: 'air', ru: 'воздух', hy: 'օդ', translit: 'od' },
     { id: 'nature-43', en: 'ice', ru: 'лёд', hy: 'սառույց', translit: 'saruyts' },
     { id: 'nature-44', en: 'desert', ru: 'пустыня', hy: 'անապատ', translit: 'anapat' },
+    { id: 'nature-45', en: 'hail', ru: 'град', hy: 'կարկուտ', translit: 'karkut' },
+    { id: 'nature-46', en: 'shadow', ru: 'тень', hy: 'ստվեր', translit: 'stver' },
   ],
 };
