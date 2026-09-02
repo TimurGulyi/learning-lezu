@@ -42,5 +42,8 @@ export const numbers: Category = {
     { id: 'numbers-33', en: 'half', ru: 'половина', hy: 'կես', translit: 'kes' },
     { id: 'numbers-34', en: 'first', ru: 'первый', hy: 'առաջին', translit: 'arajin' },
     { id: 'numbers-35', en: 'second (ordinal)', ru: 'второй', hy: 'երկրորդ', translit: 'yerkrord' },
+    { id: 'numbers-36', en: 'third', ru: 'третий', hy: 'երրորդ', translit: 'yerrord' },
+    { id: 'numbers-37', en: 'quarter', ru: 'четверть', hy: 'քառորդ', translit: 'karord' },
+    { id: 'numbers-38', en: 'piece / item (counter word)', ru: 'штука', hy: 'հատ', translit: 'hat' },
   ],
 };
