@@ -55,5 +55,7 @@ export const home: Category = {
     { id: 'home-46', en: 'frying pan', ru: 'сковорода', hy: 'թավա', translit: 'tava' },
     { id: 'home-47', en: 'bucket', ru: 'ведро', hy: 'դույլ', translit: 'duyl' },
     { id: 'home-48', en: 'iron (for clothes)', ru: 'утюг', hy: 'արդուկ', translit: 'arduk' },
+    { id: 'home-49', en: 'faucet / tap', ru: 'кран', hy: 'ծորակ', translit: 'tsorak' },
+    { id: 'home-50', en: 'broom', ru: 'метла', hy: 'ավել', translit: 'avel' },
   ],
 };

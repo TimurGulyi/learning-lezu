@@ -55,5 +55,7 @@ export const travel: Category = {
     { id: 'travel-46', en: 'departure', ru: 'отправление', hy: 'մեկնում', translit: 'meknum' },
     { id: 'travel-47', en: 'capital city', ru: 'столица', hy: 'մայրաքաղաք', translit: 'mayrakaghak' },
     { id: 'travel-48', en: 'abroad', ru: 'заграница', hy: 'արտասահման', translit: 'artasahman' },
+    { id: 'travel-49', en: 'traffic light', ru: 'светофор', hy: 'լուսացույց', translit: 'lusatsuyts' },
+    { id: 'travel-50', en: 'square / plaza', ru: 'площадь', hy: 'հրապարակ', translit: 'hraparak' },
   ],
 };
