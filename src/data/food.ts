@@ -55,5 +55,8 @@ export const food: Category = {
     { id: 'food-46', en: 'mushroom', ru: 'гриб', hy: 'սունկ', translit: 'sunk' },
     { id: 'food-47', en: 'pomegranate', ru: 'гранат', hy: 'նուռ', translit: 'nur' },
     { id: 'food-48', en: 'sour cherry', ru: 'вишня', hy: 'բալ', translit: 'bal' },
+    { id: 'food-49', en: 'flour', ru: 'мука', hy: 'ալյուր', translit: 'alyur' },
+    { id: 'food-50', en: 'oil (cooking)', ru: 'растительное масло', hy: 'ձեթ', translit: 'dzet' },
+    { id: 'food-51', en: 'khorovats (barbecue)', ru: 'шашлык', hy: 'խորոված', translit: 'khorovats' },
   ],
 };

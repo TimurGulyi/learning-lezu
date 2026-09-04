@@ -56,5 +56,6 @@ export const body: Category = {
     { id: 'body-47', en: 'mustache', ru: 'усы', hy: 'բեղ', translit: 'begh' },
     { id: 'body-48', en: 'vein', ru: 'вена', hy: 'երակ', translit: 'yerak' },
     { id: 'body-49', en: 'voice', ru: 'голос', hy: 'ձայն', translit: 'dzayn' },
+    { id: 'body-50', en: 'skull', ru: 'череп', hy: 'գանգ', translit: 'gang' },
   ],
 };

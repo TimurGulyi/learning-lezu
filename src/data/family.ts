@@ -56,5 +56,6 @@ export const family: Category = {
     { id: 'family-47', en: 'fiancé', ru: 'жених (обручённый)', hy: 'փեսացու', translit: 'pesatsu' },
     { id: 'family-48', en: 'man (male adult)', ru: 'мужчина', hy: 'տղամարդ', translit: 'tghamard' },
     { id: 'family-49', en: 'infant / small child', ru: 'младенец', hy: 'մանուկ', translit: 'manuk' },
+    { id: 'family-50', en: 'fiancée', ru: 'невеста (обручённая)', hy: 'հարսնացու', translit: 'harsnatsu' },
   ],
 };

@@ -56,5 +56,6 @@ export const nature: Category = {
     { id: 'nature-47', en: 'meadow', ru: 'луг', hy: 'մարգագետին', translit: 'margagetin' },
     { id: 'nature-48', en: 'temperature', ru: 'температура', hy: 'ջերմաստիճան', translit: 'jermastichan' },
     { id: 'nature-49', en: 'sunset', ru: 'закат', hy: 'մայրամուտ', translit: 'mayramut' },
+    { id: 'nature-50', en: 'earthquake', ru: 'землетрясение', hy: 'երկրաշարժ', translit: 'yerkrasharzh' },
   ],
 };
