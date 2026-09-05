@@ -83,3 +83,25 @@ Notes:
 - A candidate ուսապարկ "backpack" was dropped during generation — already travel-36.
 - **No audio.** None of these 10 words has a pronunciation clip or an `src/audioMap.ts`
   entry — `scripts/gen-audio.sh` needs espeak-ng + macOS `afconvert` and must be run on the Mac.
+
+---
+
+## 2026-09-05 — 10 words (essentials, verbs)
+
+Categories chosen because the bank had **zero basic adjectives** bank-wide and was
+missing four top-frequency verbs (pay, meet, call, try).
+
+| Category | id | hy | translit | en | ru |
+|---|---|---|---|---|---|
+| essentials | essentials-51 | մեծ | mets | big | большой |
+| essentials | essentials-52 | փոքր | pokr | small | маленький |
+| essentials | essentials-53 | լավ | lav | good | хороший |
+| essentials | essentials-54 | վատ | vat | bad | плохой |
+| essentials | essentials-55 | տաք | tak | hot / warm | горячий |
+| essentials | essentials-56 | սառը | sarə | cold | холодный |
+| verbs | verbs-57 | վճարել | vcharel | to pay | платить |
+| verbs | verbs-58 | հանդիպել | handipel | to meet | встречать |
+| verbs | verbs-59 | զանգահարել | zangaharel | to call (by phone) | звонить |
+| verbs | verbs-60 | փորձել | pordzel | to try | пробовать |
+
+**Bank total after this run: 653 words.**
