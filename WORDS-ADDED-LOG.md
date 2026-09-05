@@ -86,6 +86,251 @@ Notes:
 
 ---
 
+## 2026-08-31 — 10 words (nature, clothes, body, time, animals)
+
+Commit `c18af5b` on `content/wordbank-additions`.
+
+Categories chosen: the five thinnest with real learner-visible gaps — nature 44,
+clothes 44, body 46, time 46, animals 47. Two each. **numbers (35)** was skipped despite
+being the smallest: it holds cardinals 0–1,000,000 plus "number", "half" and the ordinals
+first/second, and has been the target of the last two runs — the remaining additions there
+are diminishing. **colors (44)** skipped as effectively saturated for a beginner.
+
+| Category | id | hy | translit | en | ru |
+|---|---|---|---|---|---|
+| nature | nature-45 | կարկուտ | karkut | hail | град |
+| nature | nature-46 | ստվեր | stver | shadow | тень |
+| clothes | clothes-45 | պիժամա | pizhama | pajamas | пижама |
+| clothes | clothes-46 | ժիլետ | zhilet | vest | жилет |
+| body | body-47 | բեղ | begh | mustache | усы |
+| body | body-48 | երակ | yerak | vein | вена |
+| time | time-47 | արձակուրդ | ardzakurd | vacation | отпуск |
+| time | time-48 | տարեդարձ | taredardz | birthday / anniversary | день рождения / годовщина |
+| animals | animals-48 | որդ | vord | worm | червь |
+| animals | animals-49 | կետ | ket | whale | кит |
+
+**Bank total after this run: 613 words.**
+
+Verification: `npx tsc --noEmit` clean (exit 0); all 613 entries re-parsed, ids sequential
+per category with no gaps or collisions, every `hy` string Armenian-Unicode-plus-space only
+with no whitespace or uppercase anomalies, every `translit` mechanically re-derived from
+`hy` under the documented scheme with **0 mismatches across the whole bank** (independent
+deriver written and run by the orchestrator, not the generating agent). Duplicate `hy`
+bank-wide = exactly the three known-legit cases (ձուկ, հավ, շաբաթ). Diff is exactly 10
+added lines across 5 files, no existing entry touched.
+
+Gaps filled:
+- `nature-45` կարկուտ — nature had rain, snow, storm, fog, lightning and thunder but no hail.
+- `nature-46` ստվեր — no light/shade concept existed anywhere in the bank.
+- `clothes-45/46` — clothes covered outerwear, shoes and underwear but had no loungewear
+  or layering piece. պիժամա is distinct from clothes-42 գիշերազգեստ "nightgown".
+- `body-47` բեղ — the bank had մորուք "beard" (body-45) but not mustache. Stored in the
+  singular to match how մորուք is stored, though everyday speech often uses plural բեղեր.
+- `body-48` երակ — register matches the existing թոք/երիկամ/լյարդ/մկան anatomical entries.
+- `animals-48/49` — animals had insects, sea creatures (dolphin, shark) and farm animals
+  but neither worm nor whale.
+
+Orchestrator amendments and judgment calls:
+- **`time-48` տարեդարձ was re-glossed during review.** The generating agent proposed
+  "anniversary / годовщина", which is dictionary-correct but misses the dominant everyday
+  usage — in Eastern Armenian տարեդարձ overwhelmingly means *birthday*
+  (շնորհավոր տարեդարձդ = "happy birthday"); a wedding anniversary is usually
+  ամուսնության տարեդարձ. Changed to "birthday / anniversary" so a learner is not misled.
+  Compound glosses follow existing bank precedent (հարս, փեսա, նա, քիչ).
+- **`animals-49` կետ is polysemous** — also "point / dot / period". Unambiguous in the
+  animals category in-app, and consistent with existing accepted flags (կոճ, կող).
+- **`time-47` արձակուրդ** covers both school holidays and work leave; the Russian gloss
+  отпуск names only the work-leave sense (каникулы is the school sense). Left as-is —
+  the English "vacation" carries the general meaning a beginner needs.
+- Rejected during generation as already present: ծիածան (colors-26), ծով (travel-27),
+  պայուսակ (travel-12).
+
+Process note: this run was done in a scratch clone at `/tmp/lezu` pushed back to the
+branch, because Timur's working tree is checked out on `feat/free-mode` (the 1.0.1
+free-mode work) and the word-bank state lives only on `content/wordbank-additions`.
+His checkout and tracked files were left untouched.
+
+- **No audio.** None of these 10 words has a pronunciation clip or an `src/audioMap.ts`
+  entry — `scripts/gen-audio.sh` needs espeak-ng + macOS `afconvert` and must be run on the Mac.
+
+## 2026-09-01 — audio backfill (no new words this entry)
+
+Commit `5bca5d2` on `content/wordbank-additions`: generated the 30 pronunciation
+clips missing since the Aug 27/30/31 word runs (all 30 words from those runs),
+regenerated `src/audioMap.ts` (30 pure insertions), bank now 613/613 words with audio.
+
+**Audio generation now works in the sandbox.** `scripts/gen-audio.sh` is
+cross-platform (afconvert on macOS, `ffmpeg -nostdin` AAC on Linux, identical
+AAC-LC mono 22.05 kHz .m4a format — waveform correlation vs the Mac-made clips
+>0.99) and incremental (existing clips untouched byte-for-byte; only missing
+words are synthesized; orphans of removed words are deleted; `--full` forces a
+clean re-encode). New `scripts/setup-espeak-linux.sh` builds eSpeak-NG 1.52.0
+(same version as Homebrew's) into /tmp/espeak, since apt needs root and
+ports.ubuntu.com is off the sandbox allowlist. Future daily runs should run
+both scripts after the word commit — see the updated task SKILL.md.
+
+## 2026-09-02 — 10 words (numbers, clothes, nature, family, body)
+
+Commits `9370201` (words) + `8defa36` (audio) on `content/wordbank-additions`.
+Bank: 613 → **623 words**, all 623 with pronunciation clips.
+
+| id | hy | translit | en | ru |
+|---|---|---|---|---|
+| numbers-36 | երրորդ | yerrord | third | третий |
+| numbers-37 | քառորդ | karord | quarter | четверть |
+| numbers-38 | հատ | hat | piece / item (counter word) | штука |
+| clothes-47 | դրամապանակ | dramapanak | wallet | кошелёк |
+| clothes-48 | կոստյում | kostyum | suit | костюм |
+| nature-47 | մարգագետին | margagetin | meadow | луг |
+| nature-48 | ջերմաստիճան | jermastichan | temperature | температура |
+| family-48 | տղամարդ | tghamard | man (male adult) | мужчина |
+| family-49 | մանուկ | manuk | infant / small child | младенец |
+| body-49 | ձայն | dzayn | voice | голос |
+
+Categories chosen as the five thinnest on the branch (numbers 35, colors 44,
+clothes 46, nature 46, family 47). Colors was skipped despite being second-thinnest —
+the category is near-saturated with real color terms and the remaining candidates
+were compound shade names of little beginner value.
+
+**Orchestrator amendments — three of the generating agent's entries were changed
+before commit:**
+
+- **`clothes-48` անձրևազգեստ "raincoat" → կոստյում "suit".** The subagent's own
+  report said it had *coined* անձրևազգեստ by analogy with the file's existing
+  `X + զգեստ` compounds (գիշերազգեստ, լողազգեստ, համազգեստ). Pattern-plausible is not
+  attested, and the common Eastern Armenian word for a raincoat is անձրևանոց — which
+  also means umbrella and would have collided semantically with `clothes-33` հովանոց.
+  Replaced with կոստյում, an unambiguous everyday borrowing with no coinage risk.
+  **Rule for future runs: if a subagent says it constructed a word rather than
+  recalled one, reject it.**
+- **`family-48` մարդ "man / person" → տղամարդ "man (male adult)".** մարդ is a
+  top-frequency word, but in the *family* category, sitting three rows under
+  `family-20` ամուսին "husband" and `family-21` կին "wife", it teaches the wrong thing:
+  colloquial Eastern Armenian uses իմ մարդը for "my husband". տղամարդ is unambiguous
+  and fills the actual gap (the bank had տղա/աղջիկ but no adult man/woman pair).
+- **`family-49` մանուկ re-glossed "baby / infant" → "infant / small child".** մանուկ
+  is standard but its range overlaps `family-10` երեխա "child"; the narrower English
+  gloss oversold it. ru младենец left as-is. Follows the `time-48` տարեդարձ precedent.
+
+Rejected during generation as already in the bank: ծով (travel-27), երկիր (nature),
+ափ (already body-42 "palm").
+
+Verification: independent re-derivation of all 623 translits from `hy` under the
+documented scheme (0 mismatches), Armenian-only Unicode check, id sequence check,
+whole-bank duplicate scan — 0 blocking problems. The 3 duplicate `hy` values reported
+(ձուկ, հավ, շաբաթ) are pre-existing and intentional cross-category entries.
+`npx tsc --noEmit` clean before both commits.
+
+Audio: `setup-espeak-linux.sh` + `gen-audio.sh` in the scratch clone reported
+`synthesized 10 new clips`; `src/audioMap.ts` diff is 10 pure insertions with zero
+deletions, no existing `assets/audio/*.m4a` modified, and ffprobe on a new clip
+confirms aac / LC / 22050 Hz / mono.
+
+Process note: run done in a scratch clone at `/tmp/lezu` and pushed to the branch —
+Timur's checkout stays on `feat/free-mode` and was left untouched.
+
+## 2026-09-03 — 10 words (numbers, home, travel, clothes, nature, time)
+Bank: 623 → 633 words. Commits `e0388d5` (words) + `3fc0225` (audio) on `content/wordbank-additions`.
+
+| id | hy | translit | en | ru |
+|---|---|---|---|---|
+| numbers-39 | զույգ | zuyg | pair | пара |
+| numbers-40 | մի քանի | mi kani | several | несколько |
+| home-49 | ծորակ | tsorak | faucet / tap | кран |
+| home-50 | ավել | avel | broom | метла |
+| travel-49 | լուսացույց | lusatsuyts | traffic light | светофор |
+| travel-50 | հրապարակ | hraparak | square / plaza | площадь |
+| clothes-49 | գործվածք | gortsvatsk | fabric | ткань |
+| clothes-50 | լվացք | lvatsk | laundry | стирка |
+| nature-49 | մայրամուտ | mayramut | sunset | закат |
+| time-49 | վերջերս | verjers | recently | недавно |
+
+Categories chosen: `numbers` was the thinnest list (38) and lacked "pair"/"several";
+`home`, `travel`, `clothes`, `nature` and `time` were all tied at 48 and each had an
+obvious everyday gap. `colors` (44) was skipped despite being second-thinnest — it is
+already saturated to the point where additions would be obscure shades.
+
+Rejected during generation: **cap** (clothes) — same word as `clothes-19` գլխարկ "hat";
+**ծիածան rainbow** (nature) — already in the bank as `colors-26`.
+
+Note on the dispatch: the subagent was given next-ids one too low for five of the six
+categories (the orchestrator derived them from entry counts, but the last existing id
+already equals the count). It caught this by reading each file's tail before writing —
+which is why the task tells it to verify ids rather than trust them.
+
+Verification: all 10 translits independently re-derived from `hy` by the orchestrator
+character-by-character under the documented scheme (10/10 match); Armenian-only Unicode
+check passed; ids sequential with no gaps or collisions; each new `hy` occurs exactly
+once bank-wide and no new `en` gloss duplicates an existing sense; `npx tsc --noEmit`
+clean (exit 0).
+
+Audio: `gen-audio.sh` reported `synthesized 10 new clips`; `src/audioMap.ts` diff is
+10 insertions / 0 deletions; `git status` shows 10 new `assets/audio/*.m4a` and zero
+modified existing clips; ffprobe on `travel-50` → aac / LC / 22050 Hz / mono.
+
+Process: run done in a scratch clone at `/tmp/lezu` and pushed to the branch — Timur's
+checkout stays on `feat/free-mode` with its uncommitted work untouched.
+
+---
+
+## 2026-09-04 — 10 words (food, numbers, animals, body, family, nature, time)
+
+Bank: 633 → 643 words. Commits `6599819` (words) + `dc56a1d` (audio) on `content/wordbank-additions`.
+
+| id | hy | translit | en | ru |
+|---|---|---|---|---|
+| food-49 | ալյուր | alyur | flour | мука |
+| food-50 | ձեթ | dzet | oil (cooking) | растительное масло |
+| food-51 | խորոված | khorovats | khorovats (barbecue) | шашлык |
+| numbers-41 | չորրորդ | chorrord | fourth | четвёртый |
+| numbers-42 | հինգերորդ | hingerord | fifth | пятый |
+| animals-50 | ընձուղտ | əndzught | giraffe | жираф |
+| body-50 | գանգ | gang | skull | череп |
+| family-50 | հարսնացու | harsnatsu | fiancée | невеста (обручённая) |
+| nature-50 | երկրաշարժ | yerkrasharzh | earthquake | землетрясение |
+| time-50 | հանգստյան օրեր | hangstyan orer | weekend | выходные |
+
+Categories chosen: `numbers` (40) and `food` (48) were the two thinnest lists that still
+had obvious everyday gaps, so they took 5 of the 10 slots — `food` in particular had not
+been extended since the original bank and was missing basic pantry items. `animals`,
+`body`, `family`, `nature` and `time` were all tied at 49 and each took one.
+**`colors` (44) was deliberately skipped for the second run running** — it is the
+second-thinnest list but is saturated to the point where any addition would be an obscure
+shade; the 2026-09-03 run reached the same conclusion. Recording it here so future runs
+stop re-deriving it: treat `colors` as complete unless a genuinely common term is spotted.
+
+Rejected during generation: **մարդ "person/man"** (family) — a prior run already changed
+`family-48` away from մարդ to տղամարդ for teaching the wrong sense next to husband/wife;
+**ափ "coast"** (nature) — already in the bank as `body-42` "palm", a bank-wide `hy`
+duplicate; **"toe"** (body) — Eastern Armenian is the multi-word ոտքի մատ, which overlaps
+`body-17` մատ "finger".
+
+Judgment call worth flagging: **body-50 գանգ "skull"** is slightly clinical for a beginner
+bank, but `body` is saturated (50 entries already covering every everyday external part
+plus lung/kidney/liver/vein), so the remaining single-word gaps are all of this register.
+`body` should probably be considered complete too.
+
+Verification (orchestrator, independent of the subagent's own report): all 643 entries in
+the bank re-parsed from source and **every one of the 643 translits mechanically
+re-derived** from its `hy` under the documented scheme — 0 mismatches bank-wide, including
+all 10 new ones. Armenian-only Unicode check passed on all 643; ids sequential per category
+with no gaps or collisions; the only bank-wide `hy` duplicates are the three known-legit
+cases (ձուկ, հավ, շաբաթ); no `en` duplicates within any category; `npx tsc --noEmit` exit 0.
+
+Audio: `gen-audio.sh` reported `synthesized 10 new clips`; `src/audioMap.ts` diff is exactly
+10 insertions / 0 deletions matching the 10 new ids; `git status` shows 10 new
+`assets/audio/*.m4a` and **0 modified existing clips**; ffprobe on `nature-50` and `food-51`
+→ aac / LC / 22050 Hz / mono.
+
+Process note: parsing the bank needs a regex that accepts **double-quoted** `en`/`ru` values —
+9 entries (essentials-12, family-16..19, family-41..44) use `"..."` because the gloss contains
+an apostrophe. A single-quote-only regex silently drops them and undercounts the bank by 9.
+
+Run done in a scratch clone at `/tmp/lezu` and pushed to the branch — Timur's checkout stays
+on `feat/free-mode` with its uncommitted free-mode work untouched.
+
+---
+
 ## 2026-09-05 — 10 words (essentials, verbs)
 
 Categories chosen because the bank had **zero basic adjectives** bank-wide and was
@@ -105,3 +350,28 @@ missing four top-frequency verbs (pay, meet, call, try).
 | verbs | verbs-60 | փորձել | pordzel | to try | пробовать |
 
 **Bank total after this run: 653 words.**
+
+Verification (orchestrator, independent of the subagent): all **653** entries re-parsed from
+source; every one of the 653 translits mechanically re-derived from its `hy` under the
+documented scheme — **0 mismatches bank-wide**. Armenian-only Unicode check passed on all 653;
+ids sequential per category with no gaps or collisions; the only bank-wide `hy` duplicates are
+the three known-legit cases (ձուկ, հավ, շաբաթ); no `en` duplicates within any category;
+`npx tsc --noEmit` exit 0.
+
+Gap that drove today's selection: a bank-wide exact-match scan found the 643-word bank
+contained **no basic adjectives at all** — մեծ, փոքր, լավ, վատ, տաք, սառը, նոր, հին, երկար,
+կարճ were all absent (the only adjectives anywhere were the shade words in `colors`). Six of
+the eight most basic go in today; նոր/հին/երկար/կարճ/բարձր/ցածր/հեշտ/դժվար remain free for
+the next runs. `verbs` was chosen despite being the largest category because վճարել, հանդիպել,
+զանգահարել and փորձել are top-frequency everyday verbs and were all missing.
+
+Audio: `gen-audio.sh` printed `Map covers 653 words; synthesized 10 new clips`; `src/audioMap.ts`
+diff is exactly 10 insertions / 0 deletions matching the 10 new ids; the audio commit adds 10
+`assets/audio/*.m4a` with **0 modified existing clips**; ffprobe on `essentials-56` and
+`verbs-60` → aac / LC / 22050 Hz / mono.
+
+Process note: **the branch copy of this log had drifted.** `WORDS-ADDED-LOG.md` is *untracked*
+in Timur's working tree, so the Aug 31 – Sep 4 runs appended their sections to the file on disk
+but those five entries were never committed to `content/wordbank-additions` — the branch copy
+stopped at Aug 30. Reconciled this run: the branch copy is now the full file. Future runs should
+read the on-disk file (the superset) and commit it.
