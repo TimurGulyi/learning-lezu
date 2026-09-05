@@ -57,5 +57,11 @@ export const essentials: Category = {
     { id: 'essentials-48', en: 'place', ru: 'место', hy: 'տեղ', translit: 'tegh' },
     { id: 'essentials-49', en: 'question', ru: 'вопрос', hy: 'հարց', translit: 'harts' },
     { id: 'essentials-50', en: 'answer', ru: 'ответ', hy: 'պատասխան', translit: 'pataskhan' },
+    { id: 'essentials-51', en: 'big', ru: 'большой', hy: 'մեծ', translit: 'mets' },
+    { id: 'essentials-52', en: 'small', ru: 'маленький', hy: 'փոքր', translit: 'pokr' },
+    { id: 'essentials-53', en: 'good', ru: 'хороший', hy: 'լավ', translit: 'lav' },
+    { id: 'essentials-54', en: 'bad', ru: 'плохой', hy: 'վատ', translit: 'vat' },
+    { id: 'essentials-55', en: 'hot / warm', ru: 'горячий', hy: 'տաք', translit: 'tak' },
+    { id: 'essentials-56', en: 'cold', ru: 'холодный', hy: 'սառը', translit: 'sarə' },
   ],
 };
