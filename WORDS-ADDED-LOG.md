@@ -375,3 +375,37 @@ in Timur's working tree, so the Aug 31 – Sep 4 runs appended their sections to
 but those five entries were never committed to `content/wordbank-additions` — the branch copy
 stopped at Aug 30. Reconciled this run: the branch copy is now the full file. Future runs should
 read the on-disk file (the superset) and commit it.
+
+## 2026-09-06 — 10 words (essentials, numbers)
+
+The bank's documented gap is basic adjectives — the Sep 5 run added
+մեծ/փոքր/լավ/վատ/տաք/սառը and explicitly left նոր/հին/երկար/կարճ/բարձր/ցածր/հեշտ/դժվար
+free for a future run; today closes that set. `numbers` was the thinnest category (42
+entries) and անգամ/տոկոս are everyday words absent bank-wide.
+
+| Category | id | hy | translit | en | ru |
+|---|---|---|---|---|---|
+| essentials | essentials-57 | նոր | nor | new | новый |
+| essentials | essentials-58 | հին | hin | old | старый |
+| essentials | essentials-59 | երկար | yerkar | long | длинный |
+| essentials | essentials-60 | կարճ | karch | short | короткий |
+| essentials | essentials-61 | հեշտ | hesht | easy | лёгкий |
+| essentials | essentials-62 | դժվար | dzhvar | difficult | трудный |
+| essentials | essentials-63 | բարձր | bardzr | high / tall | высокий |
+| essentials | essentials-64 | ցածր | tsatsr | low | низкий |
+| numbers | numbers-43 | անգամ | angam | time (instance) | раз |
+| numbers | numbers-44 | տոկոս | tokos | percent | процент |
+
+**Bank total after this run: 663 words.**
+
+Verification: dedupe check against every `hy:` field in `src/data/*.ts` plus this log found
+all 10 words absent before editing (the only pre-existing hits were the substring/prose cases
+հինգերորդ, նորից, and the Sep 5 log's own mention of the remaining adjective set — none an
+exact-field match). Entries appended to the end of each `words` array in the existing
+`{ id, en, ru, hy, translit }` shape with no renumbering or reordering of prior entries.
+`npx tsc --noEmit` exit 0.
+
+Audio: `gen-audio.sh` printed `Map covers 663 words; synthesized 10 new clips`; `src/audioMap.ts`
+diff is exactly 10 insertions / 0 deletions matching the 10 new ids; the audio commit adds 10
+`assets/audio/*.m4a` files with **0 modified existing clips**; ffprobe on `essentials-64` and
+`numbers-44` → aac / LC / 22050 Hz / mono.
