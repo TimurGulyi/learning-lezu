@@ -57,5 +57,9 @@ export const animals: Category = {
     { id: 'animals-48', en: 'worm', ru: 'червь', hy: 'որդ', translit: 'vord' },
     { id: 'animals-49', en: 'whale', ru: 'кит', hy: 'կետ', translit: 'ket' },
     { id: 'animals-50', en: 'giraffe', ru: 'жираф', hy: 'ընձուղտ', translit: 'əndzught' },
+    { id: 'animals-51', en: 'parrot', ru: 'попугай', hy: 'թութակ', translit: 'tutak' },
+    { id: 'animals-52', en: 'mosquito', ru: 'комар', hy: 'մոծակ', translit: 'motsak' },
+    { id: 'animals-53', en: 'octopus', ru: 'осьминог', hy: 'ութոտնուկ', translit: 'utotnuk' },
+    { id: 'animals-54', en: 'peacock', ru: 'павлин', hy: 'սիրամարգ', translit: 'siramarg' },
   ],
 };
