@@ -409,3 +409,46 @@ Audio: `gen-audio.sh` printed `Map covers 663 words; synthesized 10 new clips`; 
 diff is exactly 10 insertions / 0 deletions matching the 10 new ids; the audio commit adds 10
 `assets/audio/*.m4a` files with **0 modified existing clips**; ffprobe on `essentials-64` and
 `numbers-44` → aac / LC / 22050 Hz / mono.
+
+## 2026-09-07 — 10 words (time, home, animals)
+
+Categories chosen: the two nominal thinnest (colors 44, numbers 44) were checked first and are
+saturated — colors has every basic hue plus shade modifiers, numbers has cardinals 0–1M,
+ordinals 1st–5th, half/quarter/pair/several/percent. family (50) also proved saturated
+(family-16–19 already cover paternal *and* maternal aunt/uncle plus in-laws both sides). Moved
+to the 50-tier and found real beginner-visible gaps: `time` had no everyday temporal function
+words (already / still / immediately); `home` had a faucet (home-49) but no sink, and no
+elevator or candle; `animals` covered farm, sea and exotic animals but not parrot, mosquito,
+octopus or peacock.
+
+| Category | id | hy | translit | en | ru |
+|---|---|---|---|---|---|
+| time | time-51 | արդեն | arden | already | уже |
+| time | time-52 | դեռ | der | still / yet | ещё |
+| time | time-53 | անմիջապես | anmijapes | immediately | немедленно |
+| home | home-51 | լվացարան | lvatsaran | sink | раковина |
+| home | home-52 | վերելակ | verelak | elevator | лифт |
+| home | home-53 | մոմ | mom | candle | свеча |
+| animals | animals-51 | թութակ | tutak | parrot | попугай |
+| animals | animals-52 | մոծակ | motsak | mosquito | комар |
+| animals | animals-53 | ութոտնուկ | utotnuk | octopus | осьминог |
+| animals | animals-54 | սիրամարգ | siramarg | peacock | павлин |
+
+**Bank total after this run: 673 words.**
+
+Orchestrator correction: the subagent first proposed **մժեղ** ("mzhegh") for *mosquito*. That
+form means gnat/midge in Eastern Armenian; the everyday word is **մոծակ**. Swapped before the
+audio pass and the word commit was amended. Worth remembering for future runs — near-synonyms
+that a dictionary lists under the same English gloss are the main way an off-register word
+gets into this bank.
+
+Verification: each of the 10 `hy` strings occurs exactly once across all of `src/data/*.ts`
+(673 `hy:` fields total) and zero times in this log prior to today; no duplicate `id:` values
+bank-wide; all 10 `hy` strings are pure Armenian Unicode (U+0531–U+058F) plus spaces with no
+leading/trailing/double whitespace; every translit independently re-derived from its `hy` by
+the documented scheme. `npx tsc --noEmit` exit 0.
+
+Audio: `gen-audio.sh` printed `Map covers 673 words; synthesized 10 new clips`; the
+`src/audioMap.ts` diff is exactly 10 insertions / 0 deletions matching the 10 new ids;
+`git status` shows 0 modified existing `assets/audio/*.m4a`; ffprobe on `animals-52` and
+`time-53` → aac / LC / 22050 Hz / mono.
