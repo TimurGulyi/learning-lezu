@@ -498,10 +498,10 @@ manual pass got wrong on the first attempt (wrote "krdzkal" from an unrelated we
 before the mechanical scheme was reapplied — caught before commit). `npx tsc --noEmit` exit 0
 (after `npm ci`, ~1 min install, 497 packages).
 
-Audio: not run this pass — per the orchestrator's standing instruction, audio generation is
-handled by the orchestrator/Timur's Mac (`gen-audio.sh` needs espeak-ng + macOS `afconvert`,
-unavailable in this sandbox). The 10 new entries have no pronunciation clip until that script
-runs.
+Audio: generated in the sandbox by the orchestrator after the word commit. `gen-audio.sh`
+printed `Map covers 683 words; synthesized 10 new clips`; `src/audioMap.ts` diff is exactly
+10 insertions / 0 deletions matching the 10 new ids; `git status` shows 0 modified existing
+`assets/audio/*.m4a`; ffprobe on `body-53` and `travel-52` → aac / LC / 22050 Hz / mono.
 
 Process: run done in the scratch clone at `/tmp/lezu-run` on `content/wordbank-additions`;
 Timur's live checkout at `~/learning-lezu` was not touched.
