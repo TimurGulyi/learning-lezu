@@ -57,5 +57,9 @@ export const body: Category = {
     { id: 'body-48', en: 'vein', ru: 'вена', hy: 'երակ', translit: 'yerak' },
     { id: 'body-49', en: 'voice', ru: 'голос', hy: 'ձայն', translit: 'dzayn' },
     { id: 'body-50', en: 'skull', ru: 'череп', hy: 'գանգ', translit: 'gang' },
+    { id: 'body-51', en: 'eyelid', ru: 'веко', hy: 'կոպ', translit: 'kop' },
+    { id: 'body-52', en: 'sweat', ru: 'пот', hy: 'քրտինք', translit: 'krtink' },
+    { id: 'body-53', en: 'spine / backbone', ru: 'позвоночник', hy: 'ողնաշար', translit: 'voghnashar' },
+    { id: 'body-54', en: 'shin', ru: 'голень', hy: 'սրունք', translit: 'srunk' },
   ],
 };

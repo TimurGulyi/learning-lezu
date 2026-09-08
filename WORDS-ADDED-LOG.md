@@ -452,3 +452,56 @@ Audio: `gen-audio.sh` printed `Map covers 673 words; synthesized 10 new clips`; 
 `src/audioMap.ts` diff is exactly 10 insertions / 0 deletions matching the 10 new ids;
 `git status` shows 0 modified existing `assets/audio/*.m4a`; ffprobe on `animals-52` and
 `time-53` → aac / LC / 22050 Hz / mono.
+
+## 2026-09-08 — 10 words (nature, body, travel, clothes)
+
+Categories chosen: colors (44) and numbers (44) skipped per the standing note (2026-09-07,
+2026-09-04) — both saturated, additions would be obscure. family (50) also skipped — checked
+this run and remains saturated (in-laws both sides, twins, godparents, orphan, widow, wedding
+vocab already covered). Moved to the remaining 50-tier categories (clothes, travel, nature,
+body) and found real beginner-visible gaps: `nature` had sunset but no sunrise, and no word for
+mud; `body` had no eyelid, sweat, spine/backbone, or shin (toe was considered again but
+rejected for the same reason the 2026-09-04 run gave — ոտքի մատ overlaps body-17 մատ
+"finger" and risks confusing a beginner into thinking մատ alone means toe); `travel` had no
+queue/line, reservation, or delay (everyday airport/service vocabulary); `clothes` was missing
+a basic underwear item (bra) — the category otherwise covers only outerwear/footwear/general
+underwear.
+
+| Category | id | hy | translit | en | ru |
+|---|---|---|---|---|---|
+| nature | nature-51 | արևածագ | arevatsag | sunrise | восход |
+| nature | nature-52 | ցեխ | tsekh | mud | грязь |
+| body | body-51 | կոպ | kop | eyelid | веко |
+| body | body-52 | քրտինք | krtink | sweat | пот |
+| body | body-53 | ողնաշար | voghnashar | spine / backbone | позвоночник |
+| body | body-54 | սրունք | srunk | shin | голень |
+| travel | travel-51 | հերթ | hert | queue / line | очередь |
+| travel | travel-52 | ամրագրում | amragrum | reservation | бронирование |
+| travel | travel-53 | ուշացում | ushatsum | delay | задержка |
+| clothes | clothes-51 | կրծկալ | krtskal | bra | бюстгальтер |
+
+**Bank total after this run: 683 words.**
+
+Verification: all 10 candidate `hy` strings grepped against every `hy:` field in
+`src/data/*.ts` and against this log before editing — zero hits (the only near-hit was this
+log's own prior mention of ոտքի մատ as a rejected candidate from 2026-09-04, not a live entry).
+Each of the 10 words independently checked against an external source before being added
+(sunrise, toe-rejection precedent, eyelid, queue, reservation, delay, bra, sweat, mud, spine,
+shin). Entries appended to the end of each `words` array in the existing
+`{ id, en, ru, hy, translit }` shape; `git diff` on all four touched files is pure insertions
+(10 lines added, 0 removed, 0 existing entries touched). All 10 `hy` strings verified against
+`/^[Ա-֏]+( [Ա-֏]+)*$/` — pure Armenian Unicode plus single internal spaces, no exceptions. Every
+translit independently re-derived character-by-character from its `hy` in a fresh script (not
+by re-reading the authored value) — 10/10 matches, including the ածագ→"tsag" (ա-ծ-ա-գ),
+word-initial ո→"vo" in ողնաշար/ոտքի, and ծ→"ts" (not ձ→"dz") in կրծկալ, which the initial
+manual pass got wrong on the first attempt (wrote "krdzkal" from an unrelated web transliteration
+before the mechanical scheme was reapplied — caught before commit). `npx tsc --noEmit` exit 0
+(after `npm ci`, ~1 min install, 497 packages).
+
+Audio: not run this pass — per the orchestrator's standing instruction, audio generation is
+handled by the orchestrator/Timur's Mac (`gen-audio.sh` needs espeak-ng + macOS `afconvert`,
+unavailable in this sandbox). The 10 new entries have no pronunciation clip until that script
+runs.
+
+Process: run done in the scratch clone at `/tmp/lezu-run` on `content/wordbank-additions`;
+Timur's live checkout at `~/learning-lezu` was not touched.
