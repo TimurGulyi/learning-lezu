@@ -542,3 +542,53 @@ Audio: `gen-audio.sh` printed `Map covers 693 words; synthesized 10 new clips`; 
 `src/audioMap.ts` diff is exactly 10 insertions / 0 deletions matching the 10 new ids;
 `git status` shows 0 modified existing `assets/audio/*.m4a`; ffprobe on `food-55` and
 `family-53` → aac / LC / 22050 Hz / mono.
+
+## 2026-09-10 — 10 words (colors, numbers, nature)
+
+Thinnest categories by live count before this run: colors 44, numbers 44, nature 52. The
+2026-09-07 note called colors and numbers "saturated" and skipped them; re-checked today and
+that is true of *base* vocabulary but not of the shade-compound pattern the category already
+established at colors-36–44 (light/dark green, blue, red, yellow, gray). Filled the remaining
+symmetric gaps — dark/light brown, dark purple, dark gray — which completes that set.
+**Future runs should now treat `colors` as genuinely exhausted**; every basic hue, modifier and
+light/dark compound is present, and further additions would be obscure. `numbers` had ordinals
+only through fifth, and no verb "to count" or ordinal "last". `nature` is thorough on
+weather/terrain/plants but had no peak/summit, dew, or puddle.
+
+| Category | id | hy | translit | en | ru |
+|---|---|---|---|---|---|
+| colors | colors-45 | մուգ շագանակագույն | mug shaganakaguyn | dark brown | тёмно-коричневый |
+| colors | colors-46 | բաց շագանակագույն | bats shaganakaguyn | light brown | светло-коричневый |
+| colors | colors-47 | մուգ մանուշակագույն | mug manushakaguyn | dark purple | тёмно-фиолетовый |
+| colors | colors-48 | մուգ մոխրագույն | mug mokhraguyn | dark gray | тёмно-серый |
+| numbers | numbers-45 | վեցերորդ | vetserord | sixth | шестой |
+| numbers | numbers-46 | հաշվել | hashvel | to count | считать |
+| numbers | numbers-47 | վերջին | verjin | last (in order) | последний |
+| nature | nature-53 | գագաթ | gagat | peak / summit | вершина |
+| nature | nature-54 | ցող | tsogh | dew | роса |
+| nature | nature-55 | ջրափոս | jrapos | puddle | лужа |
+
+**Bank total after this run: 703 words.**
+
+Rejected as near-duplicates before adding: ծով "sea" (travel-27), the four seasons (already in
+time.ts), and ափ "shore" (body-42 already carries ափ "palm" — a legitimate homograph, but a
+second sense would confuse a beginner).
+
+Verification: bank-wide dedupe against every `hy:` field in `src/data/*.ts` plus this log — all
+10 absent before editing. Ids sequential per category with no gaps or collisions across all 13
+files. All 10 `hy` strings verified against `/^[Ա-֏]+( [Ա-֏]+)*$/` — pure Armenian Unicode plus
+single internal spaces. Every translit independently re-derived character-by-character from its
+`hy` by the orchestrator (not read back from the subagent's output) — 10/10 matches, including
+վեցերորդ → "vetserord" (ց=ts, non-initial ե=e) and ջրափոս → "jrapos" (ջ=j, փ=p). Bank-wide `hy`
+duplicate scan shows only the three known-legit homographs (ձուկ, հավ, շաբաթ). `npx tsc --noEmit`
+exit 0.
+
+Audio: `gen-audio.sh` printed `Map covers 703 words; synthesized 10 new clips`; the
+`src/audioMap.ts` diff is exactly 10 insertions / 0 deletions matching the 10 new ids; the audio
+commit adds 10 `assets/audio/*.m4a` with 0 modified existing clips; ffprobe on `nature-53` and
+`numbers-47` → aac / LC / 22050 Hz / mono.
+
+Process note: the drift flagged in the 2026-09-06 entry has REVERSED — the branch copy of this
+log is now the superset (it carries 09-07 through 09-10) and the untracked on-disk copy in
+Timur's working tree had stopped at 09-06. Resynced this run: the on-disk file was overwritten
+from the branch copy. Read the branch copy first in future runs.
