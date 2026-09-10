@@ -57,5 +57,8 @@ export const family: Category = {
     { id: 'family-48', en: 'man (male adult)', ru: 'мужчина', hy: 'տղամարդ', translit: 'tghamard' },
     { id: 'family-49', en: 'infant / small child', ru: 'младенец', hy: 'մանուկ', translit: 'manuk' },
     { id: 'family-50', en: 'fiancée', ru: 'невеста (обручённая)', hy: 'հարսնացու', translit: 'harsnatsu' },
+    { id: 'family-51', en: 'stepmother', ru: 'мачеха', hy: 'խորթ մայր', translit: 'khort mayr' },
+    { id: 'family-52', en: 'stepfather', ru: 'отчим', hy: 'խորթ հայր', translit: 'khort hayr' },
+    { id: 'family-53', en: "nephew (brother's son)", ru: 'племянник (сын брата)', hy: 'եղբորորդի', translit: 'yeghborordi' },
   ],
 };
