@@ -505,3 +505,40 @@ printed `Map covers 683 words; synthesized 10 new clips`; `src/audioMap.ts` diff
 
 Process: run done in the scratch clone at `/tmp/lezu-run` on `content/wordbank-additions`;
 Timur's live checkout at `~/learning-lezu` was not touched.
+
+## 2026-09-09 — 10 words (food, family, clothes)
+
+Chose the three thinnest categories in the bank (food 51, family 50, clothes 51 before this
+run). `food` had most fruits and vegetables but no beans, no plum, no muskmelon distinct from
+the existing ձմերուկ, and no word for "salad" at all. `family` covered uncles/aunts/cousins and
+in-laws by side but had no step-parent pair and no nephew/niece term anywhere. `clothes` had
+generic shoe and sneaker but no boots, no hood, and a scarf but no shawl.
+
+| Category | id | hy | translit | en | ru |
+|---|---|---|---|---|---|
+| food | food-52 | լոբի | lobi | bean | фасоль |
+| food | food-53 | սալոր | salor | plum | слива |
+| food | food-54 | սեխ | sekh | melon | дыня |
+| food | food-55 | աղցան | aghtsan | salad | салат |
+| family | family-51 | խորթ մայր | khort mayr | stepmother | мачеха |
+| family | family-52 | խորթ հայր | khort hayr | stepfather | отчим |
+| family | family-53 | եղբորորդի | yeghborordi | nephew (brother's son) | племянник (сын брата) |
+| clothes | clothes-52 | երկարաճիտ կոշիկ | yerkarachit koshik | boots | сапоги |
+| clothes | clothes-53 | կապուշոն | kapushon | hood | капюшон |
+| clothes | clothes-54 | շալ | shal | shawl | шаль |
+
+**Bank total after this run: 693 words.**
+
+Verification: dedupe check dumped every `hy:` field across `src/data/*.ts` plus this log — all
+10 absent before editing. (անձրևանոց "raincoat" was considered for clothes and rejected again,
+per the earlier note, because it collides in sense with clothes-33 հովանոց "umbrella"; շալ was
+substituted.) Diff is 10 pure insertions across 3 files, 0 existing lines touched; ids
+sequential per category with no gaps or collisions (food 1..55, family 1..53, clothes 1..54).
+Every `hy` string is Armenian Unicode U+0531–U+058F plus single spaces only. All 10 translits
+were independently re-derived character-by-character from `hy` by the orchestrator, not read
+back from the subagent's output, and all matched. `npx tsc --noEmit` exit 0.
+
+Audio: `gen-audio.sh` printed `Map covers 693 words; synthesized 10 new clips`; the
+`src/audioMap.ts` diff is exactly 10 insertions / 0 deletions matching the 10 new ids;
+`git status` shows 0 modified existing `assets/audio/*.m4a`; ffprobe on `food-55` and
+`family-53` → aac / LC / 22050 Hz / mono.
