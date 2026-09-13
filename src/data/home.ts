@@ -60,5 +60,8 @@ export const home: Category = {
     { id: 'home-51', en: 'sink', ru: 'раковина', hy: 'լվացարան', translit: 'lvatsaran' },
     { id: 'home-52', en: 'elevator', ru: 'лифт', hy: 'վերելակ', translit: 'verelak' },
     { id: 'home-53', en: 'candle', ru: 'свеча', hy: 'մոմ', translit: 'mom' },
+    { id: 'home-54', en: 'hallway / corridor', ru: 'коридор', hy: 'միջանցք', translit: 'mijantsk' },
+    { id: 'home-55', en: 'basement', ru: 'подвал', hy: 'նկուղ', translit: 'nkugh' },
+    { id: 'home-56', en: 'washing machine', ru: 'стиральная машина', hy: 'լվացքի մեքենա', translit: 'lvatski mekena' },
   ],
 };

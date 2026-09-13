@@ -60,5 +60,7 @@ export const time: Category = {
     { id: 'time-51', en: 'already', ru: 'уже', hy: 'արդեն', translit: 'arden' },
     { id: 'time-52', en: 'still / yet', ru: 'ещё', hy: 'դեռ', translit: 'der' },
     { id: 'time-53', en: 'immediately', ru: 'немедленно', hy: 'անմիջապես', translit: 'anmijapes' },
+    { id: 'time-54', en: 'afternoon', ru: 'вторая половина дня', hy: 'կեսօրից հետո', translit: 'kesorits heto' },
+    { id: 'time-55', en: 'deadline', ru: 'срок', hy: 'ժամկետ', translit: 'zhamket' },
   ],
 };
