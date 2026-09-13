@@ -61,5 +61,8 @@ export const body: Category = {
     { id: 'body-52', en: 'sweat', ru: 'пот', hy: 'քրտինք', translit: 'krtink' },
     { id: 'body-53', en: 'spine / backbone', ru: 'позвоночник', hy: 'ողնաշար', translit: 'voghnashar' },
     { id: 'body-54', en: 'shin', ru: 'голень', hy: 'սրունք', translit: 'srunk' },
+    { id: 'body-55', en: 'jaw', ru: 'челюсть', hy: 'ծնոտ', translit: 'tsnot' },
+    { id: 'body-56', en: 'tear (teardrop)', ru: 'слеза', hy: 'արցունք', translit: 'artsunk' },
+    { id: 'body-57', en: 'navel / belly button', ru: 'пупок', hy: 'պորտ', translit: 'port' },
   ],
 };
