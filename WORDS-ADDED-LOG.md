@@ -592,3 +592,53 @@ Process note: the drift flagged in the 2026-09-06 entry has REVERSED — the bra
 log is now the superset (it carries 09-07 through 09-10) and the untracked on-disk copy in
 Timur's working tree had stopped at 09-06. Resynced this run: the on-disk file was overwritten
 from the branch copy. Read the branch copy first in future runs.
+
+## 2026-09-12 — 10 words (family, home, time, travel)
+
+Chose the four thinnest categories that the last two runs did not touch (`colors`, `numbers` and
+`nature` were hit on 09-10 and are close to exhausted for beginner-useful vocabulary). All four
+sat at 53 entries. `family` had no word for "adult" and no sister-side niece to match the existing
+brother-side nephew; `home` had no corridor, basement or washing machine; `time` had morning /
+noon / evening but no "afternoon" and no "deadline"; `travel` covered vehicles and tickets but not
+a boarding pass, an escalator or a seat.
+
+| Category | id | hy | translit | en | ru |
+|---|---|---|---|---|---|
+| family | family-54 | քրոջ աղջիկ | kroj aghjik | niece (sister's daughter) | племянница (дочь сестры) |
+| family | family-55 | մեծահասակ | metsahasak | adult | взрослый |
+| home | home-54 | միջանցք | mijantsk | hallway / corridor | коридор |
+| home | home-55 | նկուղ | nkugh | basement | подвал |
+| home | home-56 | լվացքի մեքենա | lvatski mekena | washing machine | стиральная машина |
+| time | time-54 | կեսօրից հետո | kesorits heto | afternoon | вторая половина дня |
+| time | time-55 | ժամկետ | zhamket | deadline | срок |
+| travel | travel-54 | նստեցման տոմս | nstetsman toms | boarding pass | посадочный талон |
+| travel | travel-55 | շարժասանդուղք | sharzhasandughk | escalator | эскалатор |
+| travel | travel-56 | նստատեղ | nstategh | seat | место (сиденье) |
+
+**Bank total after this run: 713 words.**
+
+Verification: bank-wide dedupe ran over all 713 parsed entries plus this log — all 10 `hy` strings
+absent before editing, and each new English gloss occurs exactly once in the bank (checked
+separately, so a synonym of an existing entry would have surfaced). Ids verified as a contiguous
+1..N per category across all 13 files, no gaps or collisions. All `hy` strings bank-wide match
+`/^[Ա-֏]+( [Ա-֏]+)*$/`. Every translit independently re-derived by the orchestrator with its own
+implementation of the scheme (not read back from the subagent's output) — 10/10 matched, including
+քրոջ → "kroj" (non-initial ո=o), միջանցք → "mijantsk" (ջ=j, ց=ts, ք=k) and շարժասանդուղք →
+"sharzhasandughk" (շ=sh, ժ=zh, ու=u, ղ=gh). Bank-wide `hy` duplicate scan still shows only the
+three known-legit homographs (ձուկ, հավ, շաբաթ). `npx tsc --noEmit` exit 0 before and after audio.
+
+Audio: `gen-audio.sh` printed `Map covers 713 words; synthesized 10 new clips`; the
+`src/audioMap.ts` diff is exactly 10 insertions / 0 deletions matching the 10 new ids; the audio
+commit adds 10 `assets/audio/*.m4a` with 0 modified existing clips; ffprobe on `home-56` and
+`travel-55` → aac / LC / 22050 Hz / mono.
+
+Process notes for future runs:
+- **Timur's working tree is on `feat/free-mode` with uncommitted work**, and its `src/data/` is
+  materially older than this branch (e.g. `nature` had 40 entries on disk vs 55 here). Work in a
+  scratch clone off `content/wordbank-additions` and never read category state from his checkout.
+- `/tmp` persists between scheduled runs and old scratch clones are owned by a different uid —
+  `rm -rf /tmp/lezu` fails with "Permission denied". Clone to a timestamped path instead.
+- `/tmp/espeak` also survives, so `setup-espeak-linux.sh` short-circuits ("already built") and the
+  audio step costs seconds rather than minutes.
+- The subagent ran `npm install` to make `tsc` real; that rewrote `package-lock.json` (12 deletions).
+  Reverted before committing — check `git status` for lockfile churn after any subagent npm work.
