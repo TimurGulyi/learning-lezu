@@ -642,3 +642,62 @@ Process notes for future runs:
   audio step costs seconds rather than minutes.
 - The subagent ran `npm install` to make `tsc` real; that rewrote `package-lock.json` (12 deletions).
   Reverted before committing — check `git status` for lockfile churn after any subagent npm work.
+
+---
+
+## 2026-09-13 — 10 words (animals, body, clothes)
+
+Categories chosen: the three thinnest categories that still have room for genuinely everyday
+vocabulary (animals 54, body 54, clothes 54 before this run). `numbers` (47) and `colors` (48)
+are numerically thinner but are naturally bounded sets — pushing them further would mean
+obscure or compound terms, which the quality bar rules out.
+
+| Category | id | hy | translit | en | ru |
+|---|---|---|---|---|---|
+| animals | animals-55 | պինգվին | pingvin | penguin | пингвин |
+| animals | animals-56 | խեցգետին | khetsgetin | crab | краб |
+| animals | animals-57 | համստեր | hamster | hamster | хомяк |
+| animals | animals-58 | ցուլ | tsul | bull | бык |
+| body | body-55 | ծնոտ | tsnot | jaw | челюсть |
+| body | body-56 | արցունք | artsunk | tear (teardrop) | слеза |
+| body | body-57 | պորտ | port | navel / belly button | пупок |
+| clothes | clothes-55 | բլուզ | bluz | blouse | блузка |
+| clothes | clothes-56 | կոշիկի քուղ | koshiki kugh | shoelace | шнурок |
+| clothes | clothes-57 | թիկնոց | tiknots | cloak / cape | накидка, плащ |
+
+**Bank total after this run: 723 words.**
+
+Verification: bank-wide parse of all 13 data files → 723 entries; ids contiguous 1..N in every
+category, no gaps, no id collisions. All `hy` strings match `/^[Ա-֏]+( [Ա-֏]+)*$/`. Every
+translit in the bank independently re-derived by the orchestrator with its own implementation of
+the scheme (not read back from the subagent's report) — 0 mismatches bank-wide, and 10/10 of the
+new entries matched, including խեցգետին → "khetsgetin" (խ=kh, ց=ts, non-initial ե=e),
+կոշիկի քուղ → "koshiki kugh" (ու=u, ղ=gh, non-initial ո=o) and թիկնոց → "tiknots" (թ=t, ց=ts).
+`hy` duplicate scan still shows only the three known-legit homographs (ձուկ, հավ, շաբաթ).
+`npx tsc --noEmit` exit 0 before and after audio.
+
+**Orchestrator rejected one subagent entry.** The subagent proposed `clothes-56` = ժակետ glossed
+"cardigan" / «кардиган». ժակետ is a borrowing of жакет/jaquette meaning a women's *jacket*, and
+the bank already carries 'jacket' (clothes-9) and 'sweater' (clothes-8) — so the gloss overreached
+and the card would have taught an imprecise mapping. Replaced with կոշիկի քուղ "shoelace", which
+is unambiguous, everyday, and absent from the bank. Also changed clothes-57's ru from
+«плащ (накидка)» to «накидка, плащ» so the unambiguous sense leads (bare «плащ» reads as
+*raincoat* in modern Russian, which թիկնոց is not).
+
+Rejections inherited from earlier runs and honoured again: "toe" (multi-word ոտքի մատ collides
+with body-17 մատ "finger") and "raincoat" (անձրևանոց is ambiguous with umbrella, clothes-33).
+
+Audio: `gen-audio.sh` printed `Map covers 723 words; synthesized 10 new clips`; the
+`src/audioMap.ts` diff is exactly 10 insertions / 0 deletions matching the 10 new ids; the audio
+commit adds 10 `assets/audio/*.m4a` with 0 modified existing clips; ffprobe on `animals-56` and
+`clothes-56` → aac / LC / 22050 Hz / mono.
+
+Process notes for future runs:
+- `/tmp/espeak` survived again, so `setup-espeak-linux.sh` short-circuited ("already built") and
+  the whole audio step took seconds.
+- Timur's working tree is still on `feat/free-mode` with uncommitted work and a materially older
+  `src/data/` — read category state only from a scratch clone of `content/wordbank-additions`.
+- A `git status` field-order gotcha when auditing: a naive
+  `id, en, ru, hy, translit`-ordered regex silently skips the 11 entries whose `en` gloss contains
+  an apostrophe (family-16..19, family-41..44, family-53/54, essentials-12), which makes id
+  contiguity look "BROKEN". Parse per-field, not by fixed order.
