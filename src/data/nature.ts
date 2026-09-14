@@ -62,5 +62,6 @@ export const nature: Category = {
     { id: 'nature-53', en: 'peak / summit', ru: 'вершина', hy: 'գագաթ', translit: 'gagat' },
     { id: 'nature-54', en: 'dew', ru: 'роса', hy: 'ցող', translit: 'tsogh' },
     { id: 'nature-55', en: 'puddle', ru: 'лужа', hy: 'ջրափոս', translit: 'jrapos' },
+    { id: 'nature-56', en: 'drought', ru: 'засуха', hy: 'երաշտ', translit: 'yerasht' },
   ],
 };

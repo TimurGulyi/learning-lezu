@@ -62,5 +62,6 @@ export const food: Category = {
     { id: 'food-53', en: 'plum', ru: 'слива', hy: 'սալոր', translit: 'salor' },
     { id: 'food-54', en: 'melon', ru: 'дыня', hy: 'սեխ', translit: 'sekh' },
     { id: 'food-55', en: 'salad', ru: 'салат', hy: 'աղցան', translit: 'aghtsan' },
+    { id: 'food-56', en: 'vinegar', ru: 'уксус', hy: 'քացախ', translit: 'katsakh' },
   ],
 };
