@@ -701,3 +701,74 @@ Process notes for future runs:
   `id, en, ru, hy, translit`-ordered regex silently skips the 11 entries whose `en` gloss contains
   an apostrophe (family-16..19, family-41..44, family-53/54, essentials-12), which makes id
   contiguity look "BROKEN". Parse per-field, not by fixed order.
+
+## 2026-09-14 — 10 words (numbers, colors, time, family, nature, food)
+
+| Category | id | hy | translit | en | ru |
+|---|---|---|---|---|---|
+| numbers | numbers-48 | յոթերորդ | yoterord | seventh | седьмой |
+| numbers | numbers-49 | ութերորդ | uterord | eighth | восьмой |
+| numbers | numbers-50 | իններորդ | innerord | ninth | девятый |
+| colors | colors-49 | բաց վարդագույն | bats vardaguyn | light pink | светло-розовый |
+| colors | colors-50 | մուգ վարդագույն | mug vardaguyn | dark pink | тёмно-розовый |
+| time | time-56 | հաջորդ | hajord | next | следующий |
+| time | time-57 | ժամանակին | zhamanakin | on time | вовремя |
+| family | family-56 | նշանադրություն | nshanadrutyun | engagement (betrothal) | помолвка |
+| nature | nature-56 | երաշտ | yerasht | drought | засуха |
+| food | food-56 | քացախ | katsakh | vinegar | уксус |
+
+**Bank total after this run: 733 words.**
+
+Categories chosen as the six thinnest: numbers (47) and colors (48) were the two shortest lists
+in the bank, then the 55-word tier (time, family, nature, food). numbers 1st–6th ordinals existed
+but stopped at "sixth", so 7th–9th were the obvious continuation; colors already applied the
+`բաց`/`մուգ` + hue pattern to brown, green, blue, red, gray, purple and yellow, so pink was the
+one primary hue missing that pairing.
+
+Verification: bank-wide parse of all 13 data files → 733 entries; ids contiguous 1..N in every
+category, no gaps, no id collisions, no global id duplicates. All `hy` strings match
+`/^[Ա-֏]+( [Ա-֏]+)*$/`. Every translit in the bank re-derived by the orchestrator with its own
+fresh implementation of the scheme (not read back from the subagent's report) — **0 mismatches
+bank-wide**, 10/10 on the new entries, including յոթերորդ → "yoterord" (յ=y, non-initial ո=o,
+թ=t, non-initial ե=e), ութերորդ → "uterord" (ու=u digraph), նշանադրություն → "nshanadrutyun"
+(two ու digraphs inside -ություն), and քացախ → "katsakh" (ք=k, ց=ts, խ=kh). `hy` duplicate scan
+still shows only the three known-legit homographs (ձուկ, հավ, շաբաթ). `npx tsc --noEmit` exit 0
+both before and after the audio step.
+
+**Orchestrator rejected one subagent entry.** The subagent proposed `time-56` = նախերեկ glossed
+"day before yesterday" / «позавчера». The transliteration derived correctly and the compound is
+morphologically transparent (նախ- + երեկ), but նախերեկ is a dictionary/purist coinage rather
+than what Eastern Armenian speakers actually say — the everyday expression is «երեկ չէ առաջին
+օրը». It would have taught a form a learner will never hear and could not be understood using,
+which fails the "everyday, useful vocabulary" bar even though nothing about it is mechanically
+wrong. Replaced with հաջորդ "next" / «следующий», which is high-frequency, unambiguous, and was
+genuinely absent — a bank-wide grep for հաջորդ/նախորդ/'next'/'previous' returned nothing, despite
+the bank carrying "last (in order)" in numbers.
+
+Note the subagent had itself rejected «վաղը չէ մյուս օրը» for "day after tomorrow" on the same
+kind of ground, so this whole day-offset region of the vocabulary is a trap: the natural forms
+are multi-word idioms that don't fit the card model well. Future runs should probably leave it
+alone rather than reach for a single-word substitute.
+
+Other rejections inherited from earlier runs and honoured again: "toe" (multi-word ոտքի մատ
+collides with body-17 մատ "finger"), "raincoat" (անձրևանոց ambiguous with umbrella, clothes-33),
+"cardigan" (ժակետ overreaches against existing jacket/sweater), "grandson" (would reuse թոռ,
+already glossed "grandchild").
+
+Audio: `gen-audio.sh` printed `Map covers 733 words; synthesized 10 new clips`; the
+`src/audioMap.ts` diff is exactly 10 insertions / 0 deletions matching the 10 new ids; the audio
+commit adds 10 `assets/audio/*.m4a` with 0 modified existing clips; ffprobe on `time-56` →
+aac / LC / 22050 Hz / mono.
+
+**Gap flagged for a future run: the bank has no month names at all.** All 12 are missing — `time`
+carries the seven weekdays and the four seasons but nothing between "week" and "year". That is a
+conspicuous hole for a beginner app, and it wants a dedicated run (10 + 2, or one 12-word run)
+rather than being dribbled in as filler. Today's run deliberately left it alone.
+
+Process notes for future runs:
+- `/tmp/espeak` survived again, so `setup-espeak-linux.sh` short-circuited ("already built").
+- `/tmp/lezu` from an earlier run is **undeletable** in this sandbox (every path returns
+  "Permission denied" to `rm -rf`, including as owner). Clone to a dated path — this run used
+  `/tmp/lezu-0914` — rather than trying to reuse or clear the old one.
+- Timur's working tree is still on `feat/free-mode` with uncommitted work and a materially older
+  `src/data/`, so category state was read only from the scratch clone.
