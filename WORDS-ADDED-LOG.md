@@ -772,3 +772,54 @@ Process notes for future runs:
   `/tmp/lezu-0914` — rather than trying to reuse or clear the old one.
 - Timur's working tree is still on `feat/free-mode` with uncommitted work and a materially older
   `src/data/`, so category state was read only from the scratch clone.
+
+## 2026-09-15 — 10 words (family, food, home)
+
+| Category | id | hy | translit | en | ru |
+|---|---|---|---|---|---|
+| family | family-57 | դեռահաս | derahas | teenager | подросток |
+| family | family-58 | ամուսնություն | amusnutyun | marriage | брак |
+| family | family-59 | ամուսնալուծություն | amusnalutsutyun | divorce | развод |
+| food | food-57 | սմբուկ | smbuk | eggplant | баклажан |
+| food | food-58 | թան | tan | tan (yogurt drink) | тан (кисломолочный напиток) |
+| food | food-59 | սպանախ | spanakh | spinach | шпинат |
+| home | home-57 | զուգարան | zugaran | toilet | туалет |
+| home | home-58 | ցնցուղ | tsntsugh | shower | душ |
+| home | home-59 | աղբ | aghb | trash / garbage | мусор |
+| home | home-60 | կահույք | kahuyk | furniture | мебель |
+
+**Bank total after this run: 743 words.**
+
+Category choice: family/food/home were three of the five thinnest categories (56 each).
+nature and travel were checked and passed over — their remaining gaps are obscure
+(volcano, glacier, currency exchange) rather than everyday. Gaps actually filled: family
+had the age ladder child->adult but no "teenager", and the wedding lifecycle (engagement,
+wedding) but not "marriage"/"divorce" as states; food had a dozen fruits/vegetables but no
+leafy green, no eggplant, and no tan; home covered every room and most furnishings
+individually but had no umbrella term "furniture" and — a real practical gap — no "toilet"
+or "shower" despite having bathroom, sink and washing machine.
+
+Verification (orchestrator, independent of the subagent's report):
+- Bank-wide reparse -> 743 entries; ids contiguous 1..N in all 13 categories, no gaps, no
+  collisions. All `hy` match /^[\u0531-\u058F]+( [\u0531-\u058F]+)*$/.
+- Every translit in the bank re-derived by the orchestrator's own implementation of the
+  scheme (written fresh, not read back from the subagent): 10/10 new entries match, and the
+  only two bank-wide mismatches are the documented exceptions — essentials-11 (auxiliary
+  em, not yem) and essentials-18 ov, not vov.
+- Duplicate `hy` scan -> still only the three known-legit homographs.
+- Semantic collision check on the new home entries: home-5 logaran "bathroom" and home-51
+  lvatsaran "sink" already existed; zugaran (toilet/WC) and tsntsugh (shower) are genuinely
+  distinct lexemes, not near-synonyms. food-35 matsun "yogurt" vs food-58 tan (the drink)
+  likewise distinct.
+- `npx tsc --noEmit` exit 0.
+
+Audio: gen-audio.sh printed "Map covers 743 words; synthesized 10 new clips"; the
+src/audioMap.ts diff is exactly 10 insertions / 0 deletions matching the 10 new ids; 0
+existing assets/audio/*.m4a modified; ffprobe on home-60, family-59, food-58 -> aac / LC /
+22050 Hz / mono.
+
+Process note for future runs: the `en`-gloss regex trap from 2026-09-14 bit again — 11
+entries use double-quoted `en` because the gloss contains an apostrophe (family-16..19,
+family-41..44, family-53/54, essentials-12), and a single-quote-first field regex silently
+yields an empty `en` for them. Verify against the source lines before believing an "empty
+gloss" or "duplicate gloss" finding.
