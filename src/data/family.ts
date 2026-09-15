@@ -63,5 +63,8 @@ export const family: Category = {
     { id: 'family-54', en: "niece (sister's daughter)", ru: 'племянница (дочь сестры)', hy: 'քրոջ աղջիկ', translit: 'kroj aghjik' },
     { id: 'family-55', en: 'adult', ru: 'взрослый', hy: 'մեծահասակ', translit: 'metsahasak' },
     { id: 'family-56', en: 'engagement (betrothal)', ru: 'помолвка', hy: 'նշանադրություն', translit: 'nshanadrutyun' },
+    { id: 'family-57', en: 'teenager', ru: 'подросток', hy: 'դեռահաս', translit: 'derahas' },
+    { id: 'family-58', en: 'marriage', ru: 'брак', hy: 'ամուսնություն', translit: 'amusnutyun' },
+    { id: 'family-59', en: 'divorce', ru: 'развод', hy: 'ամուսնալուծություն', translit: 'amusnalutsutyun' },
   ],
 };
