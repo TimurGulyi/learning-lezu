@@ -63,5 +63,9 @@ export const travel: Category = {
     { id: 'travel-54', en: 'boarding pass', ru: 'посадочный талон', hy: 'նստեցման տոմս', translit: 'nstetsman toms' },
     { id: 'travel-55', en: 'escalator', ru: 'эскалатор', hy: 'շարժասանդուղք', translit: 'sharzhasandughk' },
     { id: 'travel-56', en: 'seat', ru: 'место (сиденье)', hy: 'նստատեղ', translit: 'nstategh' },
+    { id: 'travel-57', en: 'north', ru: 'север', hy: 'հյուսիս', translit: 'hyusis' },
+    { id: 'travel-58', en: 'south', ru: 'юг', hy: 'հարավ', translit: 'harav' },
+    { id: 'travel-59', en: 'east', ru: 'восток', hy: 'արևելք', translit: 'arevelk' },
+    { id: 'travel-60', en: 'west', ru: 'запад', hy: 'արևմուտք', translit: 'arevmutk' },
   ],
 };
