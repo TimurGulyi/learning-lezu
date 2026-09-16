@@ -823,3 +823,63 @@ entries use double-quoted `en` because the gloss contains an apostrophe (family-
 family-41..44, family-53/54, essentials-12), and a single-quote-first field regex silently
 yields an empty `en` for them. Verify against the source lines before believing an "empty
 gloss" or "duplicate gloss" finding.
+
+---
+
+## 2026-09-16 — 10 words (travel, nature, time)
+
+| category | id | hy | translit | en | ru |
+|---|---|---|---|---|---|
+| travel | travel-57 | հյուսիս | hyusis | north | север |
+| travel | travel-58 | հարավ | harav | south | юг |
+| travel | travel-59 | արևելք | arevelk | east | восток |
+| travel | travel-60 | արևմուտք | arevmutk | west | запад |
+| nature | nature-57 | մոլորակ | molorak | planet | планета |
+| nature | nature-58 | ջրհեղեղ | jrheghegh | flood | наводнение |
+| nature | nature-59 | կլիմա | klima | climate | климат |
+| time | time-58 | նախորդ | nakhord | previous | предыдущий |
+| time | time-59 | տևողություն | tevoghutyun | duration | продолжительность |
+| time | time-60 | հազարամյակ | hazaramyak | millennium | тысячелетие |
+
+Bank total: **743 → 753**. Commits `7b0854c` (words) and `2def0f4` (audio) on
+`content/wordbank-additions`.
+
+**Category choice.** travel and nature were joint-thinnest at 56; time tied next at 57.
+`colors` (50) and `numbers` (50) are numerically smaller but were deliberately skipped —
+both are saturated, colors having descended into compound shade names ("bright grey",
+"pale pink") and numbers into ordinals, so further additions there would violate the
+"everyday, useful" bar. The four compass points were genuinely absent from the whole bank
+and are the highest-value add of the set.
+
+**Orchestrator rejected one subagent entry.** The subagent proposed `time-58` = գրաֆիկ
+glossed "schedule" / «график». Two problems: it is a Russian loanword where the native
+ժամանակացույց is standard, and the `ru` gloss is the *identical* word, so the card teaches
+a Russian speaker nothing — worse, «график» in modern Russian reads first as *graph/chart*,
+making the mapping ambiguous. Replaced with նախորդ "previous" / «предыдущий», which is
+everyday, unambiguous, and pairs with the existing time-56 հաջորդ "next".
+
+**Verification.** `npx tsc --noEmit` exit 0 both before and after the audio step. Every new
+`translit` was re-derived independently by the orchestrator from its `hy` using a fresh
+implementation of the documented scheme; all 10 matched. The same script was calibrated
+against the whole bank first — exactly 2 pre-existing entries deviate (the documented
+ով/ովքեր exceptions), confirming the derivation is faithful rather than vacuously passing.
+Notable derivations: արևելք → "arevelk" and արևմուտք → "arevmutk" (և after the consonant ր
+= "ev", not "yev"); տևողություն → "tevoghutyun" (և after տ = "ev", ու=u twice);
+ջրհեղեղ → "jrheghegh" (ջ=j, ղ=gh twice, non-initial ե=e).
+Unicode check passed on all 753 entries. `hy` duplicate scan still shows only the three
+known-legit homographs (ձուկ, հավ, շաբաթ). Ids sequential with no gaps in all 13 categories.
+
+**Audio.** `gen-audio.sh` printed `Map covers 753 words; synthesized 10 new clips`; the
+`src/audioMap.ts` diff is exactly 10 insertions / 0 deletions matching the 10 new ids;
+`git status` showed 0 modified existing `assets/audio/*.m4a`; ffprobe on `travel-59` and
+`time-58` → aac / LC / 22050 Hz / mono.
+
+**Process notes.**
+- `/tmp/espeak` did NOT survive this time — `setup-espeak-linux.sh` rebuilt eSpeak-NG
+  1.52.0 from source (~2 min). Expect a cold build on any run after a sandbox recycle.
+- The scratch clone arrives with **no `node_modules`** (Timur's are gitignored/not cloned),
+  so `npx tsc` fails until `npm install` runs in the clone. That install is Linux-native,
+  which is actually the desired state — it sidesteps the darwin-arm64 esbuild problem the
+  notes warn about when the Mac's `node_modules` are present.
+- Timur's working tree is still on `feat/free-mode` with uncommitted work and a materially
+  older `src/data/` — read category state only from a scratch clone of the content branch.
