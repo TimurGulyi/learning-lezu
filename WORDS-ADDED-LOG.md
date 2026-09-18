@@ -883,3 +883,64 @@ known-legit homographs (ձուկ, հավ, շաբաթ). Ids sequential with no ga
   notes warn about when the Mac's `node_modules` are present.
 - Timur's working tree is still on `feat/free-mode` with uncommitted work and a materially
   older `src/data/` — read category state only from a scratch clone of the content branch.
+
+## 2026-09-18
+
+| category | id | hy | translit | en | ru |
+|---|---|---|---|---|---|
+| animals | animals-59 | հնդկահավ | hndkahav | turkey | индейка |
+| animals | animals-60 | ճնճղուկ | chnchghuk | sparrow | воробей |
+| animals | animals-61 | ուտիճ | utich | cockroach | таракан |
+| body | body-58 | լինդ | lind | gum (mouth) | десна |
+| clothes | clothes-58 | հագուստի կախիչ | hagusti kakhich | hanger (clothes) | вешалка |
+| clothes | clothes-59 | ժանյակ | zhanyak | lace (fabric) | кружево |
+| food | food-60 | եգիպտացորեն | yegiptatsoren | corn | кукуруза |
+| food | food-61 | կեռաս | keras | sweet cherry | черешня |
+| food | food-62 | շոկոլադ | shokolad | chocolate | шоколад |
+| food | food-63 | մանդարին | mandarin | mandarin (tangerine) | мандарин |
+
+Bank: 753 → **763**. Categories chosen were the three thinnest (body 57, clothes 57,
+animals 58) plus four food entries where genuine everyday gaps existed. colors (50) and
+numbers (50) were deliberately skipped — smallest by count but naturally bounded and
+saturated; forcing entries there would mean obscure terms.
+
+**Orchestrator corrected one gloss.** The subagent wrote `body-58` ru as «дёсна», which is a
+nonstandard hybrid of десна (sg) / дёсны (pl). Since լինդ is singular the card must read
+«десна»; fixed before the commit. Everything else in the subagent's batch was accepted.
+
+Judgment calls worth recording:
+- `ժանյակ` "lace (fabric)" was kept rather than swapped despite reading slightly advanced,
+  because clothes already carries a materials cluster (բամբակ cotton, բուրդ wool, կաշի leather,
+  մետաքս silk, գործվածք fabric) and lace is the obvious remaining member. Note it does NOT
+  collide with clothes-56 կոշիկի քուղ "shoelace" — different sense, different word.
+- `կեռաս` "sweet cherry" is glossed narrowly on purpose: the bank already has բալ "sour cherry",
+  and in Armenian (as in Russian черешня/вишня) these are two distinct fruits, not synonyms.
+- `մանդարին` is glossed "mandarin (tangerine)" to keep it distinct from food's existing
+  նարինջ "orange" and colors' "orange (color)".
+
+Rejections inherited from earlier runs and honoured again: "toe" (ոտքի մատ collides with
+body-17 մատ "finger"), "raincoat" (անձրևանոց ambiguous with umbrella clothes-33), "cap"
+(duplicate of clothes-19 գլխարկ "hat").
+
+Verification: independent whole-bank re-derivation of translit from `hy` (scheme reimplemented
+from the spec, not read off the entries) → 763/763 match except the two documented exceptions
+`essentials-11 խնդրում եմ → khndrum em` and `essentials-18 ով → ov`. All 13 categories id-
+contiguous from 1 with no gaps or collisions; `hy` duplicate scan shows only the three known-
+legit homographs (ձուկ, հավ, շաբաթ); Unicode/whitespace check clean across the whole bank.
+`npx tsc --noEmit` exit 0 before and after audio.
+
+Audio: `gen-audio.sh` printed `Map covers 763 words; synthesized 10 new clips`; `src/audioMap.ts`
+diff is exactly 10 insertions / 0 deletions matching the 10 new ids; 10 new `assets/audio/*.m4a`
+with 0 modified existing clips; ffprobe on `body-58` and `food-63` → aac / LC / 22050 Hz / mono.
+
+Process notes for future runs:
+- `/tmp/espeak` did NOT survive this time — `setup-espeak-linux.sh` rebuilt from source (~2 min).
+  Budget for the cold path; it is idempotent either way.
+- The scratch clone has no `node_modules`, so the subagent ran `npm install` to get `tsc`
+  (~1 min) and then had to revert the `package-lock.json` churn it caused.
+- A whole-bank parsing regex MUST accept both quote styles: 11 entries write `en` with double
+  quotes because the gloss contains an apostrophe (`en: "you're welcome"`). A single-quote-only
+  regex silently drops them and makes id contiguity look broken — this bit the audit here and
+  has bitten prior runs too.
+- Timur's working tree is still on `feat/free-mode` with uncommitted work and an older
+  `src/data/`; read category state only from a scratch clone of `content/wordbank-additions`.
