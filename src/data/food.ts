@@ -66,5 +66,9 @@ export const food: Category = {
     { id: 'food-57', en: 'eggplant', ru: 'баклажан', hy: 'սմբուկ', translit: 'smbuk' },
     { id: 'food-58', en: 'tan (yogurt drink)', ru: 'тан (кисломолочный напиток)', hy: 'թան', translit: 'tan' },
     { id: 'food-59', en: 'spinach', ru: 'шпинат', hy: 'սպանախ', translit: 'spanakh' },
+    { id: 'food-60', en: 'corn', ru: 'кукуруза', hy: 'եգիպտացորեն', translit: 'yegiptatsoren' },
+    { id: 'food-61', en: 'sweet cherry', ru: 'черешня', hy: 'կեռաս', translit: 'keras' },
+    { id: 'food-62', en: 'chocolate', ru: 'шоколад', hy: 'շոկոլադ', translit: 'shokolad' },
+    { id: 'food-63', en: 'mandarin (tangerine)', ru: 'мандарин', hy: 'մանդարին', translit: 'mandarin' },
   ],
 };

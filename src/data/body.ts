@@ -64,5 +64,6 @@ export const body: Category = {
     { id: 'body-55', en: 'jaw', ru: 'челюсть', hy: 'ծնոտ', translit: 'tsnot' },
     { id: 'body-56', en: 'tear (teardrop)', ru: 'слеза', hy: 'արցունք', translit: 'artsunk' },
     { id: 'body-57', en: 'navel / belly button', ru: 'пупок', hy: 'պորտ', translit: 'port' },
+    { id: 'body-58', en: 'gum (mouth)', ru: 'десна', hy: 'լինդ', translit: 'lind' },
   ],
 };
