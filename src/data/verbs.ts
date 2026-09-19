@@ -67,5 +67,7 @@ export const verbs: Category = {
     { id: 'verbs-58', en: 'to meet', ru: 'встречать', hy: 'հանդիպել', translit: 'handipel' },
     { id: 'verbs-59', en: 'to call (by phone)', ru: 'звонить', hy: 'զանգահարել', translit: 'zangaharel' },
     { id: 'verbs-60', en: 'to try', ru: 'пробовать', hy: 'փորձել', translit: 'pordzel' },
+    { id: 'verbs-61', en: 'to clean', ru: 'чистить', hy: 'մաքրել', translit: 'makrel' },
+    { id: 'verbs-62', en: 'to cut', ru: 'резать', hy: 'կտրել', translit: 'ktrel' },
   ],
 };

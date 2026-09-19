@@ -57,5 +57,7 @@ export const numbers: Category = {
     { id: 'numbers-48', en: 'seventh', ru: 'седьмой', hy: 'յոթերորդ', translit: 'yoterord' },
     { id: 'numbers-49', en: 'eighth', ru: 'восьмой', hy: 'ութերորդ', translit: 'uterord' },
     { id: 'numbers-50', en: 'ninth', ru: 'девятый', hy: 'իններորդ', translit: 'innerord' },
+    { id: 'numbers-51', en: 'tenth', ru: 'десятый', hy: 'տասներորդ', translit: 'tasnerord' },
+    { id: 'numbers-52', en: 'double', ru: 'двойной', hy: 'կրկնակի', translit: 'krknaki' },
   ],
 };

@@ -66,5 +66,7 @@ export const nature: Category = {
     { id: 'nature-57', en: 'planet', ru: 'планета', hy: 'մոլորակ', translit: 'molorak' },
     { id: 'nature-58', en: 'flood', ru: 'наводнение', hy: 'ջրհեղեղ', translit: 'jrheghegh' },
     { id: 'nature-59', en: 'climate', ru: 'климат', hy: 'կլիմա', translit: 'klima' },
+    { id: 'nature-60', en: 'horizon', ru: 'горизонт', hy: 'հորիզոն', translit: 'horizon' },
+    { id: 'nature-61', en: 'frost (hoarfrost)', ru: 'иней', hy: 'եղյամ', translit: 'yeghyam' },
   ],
 };

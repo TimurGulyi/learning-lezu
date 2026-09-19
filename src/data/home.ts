@@ -67,5 +67,7 @@ export const home: Category = {
     { id: 'home-58', en: 'shower', ru: 'душ', hy: 'ցնցուղ', translit: 'tsntsugh' },
     { id: 'home-59', en: 'trash / garbage', ru: 'мусор', hy: 'աղբ', translit: 'aghb' },
     { id: 'home-60', en: 'furniture', ru: 'мебель', hy: 'կահույք', translit: 'kahuyk' },
+    { id: 'home-61', en: 'vacuum cleaner', ru: 'пылесос', hy: 'փոշեկուլ', translit: 'poshekul' },
+    { id: 'home-62', en: 'mattress', ru: 'матрас', hy: 'ներքնակ', translit: 'nerknak' },
   ],
 };
