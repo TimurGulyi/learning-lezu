@@ -49,5 +49,13 @@ export const colors: Category = {
     { id: 'colors-40', en: 'colorless', ru: 'бесцветный', hy: 'անգույն', translit: 'anguyn' },
     { id: 'colors-41', en: 'khaki', ru: 'хаки', hy: 'խակի', translit: 'khaki' },
     { id: 'colors-42', en: 'faded', ru: 'выцветший', hy: 'խունացած', translit: 'khunatsats' },
+    { id: 'colors-43', en: 'dark yellow', ru: 'тёмно-жёлтый', hy: 'մուգ դեղին', translit: 'mug deghin' },
+    { id: 'colors-44', en: 'light gray', ru: 'светло-серый', hy: 'բաց մոխրագույն', translit: 'bats mokhraguyn' },
+    { id: 'colors-45', en: 'dark brown', ru: 'тёмно-коричневый', hy: 'մուգ շագանակագույն', translit: 'mug shaganakaguyn' },
+    { id: 'colors-46', en: 'light brown', ru: 'светло-коричневый', hy: 'բաց շագանակագույն', translit: 'bats shaganakaguyn' },
+    { id: 'colors-47', en: 'dark purple', ru: 'тёмно-фиолетовый', hy: 'մուգ մանուշակագույն', translit: 'mug manushakaguyn' },
+    { id: 'colors-48', en: 'dark gray', ru: 'тёмно-серый', hy: 'մուգ մոխրագույն', translit: 'mug mokhraguyn' },
+    { id: 'colors-49', en: 'light pink', ru: 'светло-розовый', hy: 'բաց վարդագույն', translit: 'bats vardaguyn' },
+    { id: 'colors-50', en: 'dark pink', ru: 'тёмно-розовый', hy: 'մուգ վարդագույն', translit: 'mug vardaguyn' },
   ],
 };

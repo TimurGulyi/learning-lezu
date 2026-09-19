@@ -11,6 +11,9 @@ import { AppState } from '../types';
 
 let pass = 0;
 let fail = 0;
+// Current verified vocabulary release: the original 583-word bank plus
+// Claude's daily, audio-backed additions through 19 September 2026.
+const EXPECTED_WORD_COUNT = 773;
 
 function check(name: string, cond: boolean) {
   if (cond) {
@@ -570,7 +573,10 @@ function eq(name: string, actual: unknown, expected: unknown) {
   // Guards against a category being dropped from the registry (regression the
   // playbook calls out) or a word going missing from the bank.
   check('word bank still has 13 categories', CATEGORIES.length === 13);
-  check(`word bank still has 583 words (got ${wordCount})`, wordCount === 583);
+  check(
+    `word bank still has ${EXPECTED_WORD_COUNT} words (got ${wordCount})`,
+    wordCount === EXPECTED_WORD_COUNT
+  );
 }
 
 // ---------------------------------------------------------------------------
@@ -599,10 +605,13 @@ function eq(name: string, actual: unknown, expected: unknown) {
       if (onDisk) clipCount++;
     }
   }
-  check(`bundled a clip for all 583 words (got ${clipCount})`, clipCount === 583);
   check(
-    `AUDIO map has exactly 583 entries, no orphans (got ${mapKeys.size})`,
-    mapKeys.size === 583
+    `bundled a clip for all ${EXPECTED_WORD_COUNT} words (got ${clipCount})`,
+    clipCount === EXPECTED_WORD_COUNT
+  );
+  check(
+    `AUDIO map has exactly ${EXPECTED_WORD_COUNT} entries, no orphans (got ${mapKeys.size})`,
+    mapKeys.size === EXPECTED_WORD_COUNT
   );
 }
 
