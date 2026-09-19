@@ -29,6 +29,9 @@ export const CATEGORIES: Category[] = [
   nature,
 ];
 
+export { ALPHABET } from './alphabet';
+export type { Letter } from './alphabet';
+
 export function wordById(id: string) {
   for (const c of CATEGORIES) {
     const w = c.words.find((w) => w.id === id);

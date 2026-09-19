@@ -21,6 +21,7 @@ interface Props {
   onPractice: () => void;
   onCategories: () => void;
   onSettings: () => void;
+  onOpenAlphabet: () => void;
 }
 
 export function HomeScreen({
@@ -32,6 +33,7 @@ export function HomeScreen({
   onPractice,
   onCategories,
   onSettings,
+  onOpenAlphabet,
 }: Props) {
   const t = useTheme();
   const tr = useT();
@@ -148,6 +150,25 @@ export function HomeScreen({
         >
           <Text style={[styles.catText, { color: t.text }]}>
             {tr('home.categories')}
+          </Text>
+          <Text style={[styles.chevron, { color: t.textSecondary }]}>›</Text>
+        </Pressable>
+
+        <Pressable
+          onPress={onOpenAlphabet}
+          accessibilityRole="button"
+          style={({ pressed }) => [
+            styles.catCard,
+            styles.settingsCard,
+            cardShadow,
+            {
+              backgroundColor: pressed ? t.surfaceAlt : t.surface,
+              shadowColor: t.shadow,
+            },
+          ]}
+        >
+          <Text style={[styles.catText, { color: t.text }]}>
+            {tr('home.alphabet')}
           </Text>
           <Text style={[styles.chevron, { color: t.textSecondary }]}>›</Text>
         </Pressable>

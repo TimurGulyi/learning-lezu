@@ -83,6 +83,13 @@ export const ru: Record<StringKey, string> = {
   'home.practice': 'Практика',
   'home.practiceEmpty': 'Выучите первые слова, чтобы открыть',
   'home.streakSaved': 'Серия спасена — пропущенный день прощён',
+  'home.alphabet': 'Алфавит',
+
+  // Alphabet reference screen
+  'alphabet.title': 'Алфавит',
+  'alphabet.subtitle': '39 знаков армянского алфавита: названия, звуки и примеры.',
+  'alphabet.exampleLabel': 'Пример',
+  'alphabet.noExample': 'В текущем списке слов нет примера',
 
   // Study
   'study.counter': '{i} / {total}',

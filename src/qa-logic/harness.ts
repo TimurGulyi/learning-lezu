@@ -6,7 +6,7 @@ import { ru } from '../locales/ru';
 import { categoryName, plural, StringKey, translate } from '../i18n';
 import { schedule } from '../srs';
 import { buildPracticeWords, buildSession, recordStudySession, shouldRateFromSwipe } from '../session';
-import { CATEGORIES } from '../data';
+import { ALPHABET, CATEGORIES } from '../data';
 import { AppState } from '../types';
 
 let pass = 0;
@@ -171,6 +171,29 @@ function eq(name: string, actual: unknown, expected: unknown) {
   const food = CATEGORIES.find((c) => c.id === 'food')!;
   eq("categoryName(food, 'ru')", categoryName(food, 'ru'), 'Еда');
   eq("categoryName(food, 'en')", categoryName(food, 'en'), 'Food');
+}
+
+// ---------------------------------------------------------------------------
+// Alphabet reference: it is intentionally outside the SRS word bank, but the
+// 39 displayed Armenian characters still need complete, stable metadata.
+// ---------------------------------------------------------------------------
+{
+  eq('alphabet has 39 displayed characters', ALPHABET.length, 39);
+  const ids = ALPHABET.map((letter) => letter.id);
+  check('alphabet letter ids are unique', new Set(ids).size === ids.length);
+  for (const letter of ALPHABET) {
+    check(`alphabet '${letter.id}' has an upper glyph`, letter.upper.length > 0);
+    check(`alphabet '${letter.id}' has a lower glyph`, letter.lower.length > 0);
+    check(`alphabet '${letter.id}' has an Armenian name`, letter.name.length > 0);
+    check(`alphabet '${letter.id}' has an English name`, letter.nameTranslit.length > 0);
+    check(`alphabet '${letter.id}' has a Russian name`, letter.nameRu.length > 0);
+    check(`alphabet '${letter.id}' has a sound hint`, letter.sound.length > 0);
+  }
+  const studyWordIds = new Set(CATEGORIES.flatMap((category) => category.words.map((word) => word.id)));
+  check(
+    'alphabet reference ids do not enter the SRS word bank without letter audio',
+    ids.every((id) => !studyWordIds.has(id))
+  );
 }
 
 // ---------------------------------------------------------------------------

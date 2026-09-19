@@ -82,6 +82,13 @@ export const en = {
   'home.practice': 'Practice',
   'home.practiceEmpty': 'Learn your first words to unlock',
   'home.streakSaved': 'Streak saved — a missed day was forgiven',
+  'home.alphabet': 'Alphabet',
+
+  // Alphabet reference screen
+  'alphabet.title': 'Alphabet',
+  'alphabet.subtitle': 'The 39 characters of the Armenian alphabet, with names, sounds, and examples.',
+  'alphabet.exampleLabel': 'Example',
+  'alphabet.noExample': 'No example in the current word list',
 
   // Study
   'study.counter': '{i} / {total}',

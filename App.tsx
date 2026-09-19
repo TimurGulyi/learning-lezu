@@ -18,6 +18,7 @@ import { SettingsScreen } from './src/screens/SettingsScreen';
 import { PaywallScreen } from './src/screens/PaywallScreen';
 import { LanguagePickerScreen } from './src/screens/LanguagePickerScreen';
 import { TutorialOverlay } from './src/screens/TutorialOverlay';
+import { AlphabetScreen } from './src/screens/AlphabetScreen';
 
 type Screen =
   | 'loading'
@@ -26,7 +27,8 @@ type Screen =
   | 'home'
   | 'study'
   | 'practice'
-  | 'settings';
+  | 'settings'
+  | 'alphabet';
 
 export default function App() {
   const [state, setState] = useState<AppState | null>(null);
@@ -223,6 +225,7 @@ export default function App() {
               onPractice={() => setScreen('practice')}
               onCategories={() => setScreen('categories')}
               onSettings={() => setScreen('settings')}
+              onOpenAlphabet={() => setScreen('alphabet')}
             />
             {!state.tutorialSeen && (
               <TutorialOverlay
@@ -278,6 +281,9 @@ export default function App() {
           }
           onClose={() => setScreen('home')}
         />
+      )}
+      {screen === 'alphabet' && (
+        <AlphabetScreen onBack={() => setScreen('home')} />
       )}
     </GestureHandlerRootView>
     </ThemeContext.Provider>
