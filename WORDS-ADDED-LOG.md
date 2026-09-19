@@ -944,3 +944,74 @@ Process notes for future runs:
   has bitten prior runs too.
 - Timur's working tree is still on `feat/free-mode` with uncommitted work and an older
   `src/data/`; read category state only from a scratch clone of `content/wordbank-additions`.
+
+---
+
+## 2026-09-19 — 10 words (body, home, nature, numbers, verbs)
+
+Bank before: **763** words. Bank after: **773**.
+
+Categories chosen: **colors was skipped despite being tied-thinnest (50)** — it is semantically
+saturated (every basic hue plus light/dark variants, plus paint/draw/brush/transparent), so
+additions there would have been padding. Went instead to the thinnest categories with genuine
+everyday gaps: body (58), home (60), nature (59), numbers (50, ordinals stopped at "ninth"),
+verbs (60). Two words each.
+
+| Category | id | hy | translit | en | ru |
+|---|---|---|---|---|---|
+| body | body-59 | անութ | anut | armpit | подмышка |
+| body | body-60 | բիբ | bib | pupil (eye) | зрачок |
+| home | home-61 | փոշեկուլ | poshekul | vacuum cleaner | пылесос |
+| home | home-62 | ներքնակ | nerknak | mattress | матрас |
+| nature | nature-60 | հորիզոն | horizon | horizon | горизонт |
+| nature | nature-61 | եղյամ | yeghyam | frost (hoarfrost) | иней |
+| numbers | numbers-51 | տասներորդ | tasnerord | tenth | десятый |
+| numbers | numbers-52 | կրկնակի | krknaki | double | двойной |
+| verbs | verbs-61 | մաքրել | makrel | to clean | чистить |
+| verbs | verbs-62 | կտրել | ktrel | to cut | резать |
+
+### Verification (orchestrator, independent of the generating subagent)
+
+Parsed all 773 entries **per-field** (never by fixed field order — the documented gotcha where an
+`id, en, ru, hy, translit`-ordered regex silently skips entries whose `en` contains an apostrophe).
+Re-implemented the transliteration scheme from the spec and re-derived every `translit` in the
+whole bank: **771/773 match**, the only two misses being the two exceptions `WORDBANK_REVIEW.md`
+documents (essentials-11 խնդրում եմ → "khndrum em", auxiliary եմ; essentials-18 ով → "ov").
+That the engine reproduces the 763 pre-existing entries is what licenses trusting it on the 10 new
+ones — all 10 derive exactly. All 10 `hy` fields are pure U+0531–U+058F, no spaces needed, no
+homoglyphs, no stray case, no whitespace issues. Ids contiguous in all 5 touched categories, no id
+collisions bank-wide. `hy` duplicate scan across the bank still shows only the three known-legit
+homographs (ձուկ, հավ, շաբաթ); no `en` duplicates within any touched category.
+
+**`npx tsc --noEmit` exit 0.** Worth recording for future runs: the subagent reported tsc as
+*failing*, but that was purely the absence of `node_modules` in the scratch clone (missing `--jsx`,
+missing `expo/tsconfig.base`, missing async-storage types — all present on an unmodified checkout
+too). Symlinking the Mac's `node_modules` into the scratch clone makes tsc run correctly
+(TypeScript is platform-independent JS), and the symlink must then be **removed before
+`gen-audio.sh`**, because that script's `npx` would otherwise pick up the darwin-arm64 esbuild.
+Do not conclude a change broke tsc from a run with no `node_modules`.
+
+### Notes on the choices
+
+- **բիբ "pupil (eye)"** sits at the same register as body's existing tail (eyelid, gum, navel,
+  shin, jaw) rather than being an outlier. Not confusable with "pupil = schoolchild" — that sense
+  is absent from the bank.
+- **եղյամ** is glossed "frost (hoarfrost)" rather than bare "frost" so it maps cleanly onto иней
+  and cannot be read as generic cold; it parallels the existing hail/dew/drought register.
+- **մաքրել "to clean"** is distinct from the already-present լվանալ "to wash" (verbs-40).
+- **կրկնակի "double"** is an adjective, sitting alongside the existing half / quarter / pair /
+  percent multiplier group; ru gloss is masculine singular per the bank's convention.
+- Subagent self-caught two duplicate false starts before they landed: **rainbow** (already
+  `colors-26`) and **nephew** (already in family). It also initially wrote `ներքնակ` as "nerqnak"
+  and corrected to "nerknak" — ք maps to **k**, not q, under this scheme.
+
+### Audio
+
+`gen-audio.sh` printed `Map covers 773 words; synthesized 10 new clips`. `src/audioMap.ts` diff is
+exactly **10 insertions / 0 deletions** matching the 10 new ids; 10 new `assets/audio/*.m4a` added
+with **0 modified existing clips**; ffprobe on `body-59` and `numbers-52` → aac / LC / 22050 Hz /
+mono. `/tmp/espeak` survived from a prior run so `setup-espeak-linux.sh` short-circuited
+("already built") and the step took seconds.
+
+Timur's working tree remains untouched on `feat/free-mode`; all work was done in a scratch clone
+and pushed to `content/wordbank-additions`.
