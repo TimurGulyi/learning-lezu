@@ -1015,3 +1015,77 @@ mono. `/tmp/espeak` survived from a prior run so `setup-espeak-linux.sh` short-c
 
 Timur's working tree remains untouched on `feat/free-mode`; all work was done in a scratch clone
 and pushed to `content/wordbank-additions`.
+
+## 2026-09-20 — 10 words (colors, numbers, clothes, family, travel, time)
+
+Bank before: **773** words. Bank after: **783**.
+
+| Date | Category | id | hy | en |
+|---|---|---|---|---|
+| 2026-09-20 | colors | colors-51 | մարջանագույն | coral (color) |
+| 2026-09-20 | colors | colors-52 | սաթագույն | amber (color) |
+| 2026-09-20 | numbers | numbers-53 | կենտ | odd (number) |
+| 2026-09-20 | numbers | numbers-54 | գումար | sum / total |
+| 2026-09-20 | clothes | clothes-60 | կոմբինեզոն | jumpsuit / overalls |
+| 2026-09-20 | clothes | clothes-61 | արևային ակնոց | sunglasses |
+| 2026-09-20 | family | family-60 | նախատատ | great-grandmother |
+| 2026-09-20 | family | family-61 | ամուրի | single (unmarried) |
+| 2026-09-20 | travel | travel-61 | երթուղի | route |
+| 2026-09-20 | time | time-61 | ամենօրյա | daily |
+
+Categories chosen per the run's target spread (colors 2, numbers 2, clothes 2, family 2,
+travel 1, time 1) rather than a strict thinnest-first rule, since colors/numbers/clothes/
+family/travel/time were all clustered at 50-60 and were explicitly assigned this run.
+
+**Duplicate false-starts caught before finalizing:**
+- **`raincoat` (clothes) rejected outright** — the obvious candidate word, "անձրևազգեստ",
+  was flagged in the 2026-09-?? log entry as a *coined* word (subagent-invented by analogy
+  with գիշերազգեստ/լողազգեստ/համազգեստ, not attested), and the attested alternative
+  "անձրևանոց" collides with clothes-33 "umbrella" (հովանոց-adjacent ambiguity). Replaced
+  with **jumpsuit / overalls** (կոմբինեզոն, a standard borrowed everyday word) instead.
+- **`schedule` (time) initially planned as ժամանակացույց / «расписание»**, but travel-42
+  "timetable" already uses ru «расписание» (hy չվացուցակ). Same English-register near-
+  duplicate risk (schedule ≈ timetable) plus an identical Russian gloss on two different
+  Armenian words. Replaced with **daily** (ամենօրյա / «ежедневный»), a genuinely absent
+  everyday adjective, no collision.
+- `single (unmarried)` (ամուրի) and `great-grandmother` (նախատատ) checked clean against
+  the existing family list, which already covers in-laws, twins, engagement, marriage,
+  divorce, teenager, adult — these two fill real remaining gaps (marital status; extended
+  generational kin) without touching the plural/cross-category `pair`/`couple` word
+  (numbers-39 զույգ) that a "couple" entry would have collided with.
+- `sum / total` (գումար) checked against travel-34 "money" (փող, different word) — no
+  collision despite գումար's colloquial secondary sense of "amount of money".
+
+### Translit engine
+
+Re-implemented the transliteration scheme from `WORDBANK_REVIEW.md` independently (not
+copied from any prior run's code) and ran it over the full pre-existing 773-word bank
+before touching anything: **771/773 match**, with the only two misses being the two
+documented exceptions (essentials-11 խնդրում եմ → "khndrum em", auxiliary եմ; essentials-18
+ով → "ov"). That calibration is what licenses trusting the same engine on the 10 new
+entries — all 10 derive exactly, and re-running the engine over the full 783-word bank
+after the edits reproduces **781/783** (same two exceptions, nothing new broken).
+
+### Verification
+
+- Per-field regex parse of all 783 entries (double- and single-quoted `en` both handled).
+- All 13 categories id-contiguous from 1 with no gaps; zero id collisions bank-wide.
+- `hy` duplicate scan: only the three known-legit homographs (ձուկ, հավ, շաբաթ) — no new
+  duplicates introduced.
+- All 10 new `hy` fields pass `^[Ա-֏]+( [Ա-֏]+)*$` (pure Armenian Unicode + single spaces).
+- No `en` duplicates within any touched category.
+- `npx tsc --noEmit` — **exit 0** (symlinked the Mac's `node_modules` into the scratch
+  clone for this check only; removed the symlink before running `gen-audio.sh`).
+
+### Audio
+
+`gen-audio.sh` printed `Map covers 783 words; synthesized 10 new clips`. `src/audioMap.ts`
+diff is exactly **10 insertions / 0 deletions** matching the 10 new ids exactly (verified
+by reading the diff, not just `--stat`). 10 new `assets/audio/*.m4a` files added, 0
+modified existing clips (`git status --porcelain | grep '^ M assets/audio'` empty).
+ffprobe on `colors-51` and `family-61` → aac / LC / 22050 Hz / mono for both.
+`/tmp/espeak` survived from a prior run (owned by `nobody`, still executable) so
+`setup-espeak-linux.sh` short-circuited with "already built".
+
+Timur's working tree remains untouched on `feat/free-mode`; all work was done in a
+fresh scratch clone (`/tmp/lezu-run-20260920`) and pushed to `content/wordbank-additions`.
