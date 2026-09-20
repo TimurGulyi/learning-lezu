@@ -67,5 +67,6 @@ export const time: Category = {
     { id: 'time-58', en: 'previous', ru: 'предыдущий', hy: 'նախորդ', translit: 'nakhord' },
     { id: 'time-59', en: 'duration', ru: 'продолжительность', hy: 'տևողություն', translit: 'tevoghutyun' },
     { id: 'time-60', en: 'millennium', ru: 'тысячелетие', hy: 'հազարամյակ', translit: 'hazaramyak' },
+    { id: 'time-61', en: 'daily', ru: 'ежедневный', hy: 'ամենօրյա', translit: 'amenorya' },
   ],
 };

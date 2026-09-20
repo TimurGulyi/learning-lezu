@@ -57,5 +57,7 @@ export const colors: Category = {
     { id: 'colors-48', en: 'dark gray', ru: 'тёмно-серый', hy: 'մուգ մոխրագույն', translit: 'mug mokhraguyn' },
     { id: 'colors-49', en: 'light pink', ru: 'светло-розовый', hy: 'բաց վարդագույն', translit: 'bats vardaguyn' },
     { id: 'colors-50', en: 'dark pink', ru: 'тёмно-розовый', hy: 'մուգ վարդագույն', translit: 'mug vardaguyn' },
+    { id: 'colors-51', en: 'coral (color)', ru: 'коралловый', hy: 'մարջանագույն', translit: 'marjanaguyn' },
+    { id: 'colors-52', en: 'amber (color)', ru: 'янтарный', hy: 'սաթագույն', translit: 'sataguyn' },
   ],
 };
