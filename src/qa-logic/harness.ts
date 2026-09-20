@@ -5,7 +5,7 @@ import { en } from '../locales/en';
 import { ru } from '../locales/ru';
 import { categoryName, plural, StringKey, translate } from '../i18n';
 import { schedule } from '../srs';
-import { buildPracticeWords, buildSession, recordStudySession, shouldRateFromSwipe } from '../session';
+import { buildPracticeWords, buildSession, recordStudySession, shouldRateFromSwipe, swipeDirectionFromGesture } from '../session';
 import { ALPHABET, CATEGORIES } from '../data';
 import { AppState } from '../types';
 
@@ -504,6 +504,16 @@ function eq(name: string, actual: unknown, expected: unknown) {
   check(
     'revealed card: short slow drag does not rate',
     shouldRateFromSwipe(true, 20, 0, threshold, flickVelocity) === false
+  );
+  eq(
+    'long drag direction wins over an opposite late flick',
+    swipeDirectionFromGesture(true, 200, -1000, threshold, flickVelocity),
+    1
+  );
+  eq(
+    'short flick uses its velocity direction',
+    swipeDirectionFromGesture(true, 20, -1000, threshold, flickVelocity),
+    -1
   );
 }
 

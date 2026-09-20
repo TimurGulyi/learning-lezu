@@ -75,9 +75,29 @@ export function shouldRateFromSwipe(
   threshold: number,
   flickVelocity: number
 ): boolean {
+  return swipeDirectionFromGesture(
+    revealed,
+    translationX,
+    velocityX,
+    threshold,
+    flickVelocity
+  ) !== null;
+}
+
+// A deliberate long drag wins over a late flick in the opposite direction.
+// This makes the outcome match where the user visibly left the card.
+export function swipeDirectionFromGesture(
+  revealed: boolean,
+  translationX: number,
+  velocityX: number,
+  threshold: number,
+  flickVelocity: number
+): 1 | -1 | null {
   'worklet';
-  if (!revealed) return false;
-  return Math.abs(translationX) > threshold || Math.abs(velocityX) > flickVelocity;
+  if (!revealed) return null;
+  if (Math.abs(translationX) > threshold) return translationX > 0 ? 1 : -1;
+  if (Math.abs(velocityX) > flickVelocity) return velocityX > 0 ? 1 : -1;
+  return null;
 }
 
 export function recordStudySession(state: AppState, today: string): AppState {

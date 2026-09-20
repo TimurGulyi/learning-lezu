@@ -21,7 +21,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import { playWord } from '../audio';
 import { gloss, LANGUAGES, StringKey, useLanguage, useT } from '../i18n';
-import { Session, shouldRateFromSwipe } from '../session';
+import { Session, swipeDirectionFromGesture } from '../session';
 import { Rating, Word } from '../types';
 import { androidTop, cardShadow, Theme, useTheme } from '../theme';
 
@@ -315,9 +315,14 @@ export function StudyScreen({
     })
     .onEnd((e) => {
       if (swipeRatingInFlight.value) return;
-      const flick = Math.abs(e.velocityX) > FLICK_VELOCITY;
-      if (shouldRateFromSwipe(revealedValue.value, tx.value, e.velocityX, threshold, FLICK_VELOCITY)) {
-        const dir = flick ? (e.velocityX > 0 ? 1 : -1) : tx.value > 0 ? 1 : -1;
+      const dir = swipeDirectionFromGesture(
+        revealedValue.value,
+        tx.value,
+        e.velocityX,
+        threshold,
+        FLICK_VELOCITY
+      );
+      if (dir !== null) {
         swipeRatingInFlight.value = true;
         ty.value = withTiming(ty.value + e.velocityY * 0.08, {
           duration: EXIT_MS,
