@@ -204,6 +204,12 @@ export function StudyScreen({
   const ty = useSharedValue(0);
   const flip = useSharedValue(0); // 0 = front, 1 = back
   const progress = useSharedValue(0); // done / total for the bar
+  // The pan handlers run on the UI thread, so they must not rely on a React
+  // state closure to decide whether this card has been answered.
+  const revealedValue = useSharedValue(false);
+  // Blocks a second pan while the first swipe is animating off-screen. The JS
+  // rating ref below still protects button taps after the UI-thread handoff.
+  const swipeRatingInFlight = useSharedValue(false);
 
   const resetCardValues = () => {
     tx.value = 0;
@@ -218,6 +224,8 @@ export function StudyScreen({
   useEffect(() => {
     resetCardValues();
     setRevealed(false);
+    revealedValue.value = false;
+    swipeRatingInFlight.value = false;
     autoPlayedRef.current = false;
     if (autoPlay && item && item.dir === 'hy-en') {
       autoPlayedRef.current = true;
@@ -246,8 +254,13 @@ export function StudyScreen({
     // Read through refs, never the closure: the swipe-exit completion
     // callback may hold a stale render's queue.
     const current = queueRef.current[0];
-    if (!current || ratingRef.current || !revealed) return;
+    if (!current || ratingRef.current || !revealed) {
+      swipeRatingInFlight.value = false;
+      return;
+    }
     ratingRef.current = true;
+    revealedValue.value = false;
+    swipeRatingInFlight.value = true;
     onRate(current.word, rating);
     // Explicit reset too: covers the single-card 'again' case where cardKey
     // does not change and the keyed effect would not fire. Writing tx/ty also
@@ -270,7 +283,9 @@ export function StudyScreen({
   };
 
   const toggleFlip = () => {
-    flip.value = withTiming(revealed ? 0 : 1, {
+    const nextRevealed = !revealed;
+    revealedValue.value = nextRevealed;
+    flip.value = withTiming(nextRevealed ? 1 : 0, {
       duration: FLIP_MS,
       reduceMotion: ReduceMotion.System,
     });
@@ -286,19 +301,24 @@ export function StudyScreen({
       autoPlayedRef.current = true;
       playWord(item.word);
     }
-    setRevealed(!revealed);
+    setRevealed(nextRevealed);
   };
 
   const pan = Gesture.Pan()
     .activeOffsetX([-10, 10])
     .onChange((e) => {
+      // A pre-answer swipe is deliberately inert: it should neither rate nor
+      // make the card look as if it has been dragged away.
+      if (!revealedValue.value || swipeRatingInFlight.value) return;
       tx.value = e.translationX;
       ty.value = e.translationY * 0.3;
     })
     .onEnd((e) => {
+      if (swipeRatingInFlight.value) return;
       const flick = Math.abs(e.velocityX) > FLICK_VELOCITY;
-      if (shouldRateFromSwipe(revealed, tx.value, e.velocityX, threshold, FLICK_VELOCITY)) {
+      if (shouldRateFromSwipe(revealedValue.value, tx.value, e.velocityX, threshold, FLICK_VELOCITY)) {
         const dir = flick ? (e.velocityX > 0 ? 1 : -1) : tx.value > 0 ? 1 : -1;
+        swipeRatingInFlight.value = true;
         ty.value = withTiming(ty.value + e.velocityY * 0.08, {
           duration: EXIT_MS,
           reduceMotion: ReduceMotion.System,
@@ -308,6 +328,7 @@ export function StudyScreen({
           { duration: EXIT_MS, reduceMotion: ReduceMotion.System },
           (completed) => {
             if (completed) runOnJS(rate)(dir === 1 ? 'good' : 'again');
+            else swipeRatingInFlight.value = false;
           }
         );
       } else {
@@ -358,13 +379,13 @@ export function StudyScreen({
   // no-op then (see shouldRateFromSwipe), so showing "Know ✓"/"Repeat ↻" would
   // promise a rating that won't happen.
   const knowStyle = useAnimatedStyle(() => ({
-    opacity: revealed
+    opacity: revealedValue.value
       ? interpolate(tx.value, [0, threshold], [0, 1], Extrapolation.CLAMP)
       : 0,
   }));
 
   const repeatStyle = useAnimatedStyle(() => ({
-    opacity: revealed
+    opacity: revealedValue.value
       ? interpolate(tx.value, [-threshold, 0], [1, 0], Extrapolation.CLAMP)
       : 0,
   }));
