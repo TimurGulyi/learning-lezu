@@ -1089,3 +1089,68 @@ ffprobe on `colors-51` and `family-61` → aac / LC / 22050 Hz / mono for both.
 
 Timur's working tree remains untouched on `feat/free-mode`; all work was done in a
 fresh scratch clone (`/tmp/lezu-run-20260920`) and pushed to `content/wordbank-additions`.
+
+## 2026-09-21 — 10 words (colors, numbers, body, time, travel, animals, verbs)
+
+Bank before: **783** words. Bank after: **793**.
+
+| Date | Category | id | hy | en |
+|---|---|---|---|---|
+| 2026-09-21 | colors | colors-53 | ավազագույն | sand (color) |
+| 2026-09-21 | colors | colors-54 | դեղձագույն | peach (color) |
+| 2026-09-21 | numbers | numbers-55 | ավելի | more (quantity) |
+| 2026-09-21 | numbers | numbers-56 | պակաս | less (quantity) |
+| 2026-09-21 | body | body-61 | բռունցք | fist |
+| 2026-09-21 | body | body-62 | քունք | temple (head) |
+| 2026-09-21 | time | time-62 | շաբաթական | weekly |
+| 2026-09-21 | travel | travel-62 | խցանում | traffic jam |
+| 2026-09-21 | animals | animals-62 | կարապ | swan |
+| 2026-09-21 | verbs | verbs-63 | բացատրել | to explain |
+
+Categories chosen per the run's assigned spread (colors 2, numbers 2, body 2, time 1,
+travel 1, animals 1, verbs 1), continuing sequential ids in each touched category.
+
+**Duplicate false-starts caught before finalizing:** `even (number)` was considered as a
+complement to numbers-53 "odd (number)", but the natural Armenian word for "even" in this
+sense (զույգ) is already numbers-39 "pair" — same word, different meaning, so it was
+dropped as a risky homograph and replaced with **more/less (quantity)** (ավելի/պակաս)
+instead. For body, `foot` and `toe` were considered but rejected: Armenian generically
+reuses ոտք (leg/foot) and մատ (finger/toe already at body-17), so **fist** and
+**temple (head)** were picked instead — clean, unambiguous, no collision. For colors,
+`burgundy`/`maroon` were considered but Armenian equivalents collided semantically with
+the already-present "dark red" (մուգ կարմիր); replaced with **sand**/**peach** color
+compounds (ավազագույն/դեղձագույն), following the bank's existing pattern of a base-word
+(ավազ "sand" in nature, դեղձ "peach" in food) plus a distinct `-գույն` color compound —
+same pattern already used for orange/olive/lilac/cream/turquoise colors, not a duplicate.
+
+### Translit engine
+
+Re-implemented the transliteration scheme from `WORDBANK_REVIEW.md` in a Python script
+(`verify.py`, scratch-only, not committed) and ran it over all 10 new entries: **10/10
+match** the stored `translit` values exactly, no mismatches.
+
+### Verification
+
+- Regex parse of all 793 entries, handling both single- and double-quoted `en`/`ru`
+  fields (9+ pre-existing entries in essentials/family use double quotes because their
+  gloss contains an apostrophe — the naive single-quote-only regex undercounts by 11
+  entries if this isn't handled; confirmed against this log's own prior note on the
+  same issue).
+- All 13 categories id-contiguous from 1 with no gaps; zero id collisions bank-wide.
+- All 793 `hy` fields pass `^[Ա-֏]+( [Ա-֏]+)*$` (pure Armenian Unicode + single spaces).
+- `hy` duplicate scan: only the three known-legit homographs (ձուկ, հավ, շաբաթ) — no new
+  duplicates introduced.
+- `npx tsc --noEmit` — **exit 0** (symlinked the Mac's `node_modules` into the scratch
+  clone for this check only; removed the symlink immediately after, before `gen-audio.sh`).
+
+### Audio
+
+`gen-audio.sh` printed `Map covers 793 words; synthesized 10 new clips`. `src/audioMap.ts`
+diff is exactly **10 insertions / 0 deletions** matching the 10 new ids exactly (verified
+by reading the full diff, not just `--stat`). 10 new `assets/audio/*.m4a` files added
+(all untracked `??` before `git add`), 0 modified existing clips. ffprobe on
+`animals-62.m4a` → aac / LC / 22050 Hz / mono. `/tmp/espeak` survived from a prior run so
+`setup-espeak-linux.sh` short-circuited ("already built").
+
+Timur's working tree remains untouched on `feat/free-mode`; all work was done in a
+scratch clone (`/tmp/lezu`) and pushed to `content/wordbank-additions`.
