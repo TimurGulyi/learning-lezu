@@ -61,5 +61,7 @@ export const numbers: Category = {
     { id: 'numbers-52', en: 'double', ru: 'двойной', hy: 'կրկնակի', translit: 'krknaki' },
     { id: 'numbers-53', en: 'odd (number)', ru: 'нечётный', hy: 'կենտ', translit: 'kent' },
     { id: 'numbers-54', en: 'sum / total', ru: 'сумма', hy: 'գումար', translit: 'gumar' },
+    { id: 'numbers-55', en: 'more (quantity)', ru: 'больше', hy: 'ավելի', translit: 'aveli' },
+    { id: 'numbers-56', en: 'less (quantity)', ru: 'меньше', hy: 'պակաս', translit: 'pakas' },
   ],
 };
