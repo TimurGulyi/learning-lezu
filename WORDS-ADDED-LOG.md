@@ -1154,3 +1154,98 @@ by reading the full diff, not just `--stat`). 10 new `assets/audio/*.m4a` files 
 
 Timur's working tree remains untouched on `feat/free-mode`; all work was done in a
 scratch clone (`/tmp/lezu`) and pushed to `content/wordbank-additions`.
+
+## 2026-09-22 — 10 words (numbers, clothes, family, body, time)
+
+Bank before: **793** words. Bank after: **803**.
+
+| Date | Category | id | hy | translit | en | ru |
+|---|---|---|---|---|---|---|
+| 2026-09-22 | numbers | numbers-57 | տասնմեկերորդ | tasnmekerord | eleventh | одиннадцатый |
+| 2026-09-22 | numbers | numbers-58 | տասներկուերորդ | tasnerkuerord | twelfth | двенадцатый |
+| 2026-09-22 | numbers | numbers-59 | տասներեքերորդ | tasnerekerord | thirteenth | тринадцатый |
+| 2026-09-22 | clothes | clothes-62 | կոլգոտկա | kolgotka | tights / pantyhose | колготки |
+| 2026-09-22 | clothes | clothes-63 | բերետ | beret | beret | берет |
+| 2026-09-22 | family | family-62 | նախապապ | nakhapap | great-grandfather | прадедушка |
+| 2026-09-22 | family | family-63 | նախնի | nakhni | ancestor | предок |
+| 2026-09-22 | body | body-63 | անրակ | anrak | collarbone | ключица |
+| 2026-09-22 | time | time-63 | տարեկան | tarekan | yearly | ежегодный |
+| 2026-09-22 | time | time-64 | ամսական | amsakan | monthly | ежемесячный |
+
+Categories chosen: the six thinnest categories were colors (54), numbers (56), clothes
+(61), family (61), body (62), time (62). **Colors was skipped** — every prior run since
+2026-09-10 has independently reached the same conclusion (saturated: every basic hue,
+light/dark compound, and the shade-name pattern already present), and this run's own
+candidate (`burgundy`/`maroon`) was rejected for exactly the reason the 2026-09-21 run
+gave last time it was tried (collides semantically with the existing `colors-39` "dark
+red" մուգ կարմիր). Numbers absorbed the freed slot instead (3 words), continuing the
+ordinal sequence that stopped at "tenth" (numbers-51).
+
+**Rejections carried forward from the log and honoured again, without re-litigating:**
+- **`toe`** (body) — multi-word ոտքի մատ collides with body-17 մատ "finger" (rejected
+  2026-09-04, 08, 18, 21). Also considered and dropped: `thumb` (բութ մատ), same
+  collision risk since it reuses մատ.
+- **`raincoat`** (clothes) — անձրևանոց is ambiguous with clothes-33 հովանոց "umbrella"
+  (rejected repeatedly since 2026-09-13/18/20).
+- **`schedule`** (time) — ժամանակացույց duplicates the ru gloss «расписание» already
+  used by travel-42 "timetable" (rejected 2026-09-16, re-confirmed 2026-09-20).
+- **`day before yesterday`** (time) — նախերեկ is a dictionary/purist coinage, not what
+  Eastern Armenian speakers actually say; the everyday form is a multi-word idiom that
+  doesn't fit the card model (rejected 2026-09-14). Not attempted again this run.
+- **`backpack`** (clothes) — already `travel-36` ուսապարկ (rejected 2026-09-02).
+- **`grandson`** — would reuse թոռ, already glossed "grandchild" (rejected 2026-09-14).
+
+**New words chosen and why:**
+- `numbers-57/58/59` continue the ordinal series mechanically (cardinal + երորդ
+  suffix, same pattern as the existing 1st–10th): տասնմեկ+երորդ, տասներկու+երորդ,
+  տասներեք+երորդ. 14th onward left for a future run.
+- `clothes-62` կոլգոտկա "tights/pantyhose" is the standard everyday Eastern Armenian
+  word (Russian loanword, same register as already-accepted ջինս "jeans", սվիտեր
+  "sweater"); distinct garment from clothes-51 կրծկալ "bra" and clothes-11 "sock", no
+  overlap with any existing item.
+- `clothes-63` բերետ "beret" — common borrowed headwear term, distinct from clothes-19
+  գլխարկ "hat" and clothes-53 կապուշոն "hood".
+- `family-62` նախապապ "great-grandfather" mirrors the existing family-60 նախատատ
+  "great-grandmother" pattern exactly (նախ- + colloquial parent term); the category had
+  the grandmother-side great-grandparent but not the grandfather-side.
+- `family-63` նախնի "ancestor" — genuinely absent generic-kinship word, no collision
+  with any existing lineage term.
+- `body-63` անրակ "collarbone" — standard anatomical term at the same register as the
+  already-accepted body-53 ողնաշար "spine", body-61 բռունցք "fist"; no overlap with
+  body-44 ազդր "thigh" or any other existing part.
+- `time-63/64` տարեկան "yearly" / ամսական "monthly" complete the daily/weekly/monthly/
+  yearly recurrence-adjective set alongside time-61 ամենօրյա "daily" and time-62
+  շաբաթական "weekly" — same derivational pattern (noun + -ական/-յա adjective suffix),
+  genuinely the two missing members of that set.
+
+### Translit engine
+
+Independently reimplemented the full transliteration scheme from `WORDBANK_REVIEW.md`
+in a fresh Python script (not copied from any prior run), including the full base
+Armenian-alphabet letter mapping (ա/բ/գ/դ/զ/ի/լ/հ/մ/ն/ս/վ = a/b/g/d/z/i/l/h/m/n/s/v)
+alongside the documented special rules. Ran over the **793 pre-existing entries first**
+as calibration: **793/793 match** (including the two documented exceptions, essentials-11
+"եմ"→"em" and essentials-18 "ով"→"ov", handled as literal per-word overrides in the
+engine rather than skipped) — this is what licenses trusting the engine on the new
+words. Then ran over the full **803-word bank after the edit: 803/803 match**, all 10
+new entries included, 0 mismatches.
+
+### Verification
+
+- Per-field regex parse of all 803 entries, both single- and double-quoted `en`/`ru`
+  handled (the known double-quote-for-apostrophe-glosses gotcha from prior runs).
+- All 13 categories id-contiguous from 1 with no gaps; zero id collisions bank-wide.
+- All 803 `hy` fields pass `^[Ա-֏]+( [Ա-֏]+)*$` (pure Armenian Unicode + single spaces),
+  no homoglyphs, no stray case, no leading/trailing/double whitespace.
+- `hy` duplicate scan: only the three known-legit homographs (ձուկ, հավ, շաբաթ) — no new
+  duplicates introduced by this run's 10 words.
+- No `en` duplicates within any touched category (numbers/clothes/family/body/time).
+- `git diff --stat` on the word commit is exactly **10 insertions / 0 deletions** across
+  5 files, no existing entry touched.
+- `npx tsc --noEmit` — **exit 0** (symlinked the Mac's `node_modules` into the scratch
+  clone for this check only, per the documented workaround; removed the symlink
+  immediately after, before running `gen-audio.sh`).
+
+Process: run done in a scratch clone at `/tmp/lezu-work` on `content/wordbank-additions`;
+Timur's checkout at `~/learning-lezu` stays on `feat/free-mode` with its uncommitted
+free-mode work untouched.
