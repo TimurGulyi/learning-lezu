@@ -69,5 +69,6 @@ export const body: Category = {
     { id: 'body-60', en: 'pupil (eye)', ru: 'зрачок', hy: 'բիբ', translit: 'bib' },
     { id: 'body-61', en: 'fist', ru: 'кулак', hy: 'բռունցք', translit: 'bruntsk' },
     { id: 'body-62', en: 'temple (head)', ru: 'висок', hy: 'քունք', translit: 'kunk' },
+    { id: 'body-63', en: 'collarbone', ru: 'ключица', hy: 'անրակ', translit: 'anrak' },
   ],
 };

@@ -69,5 +69,7 @@ export const time: Category = {
     { id: 'time-60', en: 'millennium', ru: 'тысячелетие', hy: 'հազարամյակ', translit: 'hazaramyak' },
     { id: 'time-61', en: 'daily', ru: 'ежедневный', hy: 'ամենօրյա', translit: 'amenorya' },
     { id: 'time-62', en: 'weekly', ru: 'еженедельный', hy: 'շաբաթական', translit: 'shabatakan' },
+    { id: 'time-63', en: 'yearly', ru: 'ежегодный', hy: 'տարեկան', translit: 'tarekan' },
+    { id: 'time-64', en: 'monthly', ru: 'ежемесячный', hy: 'ամսական', translit: 'amsakan' },
   ],
 };

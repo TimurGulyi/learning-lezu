@@ -68,5 +68,7 @@ export const family: Category = {
     { id: 'family-59', en: 'divorce', ru: 'развод', hy: 'ամուսնալուծություն', translit: 'amusnalutsutyun' },
     { id: 'family-60', en: 'great-grandmother', ru: 'прабабушка', hy: 'նախատատ', translit: 'nakhatat' },
     { id: 'family-61', en: 'single (unmarried)', ru: 'холостой', hy: 'ամուրի', translit: 'amuri' },
+    { id: 'family-62', en: 'great-grandfather', ru: 'прадедушка', hy: 'նախապապ', translit: 'nakhapap' },
+    { id: 'family-63', en: 'ancestor', ru: 'предок', hy: 'նախնի', translit: 'nakhni' },
   ],
 };
