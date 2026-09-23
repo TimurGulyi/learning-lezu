@@ -1249,3 +1249,46 @@ new entries included, 0 mismatches.
 Process: run done in a scratch clone at `/tmp/lezu-work` on `content/wordbank-additions`;
 Timur's checkout at `~/learning-lezu` stays on `feat/free-mode` with its uncommitted
 free-mode work untouched.
+
+## 2026-09-23 — 10 words (colors, nature, home, travel, animals)
+
+Bank: 803 → **813**. Categories chosen as the five thinnest lists on the branch
+(colors 54, nature 61, home 62, travel 62, animals 62).
+
+| category | id | hy | translit | en | ru |
+|---|---|---|---|---|---|
+| colors | colors-55 | փայլուն | paylun | shiny | блестящий |
+| colors | colors-56 | աղոտ | aghot | dull (dim) | тусклый |
+| nature | nature-62 | հրաբուխ | hrabukh | volcano | вулкан |
+| nature | nature-63 | ծովափ | tsovap | coast / seashore | побережье |
+| home | home-63 | անջատիչ | anjatich | light switch | выключатель |
+| home | home-64 | վարդակ | vardak | electrical outlet | розетка |
+| travel | travel-63 | հեռավորություն | heravorutyun | distance | расстояние |
+| travel | travel-64 | ցուցանակ | tsutsanak | sign (signboard) | вывеска |
+| animals | animals-63 | գառ | gar | lamb | ягнёнок |
+| animals | animals-64 | ձագ | dzag | cub / baby animal | детёныш |
+
+Verification: `tsc --noEmit` clean (node_modules symlinked from the Mac's checkout, then removed
+before gen-audio). All 10 transliterations independently re-derived from `hy` by the orchestrator
+and matched. Bank-wide grep for each `hy` string returns exactly 1 hit; no en/ru near-duplicates.
+Diff is exactly 10 insertions / 0 deletions across 5 files.
+
+### Notes on the choices
+
+- **ծովափ "coast/seashore"** was chosen after the subagent caught that its first candidate ափ
+  collides with body-42 "palm (of hand)". ծովափ is also distinct from travel-28 լողափ "beach".
+- **անջատիչ / վարդակ** pair as the two everyday electrical fixtures the home category lacked,
+  matching the register of the existing refrigerator/iron/vacuum entries.
+- **գառ "lamb"** vs **ձագ "cub / baby animal"** are adjacent but distinct: one species-specific,
+  one the generic umbrella term. Neither was in the bank.
+- Substring false positives noted and dismissed: կանգառ "bus stop" (travel-6) contains գառ;
+  դեղձագույն "peach" (colors-54) contains ձագ.
+
+### Audio
+
+`gen-audio.sh` printed `Map covers 813 words; synthesized 10 new clips`. `src/audioMap.ts` diff is
+exactly 10 insertions / 0 deletions matching the new ids; 10 new `assets/audio/*.m4a`, 0 modified
+existing clips; ffprobe on `travel-63` → aac / LC / 22050 Hz / mono.
+
+Timur's working tree remains untouched on `feat/free-mode`; work done in a scratch clone and
+pushed to `content/wordbank-additions`.
