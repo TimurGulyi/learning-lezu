@@ -69,5 +69,7 @@ export const travel: Category = {
     { id: 'travel-60', en: 'west', ru: 'запад', hy: 'արևմուտք', translit: 'arevmutk' },
     { id: 'travel-61', en: 'route', ru: 'маршрут', hy: 'երթուղի', translit: 'yertughi' },
     { id: 'travel-62', en: 'traffic jam', ru: 'пробка (затор)', hy: 'խցանում', translit: 'khtsanum' },
+    { id: 'travel-63', en: 'distance', ru: 'расстояние', hy: 'հեռավորություն', translit: 'heravorutyun' },
+    { id: 'travel-64', en: 'sign (signboard)', ru: 'вывеска', hy: 'ցուցանակ', translit: 'tsutsanak' },
   ],
 };
