@@ -1292,3 +1292,63 @@ existing clips; ffprobe on `travel-63` → aac / LC / 22050 Hz / mono.
 
 Timur's working tree remains untouched on `feat/free-mode`; work done in a scratch clone and
 pushed to `content/wordbank-additions`.
+
+## 2026-09-24 — 10 words (verbs, numbers, body, family)
+
+Bank before: **813** words. Bank after: **823**.
+
+Categories chosen: colors (56, thinnest) was skipped — five consecutive prior runs
+(09-10, 09-12, 09-18, 09-20, 09-22) had already independently concluded it's exhausted
+of non-obscure beginner hues, and no new gap was found this run either. Instead went to
+categories with clear, concrete gaps rather than mechanically topping up the smallest
+counts: verbs (63, five very common everyday verbs were simply missing — arrive, enter,
+fall, smile, feel), numbers (59, added quantity/amount and equal rather than padding the
+ordinal series past 13th, since Armenian dates normally use cardinals), body (63, filled
+the one remaining clean gap — sole of foot, completing the palm/sole parallel), family
+(63, filled the two missing reciprocal nephew/niece terms — sister's-son and
+brother's-daughter — completing a pattern the bank had already started).
+
+| Category | id | hy | translit | en | ru |
+|---|---|---|---|---|---|
+| verbs | verbs-64 | հասնել | hasnel | to arrive | прибывать |
+| verbs | verbs-65 | մտնել | mtnel | to enter | входить |
+| verbs | verbs-66 | ընկնել | ənknel | to fall | падать |
+| verbs | verbs-67 | ժպտալ | zhptal | to smile | улыбаться |
+| verbs | verbs-68 | զգալ | zgal | to feel | чувствовать |
+| numbers | numbers-60 | քանակ | kanak | quantity / amount | количество |
+| numbers | numbers-61 | հավասար | havasar | equal | равный |
+| body | body-64 | ներբան | nerban | sole (of foot) | подошва |
+| family | family-64 | քրոջ որդի | kroj vordi | nephew (sister's son) | племянник (сын сестры) |
+| family | family-65 | եղբոր աղջիկ | yeghbor aghjik | niece (brother's daughter) | племянница (дочь брата) |
+
+### Verification (orchestrator, independent of the generating subagent)
+
+Re-implemented the transliteration scheme from scratch in a standalone script (not read
+off the entries) and derived all 10 new translits independently — all 10 match exactly,
+including the tricky word-initial ո/ե handling in the two multi-word family entries
+(`քրոջ որդի` → "kroj vordi": ո is non-initial in word 1 so "o", initial in word 2 so
+"vo"; `եղբոր աղջիկ` → "yeghbor aghjik": ե initial → "ye") and the ը-always-ə rule in
+`ընկնել` → "ənknel". All 823 `hy` fields (813 existing + 10 new) checked against
+`^[Ա-֏]+( [Ա-֏]+)*$` — 0 failures. Bank-wide `hy` duplicate scan: still only the three
+known-legit homographs (ձուկ, հավ, շաբաթ) — no new duplicates introduced. Word commit
+diff is exactly 10 insertions / 0 deletions across 4 files (body.ts, family.ts,
+numbers.ts, verbs.ts), no existing entry touched. `npx tsc --noEmit` — exit 0 (Mac's
+`node_modules` symlinked in for the check only, removed immediately after, before audio
+generation ran).
+
+`family-64`/`family-65` reuse `որդի` ("son", family-8) and `աղջիկ` ("girl/daughter",
+family-23) as substrings — intentional, mirroring the bank's own existing compositional
+pattern already used by family-54 (`քրոջ աղջիկ`, "niece via sister"), not a collision.
+
+### Audio
+
+`gen-audio.sh` printed `Map covers 823 words; synthesized 10 new clips` — exact match to
+the 10 new words. `src/audioMap.ts` diff is exactly 10 insertions / 0 deletions matching
+the 10 new ids; 10 new `assets/audio/*.m4a` files added, 0 modified existing clips.
+ffprobe on all 10 new clips (not just a sample) confirmed aac / LC / 22050 Hz / mono for
+every one. `/tmp/espeak` survived from an earlier run today so `setup-espeak-linux.sh`
+short-circuited instantly.
+
+Commits: `00536dd` (words), `60a1955` (audio). Timur's working tree remains untouched on
+`feat/free-mode`; all work was done in a scratch clone (`$HOME/wordbank-scratch`) on
+`content/wordbank-additions`.
