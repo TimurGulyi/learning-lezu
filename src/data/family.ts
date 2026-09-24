@@ -70,5 +70,7 @@ export const family: Category = {
     { id: 'family-61', en: 'single (unmarried)', ru: 'холостой', hy: 'ամուրի', translit: 'amuri' },
     { id: 'family-62', en: 'great-grandfather', ru: 'прадедушка', hy: 'նախապապ', translit: 'nakhapap' },
     { id: 'family-63', en: 'ancestor', ru: 'предок', hy: 'նախնի', translit: 'nakhni' },
+    { id: 'family-64', en: "nephew (sister's son)", ru: 'племянник (сын сестры)', hy: 'քրոջ որդի', translit: 'kroj vordi' },
+    { id: 'family-65', en: "niece (brother's daughter)", ru: 'племянница (дочь брата)', hy: 'եղբոր աղջիկ', translit: 'yeghbor aghjik' },
   ],
 };

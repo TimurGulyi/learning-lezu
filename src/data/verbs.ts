@@ -70,5 +70,10 @@ export const verbs: Category = {
     { id: 'verbs-61', en: 'to clean', ru: 'чистить', hy: 'մաքրել', translit: 'makrel' },
     { id: 'verbs-62', en: 'to cut', ru: 'резать', hy: 'կտրել', translit: 'ktrel' },
     { id: 'verbs-63', en: 'to explain', ru: 'объяснять', hy: 'բացատրել', translit: 'batsatrel' },
+    { id: 'verbs-64', en: 'to arrive', ru: 'прибывать', hy: 'հասնել', translit: 'hasnel' },
+    { id: 'verbs-65', en: 'to enter', ru: 'входить', hy: 'մտնել', translit: 'mtnel' },
+    { id: 'verbs-66', en: 'to fall', ru: 'падать', hy: 'ընկնել', translit: 'ənknel' },
+    { id: 'verbs-67', en: 'to smile', ru: 'улыбаться', hy: 'ժպտալ', translit: 'zhptal' },
+    { id: 'verbs-68', en: 'to feel', ru: 'чувствовать', hy: 'զգալ', translit: 'zgal' },
   ],
 };
