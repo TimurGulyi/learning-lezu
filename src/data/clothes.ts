@@ -70,5 +70,7 @@ export const clothes: Category = {
     { id: 'clothes-61', en: 'sunglasses', ru: 'солнцезащитные очки', hy: 'արևային ակնոց', translit: 'arevayin aknots' },
     { id: 'clothes-62', en: 'tights / pantyhose', ru: 'колготки', hy: 'կոլգոտկա', translit: 'kolgotka' },
     { id: 'clothes-63', en: 'beret', ru: 'берет', hy: 'բերետ', translit: 'beret' },
+    { id: 'clothes-64', en: 'leggings', ru: 'леггинсы', hy: 'լեգինս', translit: 'legins' },
+    { id: 'clothes-65', en: 'bow tie', ru: 'галстук-бабочка', hy: 'փողկապ թիթեռնիկ', translit: 'poghkap titernik' },
   ],
 };

@@ -70,5 +70,6 @@ export const food: Category = {
     { id: 'food-61', en: 'sweet cherry', ru: 'черешня', hy: 'կեռաս', translit: 'keras' },
     { id: 'food-62', en: 'chocolate', ru: 'шоколад', hy: 'շոկոլադ', translit: 'shokolad' },
     { id: 'food-63', en: 'mandarin (tangerine)', ru: 'мандарин', hy: 'մանդարին', translit: 'mandarin' },
+    { id: 'food-64', en: 'pasta / macaroni', ru: 'макароны', hy: 'մակարոն', translit: 'makaron' },
   ],
 };

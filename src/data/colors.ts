@@ -63,5 +63,8 @@ export const colors: Category = {
     { id: 'colors-54', en: 'peach (color)', ru: 'персиковый (цвет)', hy: 'դեղձագույն', translit: 'deghdzaguyn' },
     { id: 'colors-55', en: 'shiny', ru: 'блестящий', hy: 'փայլուն', translit: 'paylun' },
     { id: 'colors-56', en: 'dull (dim)', ru: 'тусклый', hy: 'աղոտ', translit: 'aghot' },
+    { id: 'colors-57', en: 'pencil', ru: 'карандаш', hy: 'մատիտ', translit: 'matit' },
+    { id: 'colors-58', en: 'eraser', ru: 'ластик', hy: 'ջնջելու ռետին', translit: 'jnjelu retin' },
+    { id: 'colors-59', en: 'marker (felt-tip pen)', ru: 'фломастер', hy: 'ֆլոմաստեր', translit: 'flomaster' },
   ],
 };
