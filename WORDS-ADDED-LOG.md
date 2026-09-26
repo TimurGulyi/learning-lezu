@@ -1352,3 +1352,94 @@ short-circuited instantly.
 Commits: `00536dd` (words), `60a1955` (audio). Timur's working tree remains untouched on
 `feat/free-mode`; all work was done in a scratch clone (`$HOME/wordbank-scratch`) on
 `content/wordbank-additions`.
+
+## 2026-09-26 — 10 words (colors, numbers, clothes, nature, food)
+
+Bank before: **823** words. Bank after: **833**.
+
+Categories chosen: the five thinnest on the branch (colors 56, numbers 61, clothes 63,
+nature 63, food 63), 3/2/2/2/1 distribution thinnest-first.
+
+| Category | id | hy | translit | en | ru |
+|---|---|---|---|---|---|
+| colors | colors-57 | մատիտ | matit | pencil | карандаш |
+| colors | colors-58 | ջնջելու ռետին | jnjelu retin | eraser | ластик |
+| colors | colors-59 | ֆլոմաստեր | flomaster | marker (felt-tip pen) | фломастер |
+| numbers | numbers-62 | գումարած | gumarats | plus (math) | плюс |
+| numbers | numbers-63 | հանած | hanats | minus (math) | минус |
+| clothes | clothes-64 | լեգինս | legins | leggings | леггинсы |
+| clothes | clothes-65 | փողկապ թիթեռնիկ | poghkap titernik | bow tie | галстук-бабочка |
+| nature | nature-64 | խոնավություն | khonavutyun | humidity | влажность |
+| nature | nature-65 | փոշի | poshi | dust | пыль |
+| food | food-64 | մակարոն | makaron | pasta / macaroni | макароны |
+
+### Notes on the choices
+
+- **Colors** is repeatedly flagged in this log as saturated on basic hues, so rather than
+  add another shade-name compound this run went sideways into the category's existing
+  art/drawing-supplies subgroup (paint, to paint, to draw, drawing, brush) with **pencil**
+  and **eraser** — both plain, unambiguous, top-frequency nouns, not compounds. For the
+  eraser, used the fuller **ջնջելու ռետին** ("erasing rubber") rather than bare "ռետին"
+  alone, since hy.wikipedia.org titles the general-rubber-material article "Ռետին" but
+  the school-eraser article specifically "Ջնջելու ռետին" — the bare word risks reading
+  as "(rubber) material" rather than the school object. **ֆլոմաստեր** (marker/felt-tip
+  pen, a standard Russian-pattern loanword, confirmed as a real retail product category
+  at a school-supplies store) fills the third slot as another drawing-supply noun rather
+  than a fourth risky shade compound.
+- **A `burgundy`/`maroon` candidate (colors) was considered and dropped** — this exact
+  word was already tried and rejected twice before (2026-09-21, re-confirmed 2026-09-22)
+  for colliding semantically with `colors-39` "dark red" (մուգ կարմիր); no reason to
+  re-litigate it.
+- **`clothes-64/65` avoid the standing `raincoat` trap.** անձրևազգեստ was tried, then
+  rejected outright, in at least two prior runs (documented in this log under 2026-09-13-
+  ish and again 2026-09-20/21) because a prior subagent admitted it had *coined* the word
+  by analogy with գիշերազգեստ/լողազգեստ/համազգեստ rather than recalling an attested one,
+  and the real word (անձրևանոց) collides with clothes-33 "umbrella" (հովանոց). This run
+  did not attempt raincoat again. Instead: **լեգինս** (leggings) is a plain, unambiguous
+  Russian-pattern loanword (its own Armenian Wikipedia article is titled "Լեգինս") and
+  distinct from clothes-62 "tights/pantyhose" (կոլգոտկա — thin hosiery vs. leggings worn
+  as pants). **bow tie** uses the full attested compound **փողկապ թիթեռնիկ** — hy.wikipedia.org's
+  article on the garment is titled "Փողկապ-թիթեռնիկ" (a barshop.am product listing confirms
+  the same phrase in commercial use) — rather than bare "թիթեռնիկ" alone, to avoid the
+  same kind of self-coined-compound risk as the raincoat precedent. It reuses `clothes-23`
+  "tie" (փողկապ, translit "poghkap") as its first word, which is the attested compound's
+  own first word, not a bank-internal analogy.
+- **nature-64/65**: **humidity** (խոնավություն) and **dust** (փոշի) are everyday,
+  non-obscure weather/environment nouns absent from the category (which already has
+  storm, fog, drought, climate, temperature but no humidity; and sand/soil/mud but no
+  dust). Checked against travel-27 "sea" (ծով) and travel-57..60 (compass directions),
+  both already present in travel, not re-added.
+- **food-64**: **pasta / macaroni** (մակարոն) — a top-frequency everyday staple food
+  with no existing entry; standard borrowed word, unambiguous.
+- **numbers-62/63**: **plus** (գումարած) / **minus** (հանած) are the standard Armenian
+  school arithmetic-operator terms ("5 գումարած 3 հավասար է 8"), pairing naturally with
+  the already-present `numbers-61` "equal" (հավասար) to complete basic arithmetic
+  vocabulary, rather than continuing the ordinal series past 13th (a pattern this log's
+  2026-09-24 entry already noted should stop, since Armenian dates use cardinals).
+
+### Verification
+
+Independently reimplemented the transliteration scheme in a fresh Python script and ran
+it over the full **833-entry bank after the edit: 833/833 match** (0 mismatches, both
+documented exceptions — ով/ովքեր → "ov"/"ovker" and auxiliary եմ → "em" — still the only
+overrides in play), including all 10 new entries and the two new multi-word entries
+(colors-58 "ջնջելու ռետին", clothes-65 "փողկապ թիթեռնիկ").
+
+- All 833 `hy` fields checked against `^[Ա-֏]+( [Ա-֏]+)*$` — 0 failures.
+- Bank-wide `hy` duplicate scan: still only the three known-legit homographs (ձուկ, հավ,
+  շաբաթ) — no new duplicates introduced by this run's 10 words.
+- No `en` duplicates introduced within any touched category.
+- Each of the 10 new `hy` strings and each new `en` gloss greped bank-wide (13 data files
+  + this log): exactly one hit each (its own new entry).
+- `git diff --stat` on the word commit is exactly **10 insertions / 0 deletions** across
+  5 files, no existing entry touched.
+- `npx tsc --noEmit` — exit 0 (Mac's `node_modules` symlinked into the scratch clone for
+  this check only, removed immediately after, before `gen-audio.sh` ran).
+- Three uncertain Armenian words (bow-tie compound, eraser register, leggings, marker)
+  were checked against live web sources (Armenian Wikipedia article titles and a retail
+  product listing) rather than accepted on pattern-plausibility alone, per this log's own
+  standing rule from the raincoat incident ("if a subagent says it constructed a word
+  rather than recalled one, reject it").
+
+Process: run done in a scratch clone (`~/scratch-lezu`) on `content/wordbank-additions`;
+Timur's checkout at `~/mnt/learning-lezu` stays on `feat/free-mode`, untouched.
