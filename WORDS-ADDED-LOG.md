@@ -1443,3 +1443,37 @@ overrides in play), including all 10 new entries and the two new multi-word entr
 
 Process: run done in a scratch clone (`~/scratch-lezu`) on `content/wordbank-additions`;
 Timur's checkout at `~/mnt/learning-lezu` stays on `feat/free-mode`, untouched.
+
+## 2026-09-29 — 10 words (colors, numbers, animals, body, essentials, home, time, travel)
+
+Bank before: **833** words. Bank after: **843**.
+
+Categories chosen: the thinnest on the branch (colors 60, numbers 64, then animals, body,
+essentials, home, time, travel at 65 each), 2/2/1/1/1/1/1/1 distribution thinnest-first.
+
+| Category | id | hy | translit | en | ru |
+|---|---|---|---|---|---|
+| colors | colors-60 | նկարիչ | nkarich | artist | художник |
+| colors | colors-61 | կավիճ | kavich | chalk | мел |
+| numbers | numbers-64 | միլիարդ | miliard | billion | миллиард |
+| numbers | numbers-65 | բաժանել | bazhanel | to divide | делить |
+| animals | animals-65 | կոկորդիլոս | kokordilos | crocodile | крокодил |
+| body | body-65 | շունչ | shunch | breath | дыхание |
+| essentials | essentials-65 | գուցե | gutse | maybe | может быть |
+| home | home-65 | ջեռոց | jerots | oven | духовка |
+| time | time-65 | շուտով | shutov | soon | скоро |
+| travel | travel-65 | թունել | tunel | tunnel | туннель |
+
+### Notes on the choices
+- `thumb` (բութ մատ) was again avoided per the standing rejection (collides with body
+  մատ "finger"); `breath` (շունչ) used for body instead.
+- `burgundy`/`raincoat`/`toe` etc. not attempted (standing rejections).
+- All ten are common standard Eastern Armenian words; none coined by pattern.
+
+### Verification
+- Bank-wide `hy` duplicate scan: only the three known homographs (ձուկ, հավ, շաբաթ).
+- All `hy` fields match `^[Ա-֏]+( [Ա-֏]+)*$`; translits of the 10 new entries re-derived
+  mechanically and matched 10/10.
+- Each new `hy` and `en` grepped across src/data and this log beforehand: no prior hits.
+- `npx tsc --noEmit` — exit 0 (Mac node_modules symlinked for the check only, removed
+  before gen-audio.sh).
