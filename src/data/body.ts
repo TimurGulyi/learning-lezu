@@ -72,5 +72,6 @@ export const body: Category = {
     { id: 'body-63', en: 'collarbone', ru: 'ключица', hy: 'անրակ', translit: 'anrak' },
     { id: 'body-64', en: 'sole (of foot)', ru: 'подошва', hy: 'ներբան', translit: 'nerban' },
     { id: 'body-65', en: 'breath', ru: 'дыхание', hy: 'շունչ', translit: 'shunch' },
+    { id: 'body-66', en: 'nerve', ru: 'нерв', hy: 'նյարդ', translit: 'nyard' },
   ],
 };

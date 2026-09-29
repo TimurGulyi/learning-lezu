@@ -72,5 +72,6 @@ export const essentials: Category = {
     { id: 'essentials-63', en: 'high / tall', ru: 'высокий', hy: 'բարձր', translit: 'bardzr' },
     { id: 'essentials-64', en: 'low', ru: 'низкий', hy: 'ցածր', translit: 'tsatsr' },
     { id: 'essentials-65', en: 'maybe', ru: 'может быть', hy: 'գուցե', translit: 'gutse' },
+    { id: 'essentials-66', en: 'because', ru: 'потому что', hy: 'որովհետև', translit: 'vorovhetev' },
   ],
 };

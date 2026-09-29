@@ -1477,3 +1477,43 @@ essentials, home, time, travel at 65 each), 2/2/1/1/1/1/1/1 distribution thinnes
 - Each new `hy` and `en` grepped across src/data and this log beforehand: no prior hits.
 - `npx tsc --noEmit` — exit 0 (Mac node_modules symlinked for the check only, removed
   before gen-audio.sh).
+
+---
+
+## 2026-09-29 (second run) — 10 words (food, animals, body, clothes, home, essentials, nature, time, travel)
+
+Bank before: **843** words. Bank after: **853**.
+
+Categories chosen: food (64, thinnest non-saturated category; 2 words) then eight categories
+at 65 (1 each). colors (61) skipped as saturated and numbers/family skipped: family already
+has all aunt/uncle/nephew/niece terms (a first-choice pair, մորաքույր/քեռի, was dropped on
+discovery that family-16/18 already hold them).
+
+| Category | id | hy | translit | en | ru |
+|---|---|---|---|---|---|
+| food | food-65 | նուշ | nush | almond | миндаль |
+| food | food-66 | ձիթապտուղ | dzitaptugh | olive | оливка |
+| animals | animals-66 | պոչ | poch | tail | хвост |
+| body | body-66 | նյարդ | nyard | nerve | нерв |
+| clothes | clothes-66 | ասեղ | asegh | needle | игла |
+| home | home-66 | մկրատ | mkrat | scissors | ножницы |
+| essentials | essentials-66 | որովհետև | vorovhetev | because | потому что |
+| nature | nature-66 | ծուխ | tsukh | smoke | дым |
+| time | time-66 | տարիք | tarik | age | возраст |
+| travel | travel-66 | մուտք | mutk | entrance | вход |
+
+### Verification
+- Independent Python validator over the full **853-entry bank: 0 problems** (id sequences
+  per category, `hy` matches `^[Ա-֏]+( [Ա-֏]+)*$`, no uppercase/whitespace anomalies, both
+  glosses non-empty, translit re-derived from `hy` and diffed: 853/853 match with only the
+  documented exceptions). Bank-wide duplicate `hy`: only the three known homographs
+  (ձուկ, հավ, շաբաթ).
+- Each new `hy` and `en` checked against every entry of all 13 data files (including
+  double-quoted entries) and this log beforehand: no prior hits (`olive` appears only as
+  colors-34 "olive (color)", a different word).
+- `npx tsc --noEmit` — exit 0 (Mac node_modules symlinked for the check only, removed before
+  gen-audio.sh).
+- All ten are standard everyday Eastern Armenian words recalled, not constructed; none is a
+  standing rejection (toe, thumb, burgundy, raincoat, etc. not attempted).
+- Note: որովհետև is written in reformed orthography (-և); translit "vorovhetev" (և after
+  consonant → "ev").
