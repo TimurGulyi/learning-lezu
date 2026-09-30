@@ -1517,3 +1517,53 @@ discovery that family-16/18 already hold them).
   standing rejection (toe, thumb, burgundy, raincoat, etc. not attempted).
 - Note: որովհետև is written in reformed orthography (-և); translit "vorovhetev" (և after
   consonant → "ev").
+
+---
+
+## 2026-09-30 — 10 words (numbers, family, clothes, food, body, time, travel, animals)
+
+Bank before: **853** words. Bank after: **863**.
+
+Categories chosen: the thinnest by count were colors (61, skipped again as saturated per the
+standing note), then numbers and family (65 each, 2 words each), then clothes, food, body,
+time, travel and animals at 66 (1 each). nature, home and essentials were skipped (hit on
+2026-09-29); verbs (68) is the largest and was not touched.
+
+| Category | id | hy | translit | en | ru |
+|---|---|---|---|---|---|
+| numbers | numbers-66 | բոլոր | bolor | all | все |
+| numbers | numbers-67 | ամբողջ | amboghj | whole | весь; целый |
+| family | family-66 | պարոն | paron | Mr. / sir | господин |
+| family | family-67 | տիկին | tikin | Mrs. / madam | госпожа |
+| clothes | clothes-67 | գլխաշոր | glkhashor | headscarf | головной платок |
+| food | food-67 | նախաճաշ | nakhachash | breakfast | завтрак |
+| body | body-67 | ցավ | tsav | pain | боль |
+| time | time-67 | հաճախ | hachakh | often | часто |
+| travel | travel-67 | նավակ | navak | boat | лодка |
+| animals | animals-67 | բույն | buyn | nest | гнездо |
+
+### Notes on the choices
+- All ten are common standard Eastern Armenian words in reformed orthography, recalled, not
+  constructed. Standing rejections (toe, thumb, burgundy, raincoat, backpack, etc.) not attempted.
+- բոլոր/ամբողջ are quantity words placed in numbers next to ավելի/պակաս/քանակ.
+- `travel` boat: նավակ is distinct from travel-26 նավ "ship" (the substring also occurs only
+  inside օդանավակայան).
+- Sir/Mr. and madam/Mrs. are the everyday address forms; ordinary glosses kept as slash pairs
+  like other bank entries (e.g. "he / she").
+- ընթրիք "dinner" was considered to pair with նախաճաշ but skipped to keep food at one entry.
+
+### Verification
+- Independent Python validator over the full **863-entry bank: 0 problems** (ids sequential
+  per category, `hy` matches `^[Ա-֏]+( [Ա-֏]+)*$`, glosses non-empty, translit re-derived from
+  `hy` and diffed: 863/863 match with only the two documented exceptions, essentials-11 and
+  essentials-18). Bank-wide duplicate `hy`: only the three known homographs (ձուկ, հավ, շաբաթ);
+  no `en` duplicates within any category.
+- Each new `hy` and `en` grepped across src/data and this log beforehand: no prior hits.
+- `npx tsc --noEmit` — exit 0 (node_modules symlinked for the check only, removed before
+  gen-audio.sh).
+
+### Audio
+`gen-audio.sh` (run on Timur's device VM, Linux aarch64, espeak-ng 1.52.0 already at /tmp/espeak)
+printed `Map covers 863 words; synthesized 10 new clips`. `src/audioMap.ts` diff is exactly 10
+insertions / 0 deletions for the 10 new ids; 10 new `assets/audio/*.m4a`, 0 modified existing
+clips. ffprobe on all 10 new clips: aac / LC / 22050 Hz / mono.
