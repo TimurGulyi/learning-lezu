@@ -73,5 +73,6 @@ export const food: Category = {
     { id: 'food-64', en: 'pasta / macaroni', ru: 'макароны', hy: 'մակարոն', translit: 'makaron' },
     { id: 'food-65', en: 'almond', ru: 'миндаль', hy: 'նուշ', translit: 'nush' },
     { id: 'food-66', en: 'olive', ru: 'оливка', hy: 'ձիթապտուղ', translit: 'dzitaptugh' },
+    { id: 'food-67', en: 'breakfast', ru: 'завтрак', hy: 'նախաճաշ', translit: 'nakhachash' },
   ],
 };

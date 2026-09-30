@@ -73,5 +73,6 @@ export const travel: Category = {
     { id: 'travel-64', en: 'sign (signboard)', ru: 'вывеска', hy: 'ցուցանակ', translit: 'tsutsanak' },
     { id: 'travel-65', en: 'tunnel', ru: 'туннель', hy: 'թունել', translit: 'tunel' },
     { id: 'travel-66', en: 'entrance', ru: 'вход', hy: 'մուտք', translit: 'mutk' },
+    { id: 'travel-67', en: 'boat', ru: 'лодка', hy: 'նավակ', translit: 'navak' },
   ],
 };
