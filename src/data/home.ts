@@ -73,5 +73,7 @@ export const home: Category = {
     { id: 'home-64', en: 'electrical outlet', ru: 'розетка', hy: 'վարդակ', translit: 'vardak' },
     { id: 'home-65', en: 'oven', ru: 'духовка', hy: 'ջեռոց', translit: 'jerots' },
     { id: 'home-66', en: 'scissors', ru: 'ножницы', hy: 'մկրատ', translit: 'mkrat' },
+    { id: 'home-67', en: 'lock', ru: 'замок', hy: 'կողպեք', translit: 'koghpek' },
+    { id: 'home-68', en: 'comb', ru: 'расчёска', hy: 'սանր', translit: 'sanr' },
   ],
 };

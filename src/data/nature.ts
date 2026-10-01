@@ -73,5 +73,7 @@ export const nature: Category = {
     { id: 'nature-64', en: 'humidity', ru: 'влажность', hy: 'խոնավություն', translit: 'khonavutyun' },
     { id: 'nature-65', en: 'dust', ru: 'пыль', hy: 'փոշի', translit: 'poshi' },
     { id: 'nature-66', en: 'smoke', ru: 'дым', hy: 'ծուխ', translit: 'tsukh' },
+    { id: 'nature-67', en: 'swamp', ru: 'болото', hy: 'ճահիճ', translit: 'chahich' },
+    { id: 'nature-68', en: 'gorge / ravine', ru: 'ущелье', hy: 'ձոր', translit: 'dzor' },
   ],
 };

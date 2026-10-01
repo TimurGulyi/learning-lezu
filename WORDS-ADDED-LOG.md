@@ -1567,3 +1567,26 @@ time, travel and animals at 66 (1 each). nature, home and essentials were skippe
 printed `Map covers 863 words; synthesized 10 new clips`. `src/audioMap.ts` diff is exactly 10
 insertions / 0 deletions for the 10 new ids; 10 new `assets/audio/*.m4a`, 0 modified existing
 clips. ffprobe on all 10 new clips: aac / LC / 22050 Hz / mono.
+
+---
+
+## 2026-10-01 — 10 words (colors, essentials, home, nature, animals, body)
+
+Bank before: **863** words. Bank after: **873**.
+
+| Category | id | hy | translit | en | ru |
+|---|---|---|---|---|---|
+| colors | colors-62 | գրիչ | grich | pen | ручка |
+| colors | colors-63 | թանաք | tanak | ink | чернила |
+| essentials | essentials-67 | դանդաղ | dandagh | slow | медленный |
+| essentials | essentials-68 | ուրիշ | urish | other / another | другой |
+| home | home-67 | կողպեք | koghpek | lock | замок |
+| home | home-68 | սանր | sanr | comb | расчёска |
+| nature | nature-67 | ճահիճ | chahich | swamp | болото |
+| nature | nature-68 | ձոր | dzor | gorge / ravine | ущелье |
+| animals | animals-68 | կենգուրու | kenguru | kangaroo | кенгуру |
+| body | body-68 | թուք | tuk | saliva | слюна |
+
+### Notes on the choices
+- All ten are common standard Eastern Armenian words in reformed orthography, each grepped across src/data and this log beforehand with no prior hits (by hy and by English meaning). Chosen for the thinnest categories: colors x2, essentials x2, home x2, nature x2, animals x1, body x1.
+- colors gets drawing/writing supplies (pen, ink) alongside pencil/marker/chalk; ձոր is the everyday word for a gorge/ravine (cf. Vayots Dzor); ուրիշ covers both "other" and "another".

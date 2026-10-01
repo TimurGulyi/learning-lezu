@@ -68,5 +68,7 @@ export const colors: Category = {
     { id: 'colors-59', en: 'marker (felt-tip pen)', ru: 'фломастер', hy: 'ֆլոմաստեր', translit: 'flomaster' },
     { id: 'colors-60', en: 'artist', ru: 'художник', hy: 'նկարիչ', translit: 'nkarich' },
     { id: 'colors-61', en: 'chalk', ru: 'мел', hy: 'կավիճ', translit: 'kavich' },
+    { id: 'colors-62', en: 'pen', ru: 'ручка', hy: 'գրիչ', translit: 'grich' },
+    { id: 'colors-63', en: 'ink', ru: 'чернила', hy: 'թանաք', translit: 'tanak' },
   ],
 };
