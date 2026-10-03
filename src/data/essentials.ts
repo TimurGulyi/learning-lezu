@@ -75,5 +75,7 @@ export const essentials: Category = {
     { id: 'essentials-66', en: 'because', ru: 'потому что', hy: 'որովհետև', translit: 'vorovhetev' },
     { id: 'essentials-67', en: 'slow', ru: 'медленный', hy: 'դանդաղ', translit: 'dandagh' },
     { id: 'essentials-68', en: 'other / another', ru: 'другой', hy: 'ուրիշ', translit: 'urish' },
+    { id: 'essentials-69', en: 'correct / right', ru: 'правильный; верный', hy: 'ճիշտ', translit: 'chisht' },
+    { id: 'essentials-70', en: 'clean', ru: 'чистый', hy: 'մաքուր', translit: 'makur' },
   ],
 };

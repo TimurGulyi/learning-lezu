@@ -75,5 +75,6 @@ export const verbs: Category = {
     { id: 'verbs-66', en: 'to fall', ru: 'падать', hy: 'ընկնել', translit: 'ənknel' },
     { id: 'verbs-67', en: 'to smile', ru: 'улыбаться', hy: 'ժպտալ', translit: 'zhptal' },
     { id: 'verbs-68', en: 'to feel', ru: 'чувствовать', hy: 'զգալ', translit: 'zgal' },
+    { id: 'verbs-69', en: 'to steal', ru: 'красть', hy: 'գողանալ', translit: 'goghanal' },
   ],
 };

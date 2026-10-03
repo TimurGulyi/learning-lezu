@@ -1590,3 +1590,20 @@ Bank before: **863** words. Bank after: **873**.
 ### Notes on the choices
 - All ten are common standard Eastern Armenian words in reformed orthography, each grepped across src/data and this log beforehand with no prior hits (by hy and by English meaning). Chosen for the thinnest categories: colors x2, essentials x2, home x2, nature x2, animals x1, body x1.
 - colors gets drawing/writing supplies (pen, ink) alongside pencil/marker/chalk; ձոր is the everyday word for a gorge/ravine (cf. Vayots Dzor); ուրիշ covers both "other" and "another".
+
+---
+
+## 2026-10-03 — 10 words (essentials, numbers, colors, food, verbs, travel, animals)
+
+| Category | id | hy | en |
+|---|---|---|---|
+| essentials | essentials-69 | ճիշտ | correct / right |
+| essentials | essentials-70 | մաքուր | clean |
+| numbers | numbers-68 | մեկուկես | one and a half |
+| numbers | numbers-69 | ընդամենը | in total / altogether |
+| colors | colors-64 | թուղթ | paper |
+| food | food-68 | ձվածեղ | omelette |
+| food | food-69 | կաթնաշոռ | cottage cheese |
+| verbs | verbs-69 | գողանալ | to steal |
+| travel | travel-68 | արժույթ | currency |
+| animals | animals-69 | թաթ | paw |
