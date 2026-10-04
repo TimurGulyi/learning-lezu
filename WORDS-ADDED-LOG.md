@@ -1607,3 +1607,27 @@ Bank before: **863** words. Bank after: **873**.
 | verbs | verbs-69 | գողանալ | to steal |
 | travel | travel-68 | արժույթ | currency |
 | animals | animals-69 | թաթ | paw |
+
+---
+
+## 2026-10-04 — 10 words (colors, clothes, time, family, travel, nature, home)
+
+Bank before: **883** words. Bank after: **893**.
+
+| Category | id | hy | translit | en | ru |
+|---|---|---|---|---|---|
+| colors | colors-65 | քանոն | kanon | ruler | линейка |
+| clothes | clothes-68 | թել | tel | thread | нитка |
+| clothes | clothes-69 | ժապավեն | zhapaven | ribbon | лента |
+| time | time-68 | վաղուց | vaghuts | long ago | давно |
+| time | time-69 | հանկարծ | hankarts | suddenly | вдруг |
+| family | family-68 | նվեր | nver | gift | подарок |
+| travel | travel-69 | ամրոց | amrots | fortress / castle | крепость |
+| nature | nature-69 | կայծ | kayts | spark | искра |
+| home | home-69 | շիշ | shish | bottle | бутылка |
+| home | home-70 | մուրճ | murch | hammer | молоток |
+
+### Notes on the choices
+- All ten are common standard Eastern Armenian words in reformed orthography, each grepped across src/data and this log beforehand (by hy and by English meaning) with no prior hits. Spread over the thinnest categories (counts before: colors 64, clothes 67, time 67, family 67, travel 68, nature 68, home 68); at most two per category.
+- Several first-pass candidates were dropped because they were already in the bank (e.g. ծունկ, հոնք, վերմակ, լողափ, ծով, քարտեզ), so each pick was re-checked against the whole bank.
+- քանոն joins the school/drawing supplies already in colors (pencil, pen, eraser, chalk); վաղուց is "long ago / for a long time"; ամրոց covers both "fortress" and "castle".

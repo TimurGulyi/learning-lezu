@@ -71,5 +71,6 @@ export const colors: Category = {
     { id: 'colors-62', en: 'pen', ru: 'ручка', hy: 'գրիչ', translit: 'grich' },
     { id: 'colors-63', en: 'ink', ru: 'чернила', hy: 'թանաք', translit: 'tanak' },
     { id: 'colors-64', en: 'paper', ru: 'бумага', hy: 'թուղթ', translit: 'tught' },
+    { id: 'colors-65', en: 'ruler', ru: 'линейка', hy: 'քանոն', translit: 'kanon' },
   ],
 };

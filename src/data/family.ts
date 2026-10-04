@@ -74,5 +74,6 @@ export const family: Category = {
     { id: 'family-65', en: "niece (brother's daughter)", ru: 'племянница (дочь брата)', hy: 'եղբոր աղջիկ', translit: 'yeghbor aghjik' },
     { id: 'family-66', en: 'Mr. / sir', ru: 'господин', hy: 'պարոն', translit: 'paron' },
     { id: 'family-67', en: 'Mrs. / madam', ru: 'госпожа', hy: 'տիկին', translit: 'tikin' },
+    { id: 'family-68', en: 'gift', ru: 'подарок', hy: 'նվեր', translit: 'nver' },
   ],
 };
