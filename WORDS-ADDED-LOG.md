@@ -1631,3 +1631,28 @@ Bank before: **883** words. Bank after: **893**.
 - All ten are common standard Eastern Armenian words in reformed orthography, each grepped across src/data and this log beforehand (by hy and by English meaning) with no prior hits. Spread over the thinnest categories (counts before: colors 64, clothes 67, time 67, family 67, travel 68, nature 68, home 68); at most two per category.
 - Several first-pass candidates were dropped because they were already in the bank (e.g. ծունկ, հոնք, վերմակ, լողափ, ծով, քարտեզ), so each pick was re-checked against the whole bank.
 - քանոն joins the school/drawing supplies already in colors (pencil, pen, eraser, chalk); վաղուց is "long ago / for a long time"; ամրոց covers both "fortress" and "castle".
+
+---
+
+## 2026-10-05 — 10 words (colors, body, family, animals, nature)
+
+Bank before: **893** words. Bank after: **903**.
+
+| Category | id | hy | translit | en | ru |
+|---|---|---|---|---|---|
+| colors | colors-66 | տետր | tetr | notebook | тетрадь |
+| colors | colors-67 | սոսինձ | sosindz | glue | клей |
+| body | body-69 | վերք | verk | wound | рана |
+| body | body-70 | սպի | spi | scar | шрам |
+| family | family-69 | նորածին | noratsin | newborn | новорождённый |
+| family | family-70 | երիտասարդ | yeritasard | young person / youth | молодой человек |
+| animals | animals-70 | փետուր | petur | feather | перо |
+| animals | animals-71 | կտուց | ktuts | beak | клюв |
+| nature | nature-70 | մամուռ | mamur | moss | мох |
+| nature | nature-71 | թուփ | tup | bush | куст |
+
+### Notes on the choices
+- Each hy string and its English meaning/synonyms was grepped across src/data and this log beforehand with no prior hits (except the unrelated substring in սպիտակ for սպի). Max two per category.
+- Dropped as already present or previously rejected: քեռի/մորաքույր/հորաքույր/հորեղբայր (family-16..19), nephew/niece terms, thumb (standing rejection), toe/foot (reuse մատ/ոտք).
+- տետր/սոսինձ extend the school/art supplies already in colors; family is thin on life-stage words (newborn, youth); nature and animals get a plant and a body-part word each.
+- Not verified: no tsc run, no audio built, nothing committed.

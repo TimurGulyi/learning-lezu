@@ -75,5 +75,7 @@ export const family: Category = {
     { id: 'family-66', en: 'Mr. / sir', ru: 'господин', hy: 'պարոն', translit: 'paron' },
     { id: 'family-67', en: 'Mrs. / madam', ru: 'госпожа', hy: 'տիկին', translit: 'tikin' },
     { id: 'family-68', en: 'gift', ru: 'подарок', hy: 'նվեր', translit: 'nver' },
+    { id: 'family-69', en: 'newborn', ru: 'новорождённый', hy: 'նորածին', translit: 'noratsin' },
+    { id: 'family-70', en: 'young person / youth', ru: 'молодой человек', hy: 'երիտասարդ', translit: 'yeritasard' },
   ],
 };

@@ -75,5 +75,7 @@ export const body: Category = {
     { id: 'body-66', en: 'nerve', ru: 'нерв', hy: 'նյարդ', translit: 'nyard' },
     { id: 'body-67', en: 'pain', ru: 'боль', hy: 'ցավ', translit: 'tsav' },
     { id: 'body-68', en: 'saliva', ru: 'слюна', hy: 'թուք', translit: 'tuk' },
+    { id: 'body-69', en: 'wound', ru: 'рана', hy: 'վերք', translit: 'verk' },
+    { id: 'body-70', en: 'scar', ru: 'шрам', hy: 'սպի', translit: 'spi' },
   ],
 };
