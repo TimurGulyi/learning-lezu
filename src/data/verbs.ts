@@ -76,5 +76,7 @@ export const verbs: Category = {
     { id: 'verbs-67', en: 'to smile', ru: 'улыбаться', hy: 'ժպտալ', translit: 'zhptal' },
     { id: 'verbs-68', en: 'to feel', ru: 'чувствовать', hy: 'զգալ', translit: 'zgal' },
     { id: 'verbs-69', en: 'to steal', ru: 'красть', hy: 'գողանալ', translit: 'goghanal' },
+    { id: 'verbs-70', en: 'to stay / remain', ru: 'оставаться', hy: 'մնալ', translit: 'mnal' },
+    { id: 'verbs-71', en: 'to put on (clothes)', ru: 'надевать', hy: 'հագնել', translit: 'hagnel' },
   ],
 };

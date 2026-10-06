@@ -76,5 +76,7 @@ export const numbers: Category = {
     { id: 'numbers-67', en: 'whole', ru: 'весь; целый', hy: 'ամբողջ', translit: 'amboghj' },
     { id: 'numbers-68', en: 'one and a half', ru: 'полтора', hy: 'մեկուկես', translit: 'mekukes' },
     { id: 'numbers-69', en: 'in total / altogether', ru: 'всего', hy: 'ընդամենը', translit: 'əndamenə' },
+    { id: 'numbers-70', en: 'fraction', ru: 'дробь', hy: 'կոտորակ', translit: 'kotorak' },
+    { id: 'numbers-71', en: 'each / every one', ru: 'каждый', hy: 'յուրաքանչյուր', translit: 'yurakanchyur' },
   ],
 };

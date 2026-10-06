@@ -1656,3 +1656,26 @@ Bank before: **893** words. Bank after: **903**.
 - Dropped as already present or previously rejected: քեռի/մորաքույր/հորաքույր/հորեղբայր (family-16..19), nephew/niece terms, thumb (standing rejection), toe/foot (reuse մատ/ոտք).
 - տետր/սոսինձ extend the school/art supplies already in colors; family is thin on life-stage words (newborn, youth); nature and animals get a plant and a body-part word each.
 - Not verified: no tsc run, no audio built, nothing committed.
+
+## 2026-10-06 — 10 words (colors, numbers, clothes, food, time, travel, verbs)
+
+Bank before: **903** words. Bank after: **913**.
+
+| Category | id | hy | translit | en | ru |
+|---|---|---|---|---|---|
+| colors | colors-68 | գիրք | girk | book | книга |
+| numbers | numbers-70 | կոտորակ | kotorak | fraction | дробь |
+| numbers | numbers-71 | յուրաքանչյուր | yurakanchyur | each / every one | каждый |
+| clothes | clothes-70 | դերձակ | derdzak | tailor | портной |
+| food | food-70 | ընթրիք | əntrik | dinner | ужин |
+| food | food-71 | դդում | ddum | pumpkin | тыква |
+| time | time-70 | սովորաբար | sovorabar | usually | обычно |
+| travel | travel-70 | հասցե | hastse | address | адрес |
+| verbs | verbs-70 | մնալ | mnal | to stay / remain | оставаться |
+| verbs | verbs-71 | հագնել | hagnel | to put on (clothes) | надевать |
+
+### Notes on the choices
+- Thinnest categories before the run: colors 67, then numbers/clothes/food/time/travel/verbs at 69 each; max two per category. Each hy and its English synonyms were grepped across src/data and this log beforehand with no prior hits; the only log hit was ընթրիք "dinner", which the 2026-09-30 run had deliberately skipped (not rejected as wrong) to keep food at one entry.
+- գիրք extends the school/stationery group already in colors (notebook, pen, paper); ընթրիք completes the meal set with նախաճաշ; հագնել pairs with the clothes category (imperfective надевать per convention; also covers "to wear").
+- Translit derived mechanically by script from hy and diffed against the hand version; the full bank re-derives with only the two documented exceptions (խնդրում եմ, ով).
+- Not verified here: nothing beyond tsc and the scripted checks listed in the run report.
