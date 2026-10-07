@@ -77,5 +77,7 @@ export const time: Category = {
     { id: 'time-68', en: 'long ago', ru: 'давно', hy: 'վաղուց', translit: 'vaghuts' },
     { id: 'time-69', en: 'suddenly', ru: 'вдруг', hy: 'հանկարծ', translit: 'hankarts' },
     { id: 'time-70', en: 'usually', ru: 'обычно', hy: 'սովորաբար', translit: 'sovorabar' },
+    { id: 'time-71', en: 'beginning / start', ru: 'начало', hy: 'սկիզբ', translit: 'skizb' },
+    { id: 'time-72', en: 'end', ru: 'конец', hy: 'վերջ', translit: 'verj' },
   ],
 };

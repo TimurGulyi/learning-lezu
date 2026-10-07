@@ -1679,3 +1679,27 @@ Bank before: **903** words. Bank after: **913**.
 - գիրք extends the school/stationery group already in colors (notebook, pen, paper); ընթրիք completes the meal set with նախաճաշ; հագնել pairs with the clothes category (imperfective надевать per convention; also covers "to wear").
 - Translit derived mechanically by script from hy and diffed against the hand version; the full bank re-derives with only the two documented exceptions (խնդրում եմ, ով).
 - Not verified here: nothing beyond tsc and the scripted checks listed in the run report.
+
+## 2026-10-07 — 10 words (colors, body, essentials, home, time, travel)
+
+Bank before: **913** words. Bank after: **923**.
+
+| Category | id | hy | translit | en | ru |
+|---|---|---|---|---|---|
+| colors | colors-69 | դպրոց | dprots | school | школа |
+| colors | colors-70 | դաս | das | lesson | урок |
+| body | body-71 | առողջություն | aroghjutyun | health | здоровье |
+| essentials | essentials-71 | նույն | nuyn | same | одинаковый / тот же |
+| essentials | essentials-72 | միասին | miasin | together | вместе |
+| home | home-71 | մեխ | mekh | nail (hardware) | гвоздь |
+| home | home-72 | ապակի | apaki | glass (material) | стекло |
+| time | time-71 | սկիզբ | skizb | beginning / start | начало |
+| time | time-72 | վերջ | verj | end | конец |
+| travel | travel-71 | ելք | yelk | exit | выход |
+
+### Notes on the choices
+- Counts before: colors 68, then body/clothes/essentials/family/home/time/travel at 70; max two per category. clothes and family were skipped because no candidate was both certain and not already covered (mask, cap, backpack, raincoat and the kinship terms are rejected or present).
+- Each hy and its English/Russian meaning was grepped across src/data and this log beforehand; the only hits were substrings of unrelated words (դաս in դաստակ, վերջ in վերջին/վերջերս, ելք in արևելք, զույգ = numbers-39 pair, unrelated) — none are the same word. Standing rejections (toe, thumb, burgundy, raincoat, backpack) not attempted.
+- դպրոց/դաս extend the school/stationery group already in colors. "nail (hardware)" and "glass (material)" are glossed to disambiguate from body-18 nail and the drinking-glass/cup senses. վերջ complements the existing verbs-41 "to begin" and numbers-47 վերջին "last".
+- Translit derived by script from hy; independent re-derivation over the whole bank matches except the two known exceptions (ով, and pre-existing family-64 քրոջ որդի, whose mid-phrase ո is "vo" in the stored value).
+- tsc --noEmit clean; hy Unicode check clean; only the three known homograph duplicates (ձուկ, հավ, շաբաթ) remain.
