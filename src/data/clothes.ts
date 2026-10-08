@@ -77,5 +77,6 @@ export const clothes: Category = {
     { id: 'clothes-68', en: 'thread', ru: 'нитка', hy: 'թել', translit: 'tel' },
     { id: 'clothes-69', en: 'ribbon', ru: 'лента', hy: 'ժապավեն', translit: 'zhapaven' },
     { id: 'clothes-70', en: 'tailor', ru: 'портной', hy: 'դերձակ', translit: 'derdzak' },
+    { id: 'clothes-71', en: 'outerwear', ru: 'верхняя одежда', hy: 'վերնազգեստ', translit: 'vernazgest' },
   ],
 };

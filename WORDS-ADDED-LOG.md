@@ -1703,3 +1703,26 @@ Bank before: **913** words. Bank after: **923**.
 - դպրոց/դաս extend the school/stationery group already in colors. "nail (hardware)" and "glass (material)" are glossed to disambiguate from body-18 nail and the drinking-glass/cup senses. վերջ complements the existing verbs-41 "to begin" and numbers-47 վերջին "last".
 - Translit derived by script from hy; independent re-derivation over the whole bank matches except the two known exceptions (ով, and pre-existing family-64 քրոջ որդի, whose mid-phrase ո is "vo" in the stored value).
 - tsc --noEmit clean; hy Unicode check clean; only the three known homograph duplicates (ձուկ, հավ, շաբաթ) remain.
+
+## 2026-10-08 — 10 words (animals, nature, verbs, clothes, food, essentials)
+
+Bank before: **923** words. Bank after: **933**.
+
+| Category | id | hy | translit | en | ru |
+|---|---|---|---|---|---|
+| animals | animals-72 | կատվիկ | katvik | kitten | котёнок |
+| animals | animals-73 | կարիճ | karich | scorpion | скорпион |
+| nature | nature-72 | վարդ | vard | rose | роза |
+| nature | nature-73 | կաղնի | kaghni | oak | дуб |
+| verbs | verbs-72 | պառկել | parkel | to lie down | лежать / ложиться |
+| verbs | verbs-73 | վերադառնալ | veradarnal | to return | возвращаться |
+| clothes | clothes-71 | վերնազգեստ | vernazgest | outerwear | верхняя одежда |
+| food | food-72 | ճաշ | chash | lunch / meal | обед |
+| food | food-73 | կոնֆետ | konfet | candy | конфета |
+| essentials | essentials-73 | ծանր | tsanr | heavy | тяжёлый |
+
+### Notes on the choices
+- Counts before: clothes/colors/family 71, then the rest at 72-73; categories used on 2026-10-07 avoided (animals and nature not used since 10-05; verbs, clothes and food last used 10-06). Max two per category.
+- Each hy and English gloss was grepped across src/data and this log beforehand. Dropped as already present: all four aunt/uncle terms and the in-law terms (family is saturated), ծով (travel-27), ժամացույց, պայուսակ, ճակատ, սրբիչ. վարդ appears only as a substring of վարդագույն/վարդակ (different words).
+- ճաշ is glossed "lunch / meal" (completes the meal set with նախաճաշ and ընթրիք); ծանր is glossed "heavy" (also "difficult" in some uses).
+- Translit derived by script from hy; whole-bank re-derivation matches except the two documented exceptions (խնդրում եմ, ով).

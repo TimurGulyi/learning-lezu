@@ -78,5 +78,7 @@ export const food: Category = {
     { id: 'food-69', en: 'cottage cheese', ru: 'творог', hy: 'կաթնաշոռ', translit: 'katnashor' },
     { id: 'food-70', en: 'dinner', ru: 'ужин', hy: 'ընթրիք', translit: 'əntrik' },
     { id: 'food-71', en: 'pumpkin', ru: 'тыква', hy: 'դդում', translit: 'ddum' },
+    { id: 'food-72', en: 'lunch / meal', ru: 'обед', hy: 'ճաշ', translit: 'chash' },
+    { id: 'food-73', en: 'candy', ru: 'конфета', hy: 'կոնֆետ', translit: 'konfet' },
   ],
 };

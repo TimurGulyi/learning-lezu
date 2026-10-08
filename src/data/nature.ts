@@ -78,5 +78,7 @@ export const nature: Category = {
     { id: 'nature-69', en: 'spark', ru: 'искра', hy: 'կայծ', translit: 'kayts' },
     { id: 'nature-70', en: 'moss', ru: 'мох', hy: 'մամուռ', translit: 'mamur' },
     { id: 'nature-71', en: 'bush', ru: 'куст', hy: 'թուփ', translit: 'tup' },
+    { id: 'nature-72', en: 'rose', ru: 'роза', hy: 'վարդ', translit: 'vard' },
+    { id: 'nature-73', en: 'oak', ru: 'дуб', hy: 'կաղնի', translit: 'kaghni' },
   ],
 };
