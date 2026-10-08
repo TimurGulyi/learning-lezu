@@ -130,7 +130,7 @@ export const en = {
     'Studying daily keeps your streak alive. Turn on a daily reminder in Settings so Learning Lezu nudges you at the right time.',
   'tutorial.step6Title': 'Hear it, say it',
   'tutorial.step6Body':
-    'Tap the speaker button on any card for native Armenian pronunciation. You are all set — let’s learn some words!',
+    'Tap the speaker button on any card to hear Armenian pronunciation. You are all set — let’s learn some words!',
   'tutorial.mockGloss': 'Hello',
 
   // Settings
