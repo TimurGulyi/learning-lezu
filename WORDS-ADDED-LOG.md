@@ -1726,3 +1726,23 @@ Bank before: **923** words. Bank after: **933**.
 - Each hy and English gloss was grepped across src/data and this log beforehand. Dropped as already present: all four aunt/uncle terms and the in-law terms (family is saturated), ծով (travel-27), ժամացույց, պայուսակ, ճակատ, սրբիչ. վարդ appears only as a substring of վարդագույն/վարդակ (different words).
 - ճաշ is glossed "lunch / meal" (completes the meal set with նախաճաշ and ընթրիք); ծանր is glossed "heavy" (also "difficult" in some uses).
 - Translit derived by script from hy; whole-bank re-derivation matches except the two documented exceptions (խնդրում եմ, ով).
+
+## 2026-10-09 — 10 words (colors, numbers, travel, time, essentials, body, home)
+
+Bank before: **933** words. Bank after: **943**.
+
+| Category | id | hy | translit | en | ru |
+|---|---|---|---|---|---|
+| colors | colors-71 | գծավոր | gtsavor | striped | полосатый |
+| numbers | numbers-72 | գումարել | gumarel | to add (math) | складывать |
+| numbers | numbers-73 | բազմապատկել | bazmapatkel | to multiply | умножать |
+| travel | travel-72 | մայթ | mayt | sidewalk | тротуар |
+| travel | travel-73 | մայրուղի | mayrughi | highway | шоссе |
+| time | time-73 | հունվար | hunvar | January | январь |
+| time | time-74 | փետրվար | petrvar | February | февраль |
+| essentials | essentials-74 | լայն | layn | wide | широкий |
+| body | body-72 | քթանցք | ktantsk | nostril | ноздря |
+| home | home-73 | սփռոց | sprots | tablecloth | скатерть |
+
+### Notes on the choices
+- family was skipped (saturated: uncle/aunt/in-law terms and thumb/toe already present).

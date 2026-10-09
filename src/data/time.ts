@@ -79,5 +79,7 @@ export const time: Category = {
     { id: 'time-70', en: 'usually', ru: 'обычно', hy: 'սովորաբար', translit: 'sovorabar' },
     { id: 'time-71', en: 'beginning / start', ru: 'начало', hy: 'սկիզբ', translit: 'skizb' },
     { id: 'time-72', en: 'end', ru: 'конец', hy: 'վերջ', translit: 'verj' },
+    { id: 'time-73', en: 'January', ru: 'январь', hy: 'հունվար', translit: 'hunvar' },
+    { id: 'time-74', en: 'February', ru: 'февраль', hy: 'փետրվար', translit: 'petrvar' },
   ],
 };

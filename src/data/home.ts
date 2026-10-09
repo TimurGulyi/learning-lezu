@@ -79,5 +79,6 @@ export const home: Category = {
     { id: 'home-70', en: 'hammer', ru: 'молоток', hy: 'մուրճ', translit: 'murch' },
     { id: 'home-71', en: 'nail (hardware)', ru: 'гвоздь', hy: 'մեխ', translit: 'mekh' },
     { id: 'home-72', en: 'glass (material)', ru: 'стекло', hy: 'ապակի', translit: 'apaki' },
+    { id: 'home-73', en: 'tablecloth', ru: 'скатерть', hy: 'սփռոց', translit: 'sprots' },
   ],
 };
