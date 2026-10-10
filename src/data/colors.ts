@@ -78,5 +78,7 @@ export const colors: Category = {
     { id: 'colors-69', en: 'school', ru: 'школа', hy: 'դպրոց', translit: 'dprots' },
     { id: 'colors-70', en: 'lesson', ru: 'урок', hy: 'դաս', translit: 'das' },
     { id: 'colors-71', en: 'striped', ru: 'полосатый', hy: 'գծավոր', translit: 'gtsavor' },
+    { id: 'colors-72', en: 'light yellow', ru: 'светло-жёлтый', hy: 'բաց դեղին', translit: 'bats deghin' },
+    { id: 'colors-73', en: 'black and white', ru: 'чёрно-белый', hy: 'սև ու սպիտակ', translit: 'sev u spitak' },
   ],
 };

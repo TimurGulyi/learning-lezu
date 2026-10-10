@@ -80,5 +80,6 @@ export const animals: Category = {
     { id: 'animals-71', en: 'beak', ru: 'клюв', hy: 'կտուց', translit: 'ktuts' },
     { id: 'animals-72', en: 'kitten', ru: 'котёнок', hy: 'կատվիկ', translit: 'katvik' },
     { id: 'animals-73', en: 'scorpion', ru: 'скорпион', hy: 'կարիճ', translit: 'karich' },
+    { id: 'animals-74', en: 'stork', ru: 'аист', hy: 'արագիլ', translit: 'aragil' },
   ],
 };

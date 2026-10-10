@@ -1746,3 +1746,24 @@ Bank before: **933** words. Bank after: **943**.
 
 ### Notes on the choices
 - family was skipped (saturated: uncle/aunt/in-law terms and thumb/toe already present).
+
+---
+
+## 2026-10-10 — 10 words (family, colors, clothes, body, animals, home)
+
+Categories chosen: the thinnest by count (family 71, colors/clothes 72, body 73, then animals, home).
+
+| Category | id | hy | translit | en | ru |
+|---|---|---|---|---|---|
+| family | family-71 | խորթ որդի | khort vordi | stepson | пасынок |
+| family | family-72 | խորթ դուստր | khort dustr | stepdaughter | падчерица |
+| colors | colors-72 | բաց դեղին | bats deghin | light yellow | светло-жёлтый |
+| colors | colors-73 | սև ու սպիտակ | sev u spitak | black and white | чёрно-белый |
+| clothes | clothes-72 | կարել | karel | to sew | шить |
+| clothes | clothes-73 | հարսանեկան զգեստ | harsanekan zgest | wedding dress | свадебное платье |
+| body | body-73 | հոդ | hod | joint | сустав |
+| body | body-74 | աղիք | aghik | intestine | кишечник |
+| animals | animals-74 | արագիլ | aragil | stork | аист |
+| home | home-74 | հյուրասենյակ | hyurasenyak | living room | гостиная |
+
+**Bank total after this run: 953 words.** tsc clean; all translits re-derived by orchestrator (only the 2 documented exceptions differ); ids sequential; no new duplicate `hy`.
