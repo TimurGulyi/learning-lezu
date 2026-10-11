@@ -81,5 +81,6 @@ export const home: Category = {
     { id: 'home-72', en: 'glass (material)', ru: 'стекло', hy: 'ապակի', translit: 'apaki' },
     { id: 'home-73', en: 'tablecloth', ru: 'скатерть', hy: 'սփռոց', translit: 'sprots' },
     { id: 'home-74', en: 'living room', ru: 'гостиная', hy: 'հյուրասենյակ', translit: 'hyurasenyak' },
+    { id: 'home-75', en: 'chimney', ru: 'дымоход', hy: 'ծխնելույզ', translit: 'tskhneluyz' },
   ],
 };

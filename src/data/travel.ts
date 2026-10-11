@@ -80,5 +80,7 @@ export const travel: Category = {
     { id: 'travel-71', en: 'exit', ru: 'выход', hy: 'ելք', translit: 'yelk' },
     { id: 'travel-72', en: 'sidewalk', ru: 'тротуар', hy: 'մայթ', translit: 'mayt' },
     { id: 'travel-73', en: 'highway', ru: 'шоссе', hy: 'մայրուղի', translit: 'mayrughi' },
+    { id: 'travel-74', en: 'left (direction)', ru: 'левый / налево', hy: 'ձախ', translit: 'dzakh' },
+    { id: 'travel-75', en: 'right (direction)', ru: 'правый / направо', hy: 'աջ', translit: 'aj' },
   ],
 };

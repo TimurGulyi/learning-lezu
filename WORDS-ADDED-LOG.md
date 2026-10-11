@@ -1767,3 +1767,20 @@ Categories chosen: the thinnest by count (family 71, colors/clothes 72, body 73,
 | home | home-74 | հյուրասենյակ | hyurasenyak | living room | гостиная |
 
 **Bank total after this run: 953 words.** tsc clean; all translits re-derived by orchestrator (only the 2 documented exceptions differ); ids sequential; no new duplicate `hy`.
+
+## 2026-10-11
+
+| Category | id | hy | translit | en | ru |
+|---|---|---|---|---|---|
+| essentials | essentials-75 | ուժեղ | uzhegh | strong | сильный |
+| essentials | essentials-76 | թույլ | tuyl | weak | слабый |
+| food | food-74 | խմոր | khmor | dough | тесто |
+| home | home-75 | ծխնելույզ | tskhneluyz | chimney | дымоход |
+| time | time-75 | մարտ | mart | March | март |
+| time | time-76 | ապրիլ | april | April | апрель |
+| travel | travel-74 | ձախ | dzakh | left (direction) | левый / налево |
+| travel | travel-75 | աջ | aj | right (direction) | правый / направо |
+| verbs | verbs-74 | հրել | hrel | to push | толкать |
+| verbs | verbs-75 | քաշել | kashel | to pull | тянуть |
+
+- Family: nothing added — every standard family term tried was already in the bank. `time-75/76` continue the months series (January/February already present). `travel-75` glossed "right (direction)" to avoid clashing with essentials-69 "correct / right".

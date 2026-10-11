@@ -80,5 +80,7 @@ export const verbs: Category = {
     { id: 'verbs-71', en: 'to put on (clothes)', ru: 'надевать', hy: 'հագնել', translit: 'hagnel' },
     { id: 'verbs-72', en: 'to lie down', ru: 'лежать / ложиться', hy: 'պառկել', translit: 'parkel' },
     { id: 'verbs-73', en: 'to return', ru: 'возвращаться', hy: 'վերադառնալ', translit: 'veradarnal' },
+    { id: 'verbs-74', en: 'to push', ru: 'толкать', hy: 'հրել', translit: 'hrel' },
+    { id: 'verbs-75', en: 'to pull', ru: 'тянуть', hy: 'քաշել', translit: 'kashel' },
   ],
 };

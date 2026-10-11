@@ -81,5 +81,7 @@ export const essentials: Category = {
     { id: 'essentials-72', en: 'together', ru: 'вместе', hy: 'միասին', translit: 'miasin' },
     { id: 'essentials-73', en: 'heavy', ru: 'тяжёлый', hy: 'ծանր', translit: 'tsanr' },
     { id: 'essentials-74', en: 'wide', ru: 'широкий', hy: 'լայն', translit: 'layn' },
+    { id: 'essentials-75', en: 'strong', ru: 'сильный', hy: 'ուժեղ', translit: 'uzhegh' },
+    { id: 'essentials-76', en: 'weak', ru: 'слабый', hy: 'թույլ', translit: 'tuyl' },
   ],
 };
