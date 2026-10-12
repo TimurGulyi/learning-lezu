@@ -80,5 +80,7 @@ export const numbers: Category = {
     { id: 'numbers-71', en: 'each / every one', ru: 'каждый', hy: 'յուրաքանչյուր', translit: 'yurakanchyur' },
     { id: 'numbers-72', en: 'to add (math)', ru: 'складывать', hy: 'գումարել', translit: 'gumarel' },
     { id: 'numbers-73', en: 'to multiply', ru: 'умножать', hy: 'բազմապատկել', translit: 'bazmapatkel' },
+    { id: 'numbers-74', en: 'fourteenth', ru: 'четырнадцатый', hy: 'տասնչորսերորդ', translit: 'tasnchorserord' },
+    { id: 'numbers-75', en: 'twentieth', ru: 'двадцатый', hy: 'քսաներորդ', translit: 'ksanerord' },
   ],
 };

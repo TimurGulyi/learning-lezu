@@ -1784,3 +1784,22 @@ Categories chosen: the thinnest by count (family 71, colors/clothes 72, body 73,
 | verbs | verbs-75 | քաշել | kashel | to pull | тянуть |
 
 - Family: nothing added — every standard family term tried was already in the bank. `time-75/76` continue the months series (January/February already present). `travel-75` glossed "right (direction)" to avoid clashing with essentials-69 "correct / right".
+
+## 2026-10-12
+
+| Category | id | hy | translit | en | ru |
+|---|---|---|---|---|---|
+| nature | nature-74 | սոճի | sochi | pine | сосна |
+| nature | nature-75 | արևածաղիկ | arevatsaghik | sunflower | подсолнух |
+| numbers | numbers-74 | տասնչորսերորդ | tasnchorserord | fourteenth | четырнадцатый |
+| numbers | numbers-75 | քսաներորդ | ksanerord | twentieth | двадцатый |
+| clothes | clothes-74 | մուշտակ | mushtak | fur coat | шуба |
+| clothes | clothes-75 | հանել | hanel | to take off (clothes) | снимать (одежду) |
+| colors | colors-74 | ուսուցիչ | usutsich | teacher | учитель |
+| colors | colors-75 | աշակերտ | ashakert | pupil (school) | ученик |
+| body | body-75 | հազ | haz | cough | кашель |
+| body | body-76 | գլխացավ | glkhatsav | headache | головная боль |
+
+- Categories: nature, numbers, clothes, colors, body (thinnest lists, 2 each; family skipped as saturated, and մարդ deliberately not re-added per family-48 note). numbers continue the ordinals series; colors takes school vocabulary (teacher/pupil) alongside existing lesson/school entries.
+
+**Bank total after this run: 973 words.**
