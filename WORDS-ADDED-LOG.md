@@ -1803,3 +1803,23 @@ Categories chosen: the thinnest by count (family 71, colors/clothes 72, body 73,
 - Categories: nature, numbers, clothes, colors, body (thinnest lists, 2 each; family skipped as saturated, and մարդ deliberately not re-added per family-48 note). numbers continue the ordinals series; colors takes school vocabulary (teacher/pupil) alongside existing lesson/school entries.
 
 **Bank total after this run: 973 words.**
+
+## 2026-10-13
+
+| Category | id | hy | translit | en | ru |
+|---|---|---|---|---|---|
+| animals | animals-75 | ջայլամ | jaylam | ostrich | страус |
+| animals | animals-76 | ճուտ | chut | chick | цыплёнок |
+| food | food-75 | թուզ | tuz | fig | инжир |
+| food | food-76 | կարկանդակ | karkandak | pie | пирог |
+| home | home-76 | գզրոց | gzrots | drawer | ящик |
+| home | home-77 | դարպաս | darpas | gate | ворота |
+| verbs | verbs-76 | կոտրել | kotrel | to break | ломать |
+| verbs | verbs-77 | ընտրել | əntrel | to choose | выбирать |
+| travel | travel-76 | հուշանվեր | hushanver | souvenir | сувенир |
+| essentials | essentials-77 | թեթև | tetev | light (not heavy) | лёгкий |
+
+- Categories: animals, food, home, verbs, travel, essentials (thinnest; family skipped as saturated). `թեթև` glossed "light (not heavy)" to avoid clashing with light-colour entries and home-23 լույս.
+- Verified: tsc clean (Mac node_modules symlinked, removed before audio); translits re-derived (only the 2 documented exceptions differ); ids contiguous; no new duplicate `hy`.
+
+**Bank total after this run: 983 words.**

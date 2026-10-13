@@ -82,5 +82,7 @@ export const verbs: Category = {
     { id: 'verbs-73', en: 'to return', ru: 'возвращаться', hy: 'վերադառնալ', translit: 'veradarnal' },
     { id: 'verbs-74', en: 'to push', ru: 'толкать', hy: 'հրել', translit: 'hrel' },
     { id: 'verbs-75', en: 'to pull', ru: 'тянуть', hy: 'քաշել', translit: 'kashel' },
+    { id: 'verbs-76', en: 'to break', ru: 'ломать', hy: 'կոտրել', translit: 'kotrel' },
+    { id: 'verbs-77', en: 'to choose', ru: 'выбирать', hy: 'ընտրել', translit: 'əntrel' },
   ],
 };
