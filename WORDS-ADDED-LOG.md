@@ -1823,3 +1823,24 @@ Categories chosen: the thinnest by count (family 71, colors/clothes 72, body 73,
 - Verified: tsc clean (Mac node_modules symlinked, removed before audio); translits re-derived (only the 2 documented exceptions differ); ids contiguous; no new duplicate `hy`.
 
 **Bank total after this run: 983 words.**
+
+## 2026-10-14 — 10 words (family, clothes, colors, nature, numbers)
+
+| Category | id | hy | translit | en | ru |
+|---|---|---|---|---|---|
+| family | family-73 | ընտանիքի անդամ | əntaniki andam | family member | член семьи |
+| family | family-74 | ամուսիններ | amusinner | spouses (married couple) | супруги |
+| clothes | clothes-76 | կոճկել | kochkel | to button up | застёгивать (пуговицы) |
+| clothes | clothes-77 | նորաձևություն | noradzevutyun | fashion | мода |
+| colors | colors-76 | գրատախտակ | gratakhtak | blackboard | классная доска |
+| colors | colors-77 | ուսանող | usanogh | student (university) | студент |
+| nature | nature-76 | լճակ | lchak | pond | пруд |
+| nature | nature-77 | փուշ | push | thorn | шип |
+| numbers | numbers-76 | տասնհինգերորդ | tasnhingerord | fifteenth | пятнадцатый |
+| numbers | numbers-77 | երկու հարյուր | yerku haryur | two hundred | двести |
+
+- Categories: family (72, shortest), then clothes, colors, nature, numbers (75 each) — two each. Family took two compound/plural forms (ընտանիքի անդամ, ամուսիններ) since every single-word kinship term is already present.
+- `ուսանող` glossed "student (university)" to stay distinct from colors-75 աշակերտ "pupil (school)"; `ամուսիններ` is the plural of ամուսին (family-20), glossed as a couple to teach the plural use. `գրատախտակ` continues the school vocabulary in colors. `երկու հարյուր` is a two-word entry reusing numbers-29 հարյուր (not a duplicate hy). `տասնհինգերորդ` continues the ordinals series (14th, 20th already present).
+- Verified: tsc clean (npm ci in scratch clone, node_modules removed afterwards); translits re-derived from hy (only the 2 documented exceptions differ); ids contiguous; no new duplicate `hy`; every hy and gloss grepped across src/data and this log beforehand with no hits.
+
+**Bank total after this run: 993 words.**

@@ -79,5 +79,7 @@ export const family: Category = {
     { id: 'family-70', en: 'young person / youth', ru: 'молодой человек', hy: 'երիտասարդ', translit: 'yeritasard' },
     { id: 'family-71', en: 'stepson', ru: 'пасынок', hy: 'խորթ որդի', translit: 'khort vordi' },
     { id: 'family-72', en: 'stepdaughter', ru: 'падчерица', hy: 'խորթ դուստր', translit: 'khort dustr' },
+    { id: 'family-73', en: 'family member', ru: 'член семьи', hy: 'ընտանիքի անդամ', translit: 'əntaniki andam' },
+    { id: 'family-74', en: 'spouses (married couple)', ru: 'супруги', hy: 'ամուսիններ', translit: 'amusinner' },
   ],
 };

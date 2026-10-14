@@ -82,5 +82,7 @@ export const clothes: Category = {
     { id: 'clothes-73', en: 'wedding dress', ru: 'свадебное платье', hy: 'հարսանեկան զգեստ', translit: 'harsanekan zgest' },
     { id: 'clothes-74', en: 'fur coat', ru: 'шуба', hy: 'մուշտակ', translit: 'mushtak' },
     { id: 'clothes-75', en: 'to take off (clothes)', ru: 'снимать (одежду)', hy: 'հանել', translit: 'hanel' },
+    { id: 'clothes-76', en: 'to button up', ru: 'застёгивать (пуговицы)', hy: 'կոճկել', translit: 'kochkel' },
+    { id: 'clothes-77', en: 'fashion', ru: 'мода', hy: 'նորաձևություն', translit: 'noradzevutyun' },
   ],
 };
