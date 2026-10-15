@@ -83,5 +83,7 @@ export const time: Category = {
     { id: 'time-74', en: 'February', ru: 'февраль', hy: 'փետրվար', translit: 'petrvar' },
     { id: 'time-75', en: 'March', ru: 'март', hy: 'մարտ', translit: 'mart' },
     { id: 'time-76', en: 'April', ru: 'апрель', hy: 'ապրիլ', translit: 'april' },
+    { id: 'time-77', en: 'May', ru: 'май', hy: 'մայիս', translit: 'mayis' },
+    { id: 'time-78', en: 'June', ru: 'июнь', hy: 'հունիս', translit: 'hunis' },
   ],
 };

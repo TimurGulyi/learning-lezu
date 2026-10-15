@@ -1844,3 +1844,23 @@ Categories chosen: the thinnest by count (family 71, colors/clothes 72, body 73,
 - Verified: tsc clean (npm ci in scratch clone, node_modules removed afterwards); translits re-derived from hy (only the 2 documented exceptions differ); ids contiguous; no new duplicate `hy`; every hy and gloss grepped across src/data and this log beforehand with no hits.
 
 **Bank total after this run: 993 words.**
+
+## 2026-10-15 — 10 words (family, animals, body, food, time, travel)
+
+| Category | id | hy | translit | en | ru |
+|---|---|---|---|---|---|
+| family | family-75 | մանկություն | mankutyun | childhood | детство |
+| animals | animals-77 | հորթ | hort | calf | телёнок |
+| animals | animals-78 | առնետ | arnet | rat | крыса |
+| body | body-77 | տեսողություն | tesoghutyun | eyesight | зрение |
+| body | body-78 | կմախք | kmakhk | skeleton | скелет |
+| food | food-77 | գարեջուր | garejur | beer | пиво |
+| food | food-78 | թթվասեր | ttvaser | sour cream | сметана |
+| time | time-77 | մայիս | mayis | May | май |
+| time | time-78 | հունիս | hunis | June | июнь |
+| travel | travel-77 | կայանատեղի | kayanateghi | parking (place) | парковка |
+
+- Categories: the shortest lists (family 74, then animals/body/food/time/travel at 76). Months continue the series (stops at April before this run).
+- Verified: tsc clean (Mac node_modules symlinked, removed before audio); translits independently re-derived (only the 2 documented exceptions differ); every hy pure U+0531–U+058F; ids contiguous; no new duplicate `hy`.
+
+**Bank total after this run: 1003 words.**

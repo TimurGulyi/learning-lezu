@@ -83,5 +83,7 @@ export const food: Category = {
     { id: 'food-74', en: 'dough', ru: 'тесто', hy: 'խմոր', translit: 'khmor' },
     { id: 'food-75', en: 'fig', ru: 'инжир', hy: 'թուզ', translit: 'tuz' },
     { id: 'food-76', en: 'pie', ru: 'пирог', hy: 'կարկանդակ', translit: 'karkandak' },
+    { id: 'food-77', en: 'beer', ru: 'пиво', hy: 'գարեջուր', translit: 'garejur' },
+    { id: 'food-78', en: 'sour cream', ru: 'сметана', hy: 'թթվասեր', translit: 'ttvaser' },
   ],
 };

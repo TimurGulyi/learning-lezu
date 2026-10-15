@@ -83,5 +83,7 @@ export const body: Category = {
     { id: 'body-74', en: 'intestine', ru: 'кишечник', hy: 'աղիք', translit: 'aghik' },
     { id: 'body-75', en: 'cough', ru: 'кашель', hy: 'հազ', translit: 'haz' },
     { id: 'body-76', en: 'headache', ru: 'головная боль', hy: 'գլխացավ', translit: 'glkhatsav' },
+    { id: 'body-77', en: 'eyesight', ru: 'зрение', hy: 'տեսողություն', translit: 'tesoghutyun' },
+    { id: 'body-78', en: 'skeleton', ru: 'скелет', hy: 'կմախք', translit: 'kmakhk' },
   ],
 };
