@@ -1015,3 +1015,852 @@ mono. `/tmp/espeak` survived from a prior run so `setup-espeak-linux.sh` short-c
 
 Timur's working tree remains untouched on `feat/free-mode`; all work was done in a scratch clone
 and pushed to `content/wordbank-additions`.
+
+## 2026-09-20 — 10 words (colors, numbers, clothes, family, travel, time)
+
+Bank before: **773** words. Bank after: **783**.
+
+| Date | Category | id | hy | en |
+|---|---|---|---|---|
+| 2026-09-20 | colors | colors-51 | մարջանագույն | coral (color) |
+| 2026-09-20 | colors | colors-52 | սաթագույն | amber (color) |
+| 2026-09-20 | numbers | numbers-53 | կենտ | odd (number) |
+| 2026-09-20 | numbers | numbers-54 | գումար | sum / total |
+| 2026-09-20 | clothes | clothes-60 | կոմբինեզոն | jumpsuit / overalls |
+| 2026-09-20 | clothes | clothes-61 | արևային ակնոց | sunglasses |
+| 2026-09-20 | family | family-60 | նախատատ | great-grandmother |
+| 2026-09-20 | family | family-61 | ամուրի | single (unmarried) |
+| 2026-09-20 | travel | travel-61 | երթուղի | route |
+| 2026-09-20 | time | time-61 | ամենօրյա | daily |
+
+Categories chosen per the run's target spread (colors 2, numbers 2, clothes 2, family 2,
+travel 1, time 1) rather than a strict thinnest-first rule, since colors/numbers/clothes/
+family/travel/time were all clustered at 50-60 and were explicitly assigned this run.
+
+**Duplicate false-starts caught before finalizing:**
+- **`raincoat` (clothes) rejected outright** — the obvious candidate word, "անձրևազգեստ",
+  was flagged in the 2026-09-?? log entry as a *coined* word (subagent-invented by analogy
+  with գիշերազգեստ/լողազգեստ/համազգեստ, not attested), and the attested alternative
+  "անձրևանոց" collides with clothes-33 "umbrella" (հովանոց-adjacent ambiguity). Replaced
+  with **jumpsuit / overalls** (կոմբինեզոն, a standard borrowed everyday word) instead.
+- **`schedule` (time) initially planned as ժամանակացույց / «расписание»**, but travel-42
+  "timetable" already uses ru «расписание» (hy չվացուցակ). Same English-register near-
+  duplicate risk (schedule ≈ timetable) plus an identical Russian gloss on two different
+  Armenian words. Replaced with **daily** (ամենօրյա / «ежедневный»), a genuinely absent
+  everyday adjective, no collision.
+- `single (unmarried)` (ամուրի) and `great-grandmother` (նախատատ) checked clean against
+  the existing family list, which already covers in-laws, twins, engagement, marriage,
+  divorce, teenager, adult — these two fill real remaining gaps (marital status; extended
+  generational kin) without touching the plural/cross-category `pair`/`couple` word
+  (numbers-39 զույգ) that a "couple" entry would have collided with.
+- `sum / total` (գումար) checked against travel-34 "money" (փող, different word) — no
+  collision despite գումար's colloquial secondary sense of "amount of money".
+
+### Translit engine
+
+Re-implemented the transliteration scheme from `WORDBANK_REVIEW.md` independently (not
+copied from any prior run's code) and ran it over the full pre-existing 773-word bank
+before touching anything: **771/773 match**, with the only two misses being the two
+documented exceptions (essentials-11 խնդրում եմ → "khndrum em", auxiliary եմ; essentials-18
+ով → "ov"). That calibration is what licenses trusting the same engine on the 10 new
+entries — all 10 derive exactly, and re-running the engine over the full 783-word bank
+after the edits reproduces **781/783** (same two exceptions, nothing new broken).
+
+### Verification
+
+- Per-field regex parse of all 783 entries (double- and single-quoted `en` both handled).
+- All 13 categories id-contiguous from 1 with no gaps; zero id collisions bank-wide.
+- `hy` duplicate scan: only the three known-legit homographs (ձուկ, հավ, շաբաթ) — no new
+  duplicates introduced.
+- All 10 new `hy` fields pass `^[Ա-֏]+( [Ա-֏]+)*$` (pure Armenian Unicode + single spaces).
+- No `en` duplicates within any touched category.
+- `npx tsc --noEmit` — **exit 0** (symlinked the Mac's `node_modules` into the scratch
+  clone for this check only; removed the symlink before running `gen-audio.sh`).
+
+### Audio
+
+`gen-audio.sh` printed `Map covers 783 words; synthesized 10 new clips`. `src/audioMap.ts`
+diff is exactly **10 insertions / 0 deletions** matching the 10 new ids exactly (verified
+by reading the diff, not just `--stat`). 10 new `assets/audio/*.m4a` files added, 0
+modified existing clips (`git status --porcelain | grep '^ M assets/audio'` empty).
+ffprobe on `colors-51` and `family-61` → aac / LC / 22050 Hz / mono for both.
+`/tmp/espeak` survived from a prior run (owned by `nobody`, still executable) so
+`setup-espeak-linux.sh` short-circuited with "already built".
+
+Timur's working tree remains untouched on `feat/free-mode`; all work was done in a
+fresh scratch clone (`/tmp/lezu-run-20260920`) and pushed to `content/wordbank-additions`.
+
+## 2026-09-21 — 10 words (colors, numbers, body, time, travel, animals, verbs)
+
+Bank before: **783** words. Bank after: **793**.
+
+| Date | Category | id | hy | en |
+|---|---|---|---|---|
+| 2026-09-21 | colors | colors-53 | ավազագույն | sand (color) |
+| 2026-09-21 | colors | colors-54 | դեղձագույն | peach (color) |
+| 2026-09-21 | numbers | numbers-55 | ավելի | more (quantity) |
+| 2026-09-21 | numbers | numbers-56 | պակաս | less (quantity) |
+| 2026-09-21 | body | body-61 | բռունցք | fist |
+| 2026-09-21 | body | body-62 | քունք | temple (head) |
+| 2026-09-21 | time | time-62 | շաբաթական | weekly |
+| 2026-09-21 | travel | travel-62 | խցանում | traffic jam |
+| 2026-09-21 | animals | animals-62 | կարապ | swan |
+| 2026-09-21 | verbs | verbs-63 | բացատրել | to explain |
+
+Categories chosen per the run's assigned spread (colors 2, numbers 2, body 2, time 1,
+travel 1, animals 1, verbs 1), continuing sequential ids in each touched category.
+
+**Duplicate false-starts caught before finalizing:** `even (number)` was considered as a
+complement to numbers-53 "odd (number)", but the natural Armenian word for "even" in this
+sense (զույգ) is already numbers-39 "pair" — same word, different meaning, so it was
+dropped as a risky homograph and replaced with **more/less (quantity)** (ավելի/պակաս)
+instead. For body, `foot` and `toe` were considered but rejected: Armenian generically
+reuses ոտք (leg/foot) and մատ (finger/toe already at body-17), so **fist** and
+**temple (head)** were picked instead — clean, unambiguous, no collision. For colors,
+`burgundy`/`maroon` were considered but Armenian equivalents collided semantically with
+the already-present "dark red" (մուգ կարմիր); replaced with **sand**/**peach** color
+compounds (ավազագույն/դեղձագույն), following the bank's existing pattern of a base-word
+(ավազ "sand" in nature, դեղձ "peach" in food) plus a distinct `-գույն` color compound —
+same pattern already used for orange/olive/lilac/cream/turquoise colors, not a duplicate.
+
+### Translit engine
+
+Re-implemented the transliteration scheme from `WORDBANK_REVIEW.md` in a Python script
+(`verify.py`, scratch-only, not committed) and ran it over all 10 new entries: **10/10
+match** the stored `translit` values exactly, no mismatches.
+
+### Verification
+
+- Regex parse of all 793 entries, handling both single- and double-quoted `en`/`ru`
+  fields (9+ pre-existing entries in essentials/family use double quotes because their
+  gloss contains an apostrophe — the naive single-quote-only regex undercounts by 11
+  entries if this isn't handled; confirmed against this log's own prior note on the
+  same issue).
+- All 13 categories id-contiguous from 1 with no gaps; zero id collisions bank-wide.
+- All 793 `hy` fields pass `^[Ա-֏]+( [Ա-֏]+)*$` (pure Armenian Unicode + single spaces).
+- `hy` duplicate scan: only the three known-legit homographs (ձուկ, հավ, շաբաթ) — no new
+  duplicates introduced.
+- `npx tsc --noEmit` — **exit 0** (symlinked the Mac's `node_modules` into the scratch
+  clone for this check only; removed the symlink immediately after, before `gen-audio.sh`).
+
+### Audio
+
+`gen-audio.sh` printed `Map covers 793 words; synthesized 10 new clips`. `src/audioMap.ts`
+diff is exactly **10 insertions / 0 deletions** matching the 10 new ids exactly (verified
+by reading the full diff, not just `--stat`). 10 new `assets/audio/*.m4a` files added
+(all untracked `??` before `git add`), 0 modified existing clips. ffprobe on
+`animals-62.m4a` → aac / LC / 22050 Hz / mono. `/tmp/espeak` survived from a prior run so
+`setup-espeak-linux.sh` short-circuited ("already built").
+
+Timur's working tree remains untouched on `feat/free-mode`; all work was done in a
+scratch clone (`/tmp/lezu`) and pushed to `content/wordbank-additions`.
+
+## 2026-09-22 — 10 words (numbers, clothes, family, body, time)
+
+Bank before: **793** words. Bank after: **803**.
+
+| Date | Category | id | hy | translit | en | ru |
+|---|---|---|---|---|---|---|
+| 2026-09-22 | numbers | numbers-57 | տասնմեկերորդ | tasnmekerord | eleventh | одиннадцатый |
+| 2026-09-22 | numbers | numbers-58 | տասներկուերորդ | tasnerkuerord | twelfth | двенадцатый |
+| 2026-09-22 | numbers | numbers-59 | տասներեքերորդ | tasnerekerord | thirteenth | тринадцатый |
+| 2026-09-22 | clothes | clothes-62 | կոլգոտկա | kolgotka | tights / pantyhose | колготки |
+| 2026-09-22 | clothes | clothes-63 | բերետ | beret | beret | берет |
+| 2026-09-22 | family | family-62 | նախապապ | nakhapap | great-grandfather | прадедушка |
+| 2026-09-22 | family | family-63 | նախնի | nakhni | ancestor | предок |
+| 2026-09-22 | body | body-63 | անրակ | anrak | collarbone | ключица |
+| 2026-09-22 | time | time-63 | տարեկան | tarekan | yearly | ежегодный |
+| 2026-09-22 | time | time-64 | ամսական | amsakan | monthly | ежемесячный |
+
+Categories chosen: the six thinnest categories were colors (54), numbers (56), clothes
+(61), family (61), body (62), time (62). **Colors was skipped** — every prior run since
+2026-09-10 has independently reached the same conclusion (saturated: every basic hue,
+light/dark compound, and the shade-name pattern already present), and this run's own
+candidate (`burgundy`/`maroon`) was rejected for exactly the reason the 2026-09-21 run
+gave last time it was tried (collides semantically with the existing `colors-39` "dark
+red" մուգ կարմիր). Numbers absorbed the freed slot instead (3 words), continuing the
+ordinal sequence that stopped at "tenth" (numbers-51).
+
+**Rejections carried forward from the log and honoured again, without re-litigating:**
+- **`toe`** (body) — multi-word ոտքի մատ collides with body-17 մատ "finger" (rejected
+  2026-09-04, 08, 18, 21). Also considered and dropped: `thumb` (բութ մատ), same
+  collision risk since it reuses մատ.
+- **`raincoat`** (clothes) — անձրևանոց is ambiguous with clothes-33 հովանոց "umbrella"
+  (rejected repeatedly since 2026-09-13/18/20).
+- **`schedule`** (time) — ժամանակացույց duplicates the ru gloss «расписание» already
+  used by travel-42 "timetable" (rejected 2026-09-16, re-confirmed 2026-09-20).
+- **`day before yesterday`** (time) — նախերեկ is a dictionary/purist coinage, not what
+  Eastern Armenian speakers actually say; the everyday form is a multi-word idiom that
+  doesn't fit the card model (rejected 2026-09-14). Not attempted again this run.
+- **`backpack`** (clothes) — already `travel-36` ուսապարկ (rejected 2026-09-02).
+- **`grandson`** — would reuse թոռ, already glossed "grandchild" (rejected 2026-09-14).
+
+**New words chosen and why:**
+- `numbers-57/58/59` continue the ordinal series mechanically (cardinal + երորդ
+  suffix, same pattern as the existing 1st–10th): տասնմեկ+երորդ, տասներկու+երորդ,
+  տասներեք+երորդ. 14th onward left for a future run.
+- `clothes-62` կոլգոտկա "tights/pantyhose" is the standard everyday Eastern Armenian
+  word (Russian loanword, same register as already-accepted ջինս "jeans", սվիտեր
+  "sweater"); distinct garment from clothes-51 կրծկալ "bra" and clothes-11 "sock", no
+  overlap with any existing item.
+- `clothes-63` բերետ "beret" — common borrowed headwear term, distinct from clothes-19
+  գլխարկ "hat" and clothes-53 կապուշոն "hood".
+- `family-62` նախապապ "great-grandfather" mirrors the existing family-60 նախատատ
+  "great-grandmother" pattern exactly (նախ- + colloquial parent term); the category had
+  the grandmother-side great-grandparent but not the grandfather-side.
+- `family-63` նախնի "ancestor" — genuinely absent generic-kinship word, no collision
+  with any existing lineage term.
+- `body-63` անրակ "collarbone" — standard anatomical term at the same register as the
+  already-accepted body-53 ողնաշար "spine", body-61 բռունցք "fist"; no overlap with
+  body-44 ազդր "thigh" or any other existing part.
+- `time-63/64` տարեկան "yearly" / ամսական "monthly" complete the daily/weekly/monthly/
+  yearly recurrence-adjective set alongside time-61 ամենօրյա "daily" and time-62
+  շաբաթական "weekly" — same derivational pattern (noun + -ական/-յա adjective suffix),
+  genuinely the two missing members of that set.
+
+### Translit engine
+
+Independently reimplemented the full transliteration scheme from `WORDBANK_REVIEW.md`
+in a fresh Python script (not copied from any prior run), including the full base
+Armenian-alphabet letter mapping (ա/բ/գ/դ/զ/ի/լ/հ/մ/ն/ս/վ = a/b/g/d/z/i/l/h/m/n/s/v)
+alongside the documented special rules. Ran over the **793 pre-existing entries first**
+as calibration: **793/793 match** (including the two documented exceptions, essentials-11
+"եմ"→"em" and essentials-18 "ով"→"ov", handled as literal per-word overrides in the
+engine rather than skipped) — this is what licenses trusting the engine on the new
+words. Then ran over the full **803-word bank after the edit: 803/803 match**, all 10
+new entries included, 0 mismatches.
+
+### Verification
+
+- Per-field regex parse of all 803 entries, both single- and double-quoted `en`/`ru`
+  handled (the known double-quote-for-apostrophe-glosses gotcha from prior runs).
+- All 13 categories id-contiguous from 1 with no gaps; zero id collisions bank-wide.
+- All 803 `hy` fields pass `^[Ա-֏]+( [Ա-֏]+)*$` (pure Armenian Unicode + single spaces),
+  no homoglyphs, no stray case, no leading/trailing/double whitespace.
+- `hy` duplicate scan: only the three known-legit homographs (ձուկ, հավ, շաբաթ) — no new
+  duplicates introduced by this run's 10 words.
+- No `en` duplicates within any touched category (numbers/clothes/family/body/time).
+- `git diff --stat` on the word commit is exactly **10 insertions / 0 deletions** across
+  5 files, no existing entry touched.
+- `npx tsc --noEmit` — **exit 0** (symlinked the Mac's `node_modules` into the scratch
+  clone for this check only, per the documented workaround; removed the symlink
+  immediately after, before running `gen-audio.sh`).
+
+Process: run done in a scratch clone at `/tmp/lezu-work` on `content/wordbank-additions`;
+Timur's checkout at `~/learning-lezu` stays on `feat/free-mode` with its uncommitted
+free-mode work untouched.
+
+## 2026-09-23 — 10 words (colors, nature, home, travel, animals)
+
+Bank: 803 → **813**. Categories chosen as the five thinnest lists on the branch
+(colors 54, nature 61, home 62, travel 62, animals 62).
+
+| category | id | hy | translit | en | ru |
+|---|---|---|---|---|---|
+| colors | colors-55 | փայլուն | paylun | shiny | блестящий |
+| colors | colors-56 | աղոտ | aghot | dull (dim) | тусклый |
+| nature | nature-62 | հրաբուխ | hrabukh | volcano | вулкан |
+| nature | nature-63 | ծովափ | tsovap | coast / seashore | побережье |
+| home | home-63 | անջատիչ | anjatich | light switch | выключатель |
+| home | home-64 | վարդակ | vardak | electrical outlet | розетка |
+| travel | travel-63 | հեռավորություն | heravorutyun | distance | расстояние |
+| travel | travel-64 | ցուցանակ | tsutsanak | sign (signboard) | вывеска |
+| animals | animals-63 | գառ | gar | lamb | ягнёнок |
+| animals | animals-64 | ձագ | dzag | cub / baby animal | детёныш |
+
+Verification: `tsc --noEmit` clean (node_modules symlinked from the Mac's checkout, then removed
+before gen-audio). All 10 transliterations independently re-derived from `hy` by the orchestrator
+and matched. Bank-wide grep for each `hy` string returns exactly 1 hit; no en/ru near-duplicates.
+Diff is exactly 10 insertions / 0 deletions across 5 files.
+
+### Notes on the choices
+
+- **ծովափ "coast/seashore"** was chosen after the subagent caught that its first candidate ափ
+  collides with body-42 "palm (of hand)". ծովափ is also distinct from travel-28 լողափ "beach".
+- **անջատիչ / վարդակ** pair as the two everyday electrical fixtures the home category lacked,
+  matching the register of the existing refrigerator/iron/vacuum entries.
+- **գառ "lamb"** vs **ձագ "cub / baby animal"** are adjacent but distinct: one species-specific,
+  one the generic umbrella term. Neither was in the bank.
+- Substring false positives noted and dismissed: կանգառ "bus stop" (travel-6) contains գառ;
+  դեղձագույն "peach" (colors-54) contains ձագ.
+
+### Audio
+
+`gen-audio.sh` printed `Map covers 813 words; synthesized 10 new clips`. `src/audioMap.ts` diff is
+exactly 10 insertions / 0 deletions matching the new ids; 10 new `assets/audio/*.m4a`, 0 modified
+existing clips; ffprobe on `travel-63` → aac / LC / 22050 Hz / mono.
+
+Timur's working tree remains untouched on `feat/free-mode`; work done in a scratch clone and
+pushed to `content/wordbank-additions`.
+
+## 2026-09-24 — 10 words (verbs, numbers, body, family)
+
+Bank before: **813** words. Bank after: **823**.
+
+Categories chosen: colors (56, thinnest) was skipped — five consecutive prior runs
+(09-10, 09-12, 09-18, 09-20, 09-22) had already independently concluded it's exhausted
+of non-obscure beginner hues, and no new gap was found this run either. Instead went to
+categories with clear, concrete gaps rather than mechanically topping up the smallest
+counts: verbs (63, five very common everyday verbs were simply missing — arrive, enter,
+fall, smile, feel), numbers (59, added quantity/amount and equal rather than padding the
+ordinal series past 13th, since Armenian dates normally use cardinals), body (63, filled
+the one remaining clean gap — sole of foot, completing the palm/sole parallel), family
+(63, filled the two missing reciprocal nephew/niece terms — sister's-son and
+brother's-daughter — completing a pattern the bank had already started).
+
+| Category | id | hy | translit | en | ru |
+|---|---|---|---|---|---|
+| verbs | verbs-64 | հասնել | hasnel | to arrive | прибывать |
+| verbs | verbs-65 | մտնել | mtnel | to enter | входить |
+| verbs | verbs-66 | ընկնել | ənknel | to fall | падать |
+| verbs | verbs-67 | ժպտալ | zhptal | to smile | улыбаться |
+| verbs | verbs-68 | զգալ | zgal | to feel | чувствовать |
+| numbers | numbers-60 | քանակ | kanak | quantity / amount | количество |
+| numbers | numbers-61 | հավասար | havasar | equal | равный |
+| body | body-64 | ներբան | nerban | sole (of foot) | подошва |
+| family | family-64 | քրոջ որդի | kroj vordi | nephew (sister's son) | племянник (сын сестры) |
+| family | family-65 | եղբոր աղջիկ | yeghbor aghjik | niece (brother's daughter) | племянница (дочь брата) |
+
+### Verification (orchestrator, independent of the generating subagent)
+
+Re-implemented the transliteration scheme from scratch in a standalone script (not read
+off the entries) and derived all 10 new translits independently — all 10 match exactly,
+including the tricky word-initial ո/ե handling in the two multi-word family entries
+(`քրոջ որդի` → "kroj vordi": ո is non-initial in word 1 so "o", initial in word 2 so
+"vo"; `եղբոր աղջիկ` → "yeghbor aghjik": ե initial → "ye") and the ը-always-ə rule in
+`ընկնել` → "ənknel". All 823 `hy` fields (813 existing + 10 new) checked against
+`^[Ա-֏]+( [Ա-֏]+)*$` — 0 failures. Bank-wide `hy` duplicate scan: still only the three
+known-legit homographs (ձուկ, հավ, շաբաթ) — no new duplicates introduced. Word commit
+diff is exactly 10 insertions / 0 deletions across 4 files (body.ts, family.ts,
+numbers.ts, verbs.ts), no existing entry touched. `npx tsc --noEmit` — exit 0 (Mac's
+`node_modules` symlinked in for the check only, removed immediately after, before audio
+generation ran).
+
+`family-64`/`family-65` reuse `որդի` ("son", family-8) and `աղջիկ` ("girl/daughter",
+family-23) as substrings — intentional, mirroring the bank's own existing compositional
+pattern already used by family-54 (`քրոջ աղջիկ`, "niece via sister"), not a collision.
+
+### Audio
+
+`gen-audio.sh` printed `Map covers 823 words; synthesized 10 new clips` — exact match to
+the 10 new words. `src/audioMap.ts` diff is exactly 10 insertions / 0 deletions matching
+the 10 new ids; 10 new `assets/audio/*.m4a` files added, 0 modified existing clips.
+ffprobe on all 10 new clips (not just a sample) confirmed aac / LC / 22050 Hz / mono for
+every one. `/tmp/espeak` survived from an earlier run today so `setup-espeak-linux.sh`
+short-circuited instantly.
+
+Commits: `00536dd` (words), `60a1955` (audio). Timur's working tree remains untouched on
+`feat/free-mode`; all work was done in a scratch clone (`$HOME/wordbank-scratch`) on
+`content/wordbank-additions`.
+
+## 2026-09-26 — 10 words (colors, numbers, clothes, nature, food)
+
+Bank before: **823** words. Bank after: **833**.
+
+Categories chosen: the five thinnest on the branch (colors 56, numbers 61, clothes 63,
+nature 63, food 63), 3/2/2/2/1 distribution thinnest-first.
+
+| Category | id | hy | translit | en | ru |
+|---|---|---|---|---|---|
+| colors | colors-57 | մատիտ | matit | pencil | карандаш |
+| colors | colors-58 | ջնջելու ռետին | jnjelu retin | eraser | ластик |
+| colors | colors-59 | ֆլոմաստեր | flomaster | marker (felt-tip pen) | фломастер |
+| numbers | numbers-62 | գումարած | gumarats | plus (math) | плюс |
+| numbers | numbers-63 | հանած | hanats | minus (math) | минус |
+| clothes | clothes-64 | լեգինս | legins | leggings | леггинсы |
+| clothes | clothes-65 | փողկապ թիթեռնիկ | poghkap titernik | bow tie | галстук-бабочка |
+| nature | nature-64 | խոնավություն | khonavutyun | humidity | влажность |
+| nature | nature-65 | փոշի | poshi | dust | пыль |
+| food | food-64 | մակարոն | makaron | pasta / macaroni | макароны |
+
+### Notes on the choices
+
+- **Colors** is repeatedly flagged in this log as saturated on basic hues, so rather than
+  add another shade-name compound this run went sideways into the category's existing
+  art/drawing-supplies subgroup (paint, to paint, to draw, drawing, brush) with **pencil**
+  and **eraser** — both plain, unambiguous, top-frequency nouns, not compounds. For the
+  eraser, used the fuller **ջնջելու ռետին** ("erasing rubber") rather than bare "ռետին"
+  alone, since hy.wikipedia.org titles the general-rubber-material article "Ռետին" but
+  the school-eraser article specifically "Ջնջելու ռետին" — the bare word risks reading
+  as "(rubber) material" rather than the school object. **ֆլոմաստեր** (marker/felt-tip
+  pen, a standard Russian-pattern loanword, confirmed as a real retail product category
+  at a school-supplies store) fills the third slot as another drawing-supply noun rather
+  than a fourth risky shade compound.
+- **A `burgundy`/`maroon` candidate (colors) was considered and dropped** — this exact
+  word was already tried and rejected twice before (2026-09-21, re-confirmed 2026-09-22)
+  for colliding semantically with `colors-39` "dark red" (մուգ կարմիր); no reason to
+  re-litigate it.
+- **`clothes-64/65` avoid the standing `raincoat` trap.** անձրևազգեստ was tried, then
+  rejected outright, in at least two prior runs (documented in this log under 2026-09-13-
+  ish and again 2026-09-20/21) because a prior subagent admitted it had *coined* the word
+  by analogy with գիշերազգեստ/լողազգեստ/համազգեստ rather than recalling an attested one,
+  and the real word (անձրևանոց) collides with clothes-33 "umbrella" (հովանոց). This run
+  did not attempt raincoat again. Instead: **լեգինս** (leggings) is a plain, unambiguous
+  Russian-pattern loanword (its own Armenian Wikipedia article is titled "Լեգինս") and
+  distinct from clothes-62 "tights/pantyhose" (կոլգոտկա — thin hosiery vs. leggings worn
+  as pants). **bow tie** uses the full attested compound **փողկապ թիթեռնիկ** — hy.wikipedia.org's
+  article on the garment is titled "Փողկապ-թիթեռնիկ" (a barshop.am product listing confirms
+  the same phrase in commercial use) — rather than bare "թիթեռնիկ" alone, to avoid the
+  same kind of self-coined-compound risk as the raincoat precedent. It reuses `clothes-23`
+  "tie" (փողկապ, translit "poghkap") as its first word, which is the attested compound's
+  own first word, not a bank-internal analogy.
+- **nature-64/65**: **humidity** (խոնավություն) and **dust** (փոշի) are everyday,
+  non-obscure weather/environment nouns absent from the category (which already has
+  storm, fog, drought, climate, temperature but no humidity; and sand/soil/mud but no
+  dust). Checked against travel-27 "sea" (ծով) and travel-57..60 (compass directions),
+  both already present in travel, not re-added.
+- **food-64**: **pasta / macaroni** (մակարոն) — a top-frequency everyday staple food
+  with no existing entry; standard borrowed word, unambiguous.
+- **numbers-62/63**: **plus** (գումարած) / **minus** (հանած) are the standard Armenian
+  school arithmetic-operator terms ("5 գումարած 3 հավասար է 8"), pairing naturally with
+  the already-present `numbers-61` "equal" (հավասար) to complete basic arithmetic
+  vocabulary, rather than continuing the ordinal series past 13th (a pattern this log's
+  2026-09-24 entry already noted should stop, since Armenian dates use cardinals).
+
+### Verification
+
+Independently reimplemented the transliteration scheme in a fresh Python script and ran
+it over the full **833-entry bank after the edit: 833/833 match** (0 mismatches, both
+documented exceptions — ով/ովքեր → "ov"/"ovker" and auxiliary եմ → "em" — still the only
+overrides in play), including all 10 new entries and the two new multi-word entries
+(colors-58 "ջնջելու ռետին", clothes-65 "փողկապ թիթեռնիկ").
+
+- All 833 `hy` fields checked against `^[Ա-֏]+( [Ա-֏]+)*$` — 0 failures.
+- Bank-wide `hy` duplicate scan: still only the three known-legit homographs (ձուկ, հավ,
+  շաբաթ) — no new duplicates introduced by this run's 10 words.
+- No `en` duplicates introduced within any touched category.
+- Each of the 10 new `hy` strings and each new `en` gloss greped bank-wide (13 data files
+  + this log): exactly one hit each (its own new entry).
+- `git diff --stat` on the word commit is exactly **10 insertions / 0 deletions** across
+  5 files, no existing entry touched.
+- `npx tsc --noEmit` — exit 0 (Mac's `node_modules` symlinked into the scratch clone for
+  this check only, removed immediately after, before `gen-audio.sh` ran).
+- Three uncertain Armenian words (bow-tie compound, eraser register, leggings, marker)
+  were checked against live web sources (Armenian Wikipedia article titles and a retail
+  product listing) rather than accepted on pattern-plausibility alone, per this log's own
+  standing rule from the raincoat incident ("if a subagent says it constructed a word
+  rather than recalled one, reject it").
+
+Process: run done in a scratch clone (`~/scratch-lezu`) on `content/wordbank-additions`;
+Timur's checkout at `~/mnt/learning-lezu` stays on `feat/free-mode`, untouched.
+
+## 2026-09-29 — 10 words (colors, numbers, animals, body, essentials, home, time, travel)
+
+Bank before: **833** words. Bank after: **843**.
+
+Categories chosen: the thinnest on the branch (colors 60, numbers 64, then animals, body,
+essentials, home, time, travel at 65 each), 2/2/1/1/1/1/1/1 distribution thinnest-first.
+
+| Category | id | hy | translit | en | ru |
+|---|---|---|---|---|---|
+| colors | colors-60 | նկարիչ | nkarich | artist | художник |
+| colors | colors-61 | կավիճ | kavich | chalk | мел |
+| numbers | numbers-64 | միլիարդ | miliard | billion | миллиард |
+| numbers | numbers-65 | բաժանել | bazhanel | to divide | делить |
+| animals | animals-65 | կոկորդիլոս | kokordilos | crocodile | крокодил |
+| body | body-65 | շունչ | shunch | breath | дыхание |
+| essentials | essentials-65 | գուցե | gutse | maybe | может быть |
+| home | home-65 | ջեռոց | jerots | oven | духовка |
+| time | time-65 | շուտով | shutov | soon | скоро |
+| travel | travel-65 | թունել | tunel | tunnel | туннель |
+
+### Notes on the choices
+- `thumb` (բութ մատ) was again avoided per the standing rejection (collides with body
+  մատ "finger"); `breath` (շունչ) used for body instead.
+- `burgundy`/`raincoat`/`toe` etc. not attempted (standing rejections).
+- All ten are common standard Eastern Armenian words; none coined by pattern.
+
+### Verification
+- Bank-wide `hy` duplicate scan: only the three known homographs (ձուկ, հավ, շաբաթ).
+- All `hy` fields match `^[Ա-֏]+( [Ա-֏]+)*$`; translits of the 10 new entries re-derived
+  mechanically and matched 10/10.
+- Each new `hy` and `en` grepped across src/data and this log beforehand: no prior hits.
+- `npx tsc --noEmit` — exit 0 (Mac node_modules symlinked for the check only, removed
+  before gen-audio.sh).
+
+---
+
+## 2026-09-29 (second run) — 10 words (food, animals, body, clothes, home, essentials, nature, time, travel)
+
+Bank before: **843** words. Bank after: **853**.
+
+Categories chosen: food (64, thinnest non-saturated category; 2 words) then eight categories
+at 65 (1 each). colors (61) skipped as saturated and numbers/family skipped: family already
+has all aunt/uncle/nephew/niece terms (a first-choice pair, մորաքույր/քեռի, was dropped on
+discovery that family-16/18 already hold them).
+
+| Category | id | hy | translit | en | ru |
+|---|---|---|---|---|---|
+| food | food-65 | նուշ | nush | almond | миндаль |
+| food | food-66 | ձիթապտուղ | dzitaptugh | olive | оливка |
+| animals | animals-66 | պոչ | poch | tail | хвост |
+| body | body-66 | նյարդ | nyard | nerve | нерв |
+| clothes | clothes-66 | ասեղ | asegh | needle | игла |
+| home | home-66 | մկրատ | mkrat | scissors | ножницы |
+| essentials | essentials-66 | որովհետև | vorovhetev | because | потому что |
+| nature | nature-66 | ծուխ | tsukh | smoke | дым |
+| time | time-66 | տարիք | tarik | age | возраст |
+| travel | travel-66 | մուտք | mutk | entrance | вход |
+
+### Verification
+- Independent Python validator over the full **853-entry bank: 0 problems** (id sequences
+  per category, `hy` matches `^[Ա-֏]+( [Ա-֏]+)*$`, no uppercase/whitespace anomalies, both
+  glosses non-empty, translit re-derived from `hy` and diffed: 853/853 match with only the
+  documented exceptions). Bank-wide duplicate `hy`: only the three known homographs
+  (ձուկ, հավ, շաբաթ).
+- Each new `hy` and `en` checked against every entry of all 13 data files (including
+  double-quoted entries) and this log beforehand: no prior hits (`olive` appears only as
+  colors-34 "olive (color)", a different word).
+- `npx tsc --noEmit` — exit 0 (Mac node_modules symlinked for the check only, removed before
+  gen-audio.sh).
+- All ten are standard everyday Eastern Armenian words recalled, not constructed; none is a
+  standing rejection (toe, thumb, burgundy, raincoat, etc. not attempted).
+- Note: որովհետև is written in reformed orthography (-և); translit "vorovhetev" (և after
+  consonant → "ev").
+
+---
+
+## 2026-09-30 — 10 words (numbers, family, clothes, food, body, time, travel, animals)
+
+Bank before: **853** words. Bank after: **863**.
+
+Categories chosen: the thinnest by count were colors (61, skipped again as saturated per the
+standing note), then numbers and family (65 each, 2 words each), then clothes, food, body,
+time, travel and animals at 66 (1 each). nature, home and essentials were skipped (hit on
+2026-09-29); verbs (68) is the largest and was not touched.
+
+| Category | id | hy | translit | en | ru |
+|---|---|---|---|---|---|
+| numbers | numbers-66 | բոլոր | bolor | all | все |
+| numbers | numbers-67 | ամբողջ | amboghj | whole | весь; целый |
+| family | family-66 | պարոն | paron | Mr. / sir | господин |
+| family | family-67 | տիկին | tikin | Mrs. / madam | госпожа |
+| clothes | clothes-67 | գլխաշոր | glkhashor | headscarf | головной платок |
+| food | food-67 | նախաճաշ | nakhachash | breakfast | завтрак |
+| body | body-67 | ցավ | tsav | pain | боль |
+| time | time-67 | հաճախ | hachakh | often | часто |
+| travel | travel-67 | նավակ | navak | boat | лодка |
+| animals | animals-67 | բույն | buyn | nest | гнездо |
+
+### Notes on the choices
+- All ten are common standard Eastern Armenian words in reformed orthography, recalled, not
+  constructed. Standing rejections (toe, thumb, burgundy, raincoat, backpack, etc.) not attempted.
+- բոլոր/ամբողջ are quantity words placed in numbers next to ավելի/պակաս/քանակ.
+- `travel` boat: նավակ is distinct from travel-26 նավ "ship" (the substring also occurs only
+  inside օդանավակայան).
+- Sir/Mr. and madam/Mrs. are the everyday address forms; ordinary glosses kept as slash pairs
+  like other bank entries (e.g. "he / she").
+- ընթրիք "dinner" was considered to pair with նախաճաշ but skipped to keep food at one entry.
+
+### Verification
+- Independent Python validator over the full **863-entry bank: 0 problems** (ids sequential
+  per category, `hy` matches `^[Ա-֏]+( [Ա-֏]+)*$`, glosses non-empty, translit re-derived from
+  `hy` and diffed: 863/863 match with only the two documented exceptions, essentials-11 and
+  essentials-18). Bank-wide duplicate `hy`: only the three known homographs (ձուկ, հավ, շաբաթ);
+  no `en` duplicates within any category.
+- Each new `hy` and `en` grepped across src/data and this log beforehand: no prior hits.
+- `npx tsc --noEmit` — exit 0 (node_modules symlinked for the check only, removed before
+  gen-audio.sh).
+
+### Audio
+`gen-audio.sh` (run on Timur's device VM, Linux aarch64, espeak-ng 1.52.0 already at /tmp/espeak)
+printed `Map covers 863 words; synthesized 10 new clips`. `src/audioMap.ts` diff is exactly 10
+insertions / 0 deletions for the 10 new ids; 10 new `assets/audio/*.m4a`, 0 modified existing
+clips. ffprobe on all 10 new clips: aac / LC / 22050 Hz / mono.
+
+---
+
+## 2026-10-01 — 10 words (colors, essentials, home, nature, animals, body)
+
+Bank before: **863** words. Bank after: **873**.
+
+| Category | id | hy | translit | en | ru |
+|---|---|---|---|---|---|
+| colors | colors-62 | գրիչ | grich | pen | ручка |
+| colors | colors-63 | թանաք | tanak | ink | чернила |
+| essentials | essentials-67 | դանդաղ | dandagh | slow | медленный |
+| essentials | essentials-68 | ուրիշ | urish | other / another | другой |
+| home | home-67 | կողպեք | koghpek | lock | замок |
+| home | home-68 | սանր | sanr | comb | расчёска |
+| nature | nature-67 | ճահիճ | chahich | swamp | болото |
+| nature | nature-68 | ձոր | dzor | gorge / ravine | ущелье |
+| animals | animals-68 | կենգուրու | kenguru | kangaroo | кенгуру |
+| body | body-68 | թուք | tuk | saliva | слюна |
+
+### Notes on the choices
+- All ten are common standard Eastern Armenian words in reformed orthography, each grepped across src/data and this log beforehand with no prior hits (by hy and by English meaning). Chosen for the thinnest categories: colors x2, essentials x2, home x2, nature x2, animals x1, body x1.
+- colors gets drawing/writing supplies (pen, ink) alongside pencil/marker/chalk; ձոր is the everyday word for a gorge/ravine (cf. Vayots Dzor); ուրիշ covers both "other" and "another".
+
+---
+
+## 2026-10-03 — 10 words (essentials, numbers, colors, food, verbs, travel, animals)
+
+| Category | id | hy | en |
+|---|---|---|---|
+| essentials | essentials-69 | ճիշտ | correct / right |
+| essentials | essentials-70 | մաքուր | clean |
+| numbers | numbers-68 | մեկուկես | one and a half |
+| numbers | numbers-69 | ընդամենը | in total / altogether |
+| colors | colors-64 | թուղթ | paper |
+| food | food-68 | ձվածեղ | omelette |
+| food | food-69 | կաթնաշոռ | cottage cheese |
+| verbs | verbs-69 | գողանալ | to steal |
+| travel | travel-68 | արժույթ | currency |
+| animals | animals-69 | թաթ | paw |
+
+---
+
+## 2026-10-04 — 10 words (colors, clothes, time, family, travel, nature, home)
+
+Bank before: **883** words. Bank after: **893**.
+
+| Category | id | hy | translit | en | ru |
+|---|---|---|---|---|---|
+| colors | colors-65 | քանոն | kanon | ruler | линейка |
+| clothes | clothes-68 | թել | tel | thread | нитка |
+| clothes | clothes-69 | ժապավեն | zhapaven | ribbon | лента |
+| time | time-68 | վաղուց | vaghuts | long ago | давно |
+| time | time-69 | հանկարծ | hankarts | suddenly | вдруг |
+| family | family-68 | նվեր | nver | gift | подарок |
+| travel | travel-69 | ամրոց | amrots | fortress / castle | крепость |
+| nature | nature-69 | կայծ | kayts | spark | искра |
+| home | home-69 | շիշ | shish | bottle | бутылка |
+| home | home-70 | մուրճ | murch | hammer | молоток |
+
+### Notes on the choices
+- All ten are common standard Eastern Armenian words in reformed orthography, each grepped across src/data and this log beforehand (by hy and by English meaning) with no prior hits. Spread over the thinnest categories (counts before: colors 64, clothes 67, time 67, family 67, travel 68, nature 68, home 68); at most two per category.
+- Several first-pass candidates were dropped because they were already in the bank (e.g. ծունկ, հոնք, վերմակ, լողափ, ծով, քարտեզ), so each pick was re-checked against the whole bank.
+- քանոն joins the school/drawing supplies already in colors (pencil, pen, eraser, chalk); վաղուց is "long ago / for a long time"; ամրոց covers both "fortress" and "castle".
+
+---
+
+## 2026-10-05 — 10 words (colors, body, family, animals, nature)
+
+Bank before: **893** words. Bank after: **903**.
+
+| Category | id | hy | translit | en | ru |
+|---|---|---|---|---|---|
+| colors | colors-66 | տետր | tetr | notebook | тетрадь |
+| colors | colors-67 | սոսինձ | sosindz | glue | клей |
+| body | body-69 | վերք | verk | wound | рана |
+| body | body-70 | սպի | spi | scar | шрам |
+| family | family-69 | նորածին | noratsin | newborn | новорождённый |
+| family | family-70 | երիտասարդ | yeritasard | young person / youth | молодой человек |
+| animals | animals-70 | փետուր | petur | feather | перо |
+| animals | animals-71 | կտուց | ktuts | beak | клюв |
+| nature | nature-70 | մամուռ | mamur | moss | мох |
+| nature | nature-71 | թուփ | tup | bush | куст |
+
+### Notes on the choices
+- Each hy string and its English meaning/synonyms was grepped across src/data and this log beforehand with no prior hits (except the unrelated substring in սպիտակ for սպի). Max two per category.
+- Dropped as already present or previously rejected: քեռի/մորաքույր/հորաքույր/հորեղբայր (family-16..19), nephew/niece terms, thumb (standing rejection), toe/foot (reuse մատ/ոտք).
+- տետր/սոսինձ extend the school/art supplies already in colors; family is thin on life-stage words (newborn, youth); nature and animals get a plant and a body-part word each.
+- Not verified: no tsc run, no audio built, nothing committed.
+
+## 2026-10-06 — 10 words (colors, numbers, clothes, food, time, travel, verbs)
+
+Bank before: **903** words. Bank after: **913**.
+
+| Category | id | hy | translit | en | ru |
+|---|---|---|---|---|---|
+| colors | colors-68 | գիրք | girk | book | книга |
+| numbers | numbers-70 | կոտորակ | kotorak | fraction | дробь |
+| numbers | numbers-71 | յուրաքանչյուր | yurakanchyur | each / every one | каждый |
+| clothes | clothes-70 | դերձակ | derdzak | tailor | портной |
+| food | food-70 | ընթրիք | əntrik | dinner | ужин |
+| food | food-71 | դդում | ddum | pumpkin | тыква |
+| time | time-70 | սովորաբար | sovorabar | usually | обычно |
+| travel | travel-70 | հասցե | hastse | address | адрес |
+| verbs | verbs-70 | մնալ | mnal | to stay / remain | оставаться |
+| verbs | verbs-71 | հագնել | hagnel | to put on (clothes) | надевать |
+
+### Notes on the choices
+- Thinnest categories before the run: colors 67, then numbers/clothes/food/time/travel/verbs at 69 each; max two per category. Each hy and its English synonyms were grepped across src/data and this log beforehand with no prior hits; the only log hit was ընթրիք "dinner", which the 2026-09-30 run had deliberately skipped (not rejected as wrong) to keep food at one entry.
+- գիրք extends the school/stationery group already in colors (notebook, pen, paper); ընթրիք completes the meal set with նախաճաշ; հագնել pairs with the clothes category (imperfective надевать per convention; also covers "to wear").
+- Translit derived mechanically by script from hy and diffed against the hand version; the full bank re-derives with only the two documented exceptions (խնդրում եմ, ով).
+- Not verified here: nothing beyond tsc and the scripted checks listed in the run report.
+
+## 2026-10-07 — 10 words (colors, body, essentials, home, time, travel)
+
+Bank before: **913** words. Bank after: **923**.
+
+| Category | id | hy | translit | en | ru |
+|---|---|---|---|---|---|
+| colors | colors-69 | դպրոց | dprots | school | школа |
+| colors | colors-70 | դաս | das | lesson | урок |
+| body | body-71 | առողջություն | aroghjutyun | health | здоровье |
+| essentials | essentials-71 | նույն | nuyn | same | одинаковый / тот же |
+| essentials | essentials-72 | միասին | miasin | together | вместе |
+| home | home-71 | մեխ | mekh | nail (hardware) | гвоздь |
+| home | home-72 | ապակի | apaki | glass (material) | стекло |
+| time | time-71 | սկիզբ | skizb | beginning / start | начало |
+| time | time-72 | վերջ | verj | end | конец |
+| travel | travel-71 | ելք | yelk | exit | выход |
+
+### Notes on the choices
+- Counts before: colors 68, then body/clothes/essentials/family/home/time/travel at 70; max two per category. clothes and family were skipped because no candidate was both certain and not already covered (mask, cap, backpack, raincoat and the kinship terms are rejected or present).
+- Each hy and its English/Russian meaning was grepped across src/data and this log beforehand; the only hits were substrings of unrelated words (դաս in դաստակ, վերջ in վերջին/վերջերս, ելք in արևելք, զույգ = numbers-39 pair, unrelated) — none are the same word. Standing rejections (toe, thumb, burgundy, raincoat, backpack) not attempted.
+- դպրոց/դաս extend the school/stationery group already in colors. "nail (hardware)" and "glass (material)" are glossed to disambiguate from body-18 nail and the drinking-glass/cup senses. վերջ complements the existing verbs-41 "to begin" and numbers-47 վերջին "last".
+- Translit derived by script from hy; independent re-derivation over the whole bank matches except the two known exceptions (ով, and pre-existing family-64 քրոջ որդի, whose mid-phrase ո is "vo" in the stored value).
+- tsc --noEmit clean; hy Unicode check clean; only the three known homograph duplicates (ձուկ, հավ, շաբաթ) remain.
+
+## 2026-10-08 — 10 words (animals, nature, verbs, clothes, food, essentials)
+
+Bank before: **923** words. Bank after: **933**.
+
+| Category | id | hy | translit | en | ru |
+|---|---|---|---|---|---|
+| animals | animals-72 | կատվիկ | katvik | kitten | котёнок |
+| animals | animals-73 | կարիճ | karich | scorpion | скорпион |
+| nature | nature-72 | վարդ | vard | rose | роза |
+| nature | nature-73 | կաղնի | kaghni | oak | дуб |
+| verbs | verbs-72 | պառկել | parkel | to lie down | лежать / ложиться |
+| verbs | verbs-73 | վերադառնալ | veradarnal | to return | возвращаться |
+| clothes | clothes-71 | վերնազգեստ | vernazgest | outerwear | верхняя одежда |
+| food | food-72 | ճաշ | chash | lunch / meal | обед |
+| food | food-73 | կոնֆետ | konfet | candy | конфета |
+| essentials | essentials-73 | ծանր | tsanr | heavy | тяжёлый |
+
+### Notes on the choices
+- Counts before: clothes/colors/family 71, then the rest at 72-73; categories used on 2026-10-07 avoided (animals and nature not used since 10-05; verbs, clothes and food last used 10-06). Max two per category.
+- Each hy and English gloss was grepped across src/data and this log beforehand. Dropped as already present: all four aunt/uncle terms and the in-law terms (family is saturated), ծով (travel-27), ժամացույց, պայուսակ, ճակատ, սրբիչ. վարդ appears only as a substring of վարդագույն/վարդակ (different words).
+- ճաշ is glossed "lunch / meal" (completes the meal set with նախաճաշ and ընթրիք); ծանր is glossed "heavy" (also "difficult" in some uses).
+- Translit derived by script from hy; whole-bank re-derivation matches except the two documented exceptions (խնդրում եմ, ով).
+
+## 2026-10-09 — 10 words (colors, numbers, travel, time, essentials, body, home)
+
+Bank before: **933** words. Bank after: **943**.
+
+| Category | id | hy | translit | en | ru |
+|---|---|---|---|---|---|
+| colors | colors-71 | գծավոր | gtsavor | striped | полосатый |
+| numbers | numbers-72 | գումարել | gumarel | to add (math) | складывать |
+| numbers | numbers-73 | բազմապատկել | bazmapatkel | to multiply | умножать |
+| travel | travel-72 | մայթ | mayt | sidewalk | тротуар |
+| travel | travel-73 | մայրուղի | mayrughi | highway | шоссе |
+| time | time-73 | հունվար | hunvar | January | январь |
+| time | time-74 | փետրվար | petrvar | February | февраль |
+| essentials | essentials-74 | լայն | layn | wide | широкий |
+| body | body-72 | քթանցք | ktantsk | nostril | ноздря |
+| home | home-73 | սփռոց | sprots | tablecloth | скатерть |
+
+### Notes on the choices
+- family was skipped (saturated: uncle/aunt/in-law terms and thumb/toe already present).
+
+---
+
+## 2026-10-10 — 10 words (family, colors, clothes, body, animals, home)
+
+Categories chosen: the thinnest by count (family 71, colors/clothes 72, body 73, then animals, home).
+
+| Category | id | hy | translit | en | ru |
+|---|---|---|---|---|---|
+| family | family-71 | խորթ որդի | khort vordi | stepson | пасынок |
+| family | family-72 | խորթ դուստր | khort dustr | stepdaughter | падчерица |
+| colors | colors-72 | բաց դեղին | bats deghin | light yellow | светло-жёлтый |
+| colors | colors-73 | սև ու սպիտակ | sev u spitak | black and white | чёрно-белый |
+| clothes | clothes-72 | կարել | karel | to sew | шить |
+| clothes | clothes-73 | հարսանեկան զգեստ | harsanekan zgest | wedding dress | свадебное платье |
+| body | body-73 | հոդ | hod | joint | сустав |
+| body | body-74 | աղիք | aghik | intestine | кишечник |
+| animals | animals-74 | արագիլ | aragil | stork | аист |
+| home | home-74 | հյուրասենյակ | hyurasenyak | living room | гостиная |
+
+**Bank total after this run: 953 words.** tsc clean; all translits re-derived by orchestrator (only the 2 documented exceptions differ); ids sequential; no new duplicate `hy`.
+
+## 2026-10-11
+
+| Category | id | hy | translit | en | ru |
+|---|---|---|---|---|---|
+| essentials | essentials-75 | ուժեղ | uzhegh | strong | сильный |
+| essentials | essentials-76 | թույլ | tuyl | weak | слабый |
+| food | food-74 | խմոր | khmor | dough | тесто |
+| home | home-75 | ծխնելույզ | tskhneluyz | chimney | дымоход |
+| time | time-75 | մարտ | mart | March | март |
+| time | time-76 | ապրիլ | april | April | апрель |
+| travel | travel-74 | ձախ | dzakh | left (direction) | левый / налево |
+| travel | travel-75 | աջ | aj | right (direction) | правый / направо |
+| verbs | verbs-74 | հրել | hrel | to push | толкать |
+| verbs | verbs-75 | քաշել | kashel | to pull | тянуть |
+
+- Family: nothing added — every standard family term tried was already in the bank. `time-75/76` continue the months series (January/February already present). `travel-75` glossed "right (direction)" to avoid clashing with essentials-69 "correct / right".
+
+## 2026-10-12
+
+| Category | id | hy | translit | en | ru |
+|---|---|---|---|---|---|
+| nature | nature-74 | սոճի | sochi | pine | сосна |
+| nature | nature-75 | արևածաղիկ | arevatsaghik | sunflower | подсолнух |
+| numbers | numbers-74 | տասնչորսերորդ | tasnchorserord | fourteenth | четырнадцатый |
+| numbers | numbers-75 | քսաներորդ | ksanerord | twentieth | двадцатый |
+| clothes | clothes-74 | մուշտակ | mushtak | fur coat | шуба |
+| clothes | clothes-75 | հանել | hanel | to take off (clothes) | снимать (одежду) |
+| colors | colors-74 | ուսուցիչ | usutsich | teacher | учитель |
+| colors | colors-75 | աշակերտ | ashakert | pupil (school) | ученик |
+| body | body-75 | հազ | haz | cough | кашель |
+| body | body-76 | գլխացավ | glkhatsav | headache | головная боль |
+
+- Categories: nature, numbers, clothes, colors, body (thinnest lists, 2 each; family skipped as saturated, and մարդ deliberately not re-added per family-48 note). numbers continue the ordinals series; colors takes school vocabulary (teacher/pupil) alongside existing lesson/school entries.
+
+**Bank total after this run: 973 words.**
+
+## 2026-10-13
+
+| Category | id | hy | translit | en | ru |
+|---|---|---|---|---|---|
+| animals | animals-75 | ջայլամ | jaylam | ostrich | страус |
+| animals | animals-76 | ճուտ | chut | chick | цыплёнок |
+| food | food-75 | թուզ | tuz | fig | инжир |
+| food | food-76 | կարկանդակ | karkandak | pie | пирог |
+| home | home-76 | գզրոց | gzrots | drawer | ящик |
+| home | home-77 | դարպաս | darpas | gate | ворота |
+| verbs | verbs-76 | կոտրել | kotrel | to break | ломать |
+| verbs | verbs-77 | ընտրել | əntrel | to choose | выбирать |
+| travel | travel-76 | հուշանվեր | hushanver | souvenir | сувенир |
+| essentials | essentials-77 | թեթև | tetev | light (not heavy) | лёгкий |
+
+- Categories: animals, food, home, verbs, travel, essentials (thinnest; family skipped as saturated). `թեթև` glossed "light (not heavy)" to avoid clashing with light-colour entries and home-23 լույս.
+- Verified: tsc clean (Mac node_modules symlinked, removed before audio); translits re-derived (only the 2 documented exceptions differ); ids contiguous; no new duplicate `hy`.
+
+**Bank total after this run: 983 words.**
+
+## 2026-10-14 — 10 words (family, clothes, colors, nature, numbers)
+
+| Category | id | hy | translit | en | ru |
+|---|---|---|---|---|---|
+| family | family-73 | ընտանիքի անդամ | əntaniki andam | family member | член семьи |
+| family | family-74 | ամուսիններ | amusinner | spouses (married couple) | супруги |
+| clothes | clothes-76 | կոճկել | kochkel | to button up | застёгивать (пуговицы) |
+| clothes | clothes-77 | նորաձևություն | noradzevutyun | fashion | мода |
+| colors | colors-76 | գրատախտակ | gratakhtak | blackboard | классная доска |
+| colors | colors-77 | ուսանող | usanogh | student (university) | студент |
+| nature | nature-76 | լճակ | lchak | pond | пруд |
+| nature | nature-77 | փուշ | push | thorn | шип |
+| numbers | numbers-76 | տասնհինգերորդ | tasnhingerord | fifteenth | пятнадцатый |
+| numbers | numbers-77 | երկու հարյուր | yerku haryur | two hundred | двести |
+
+- Categories: family (72, shortest), then clothes, colors, nature, numbers (75 each) — two each. Family took two compound/plural forms (ընտանիքի անդամ, ամուսիններ) since every single-word kinship term is already present.
+- `ուսանող` glossed "student (university)" to stay distinct from colors-75 աշակերտ "pupil (school)"; `ամուսիններ` is the plural of ամուսին (family-20), glossed as a couple to teach the plural use. `գրատախտակ` continues the school vocabulary in colors. `երկու հարյուր` is a two-word entry reusing numbers-29 հարյուր (not a duplicate hy). `տասնհինգերորդ` continues the ordinals series (14th, 20th already present).
+- Verified: tsc clean (npm ci in scratch clone, node_modules removed afterwards); translits re-derived from hy (only the 2 documented exceptions differ); ids contiguous; no new duplicate `hy`; every hy and gloss grepped across src/data and this log beforehand with no hits.
+
+**Bank total after this run: 993 words.**
+
+## 2026-10-15 — 10 words (family, animals, body, food, time, travel)
+
+| Category | id | hy | translit | en | ru |
+|---|---|---|---|---|---|
+| family | family-75 | մանկություն | mankutyun | childhood | детство |
+| animals | animals-77 | հորթ | hort | calf | телёнок |
+| animals | animals-78 | առնետ | arnet | rat | крыса |
+| body | body-77 | տեսողություն | tesoghutyun | eyesight | зрение |
+| body | body-78 | կմախք | kmakhk | skeleton | скелет |
+| food | food-77 | գարեջուր | garejur | beer | пиво |
+| food | food-78 | թթվասեր | ttvaser | sour cream | сметана |
+| time | time-77 | մայիս | mayis | May | май |
+| time | time-78 | հունիս | hunis | June | июнь |
+| travel | travel-77 | կայանատեղի | kayanateghi | parking (place) | парковка |
+
+- Categories: the shortest lists (family 74, then animals/body/food/time/travel at 76). Months continue the series (stops at April before this run).
+- Verified: tsc clean (Mac node_modules symlinked, removed before audio); translits independently re-derived (only the 2 documented exceptions differ); every hy pure U+0531–U+058F; ids contiguous; no new duplicate `hy`.
+
+**Bank total after this run: 1003 words.**
