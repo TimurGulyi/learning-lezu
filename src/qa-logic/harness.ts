@@ -12,8 +12,8 @@ import { AppState } from '../types';
 let pass = 0;
 let fail = 0;
 // Current verified vocabulary release: the original 583-word bank plus
-// Claude's daily, audio-backed additions through 19 September 2026.
-const EXPECTED_WORD_COUNT = 773;
+// Claude's daily, audio-backed additions through 15 October 2026.
+const EXPECTED_WORD_COUNT = 1003;
 
 function check(name: string, cond: boolean) {
   if (cond) {
